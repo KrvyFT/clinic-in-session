@@ -1,0 +1,255 @@
+/* 医院场景与诊室共用像素描边。正文保留纸张底色，避免长段病历在深色上发虚。 */
+:root {
+    --midnight:#183652; --mint:#087465; --gold:#ffdb80; --paper:#fffdf3;
+    --ink:#192540; --line:#b1bed1; --line-strong:#344972; --muted:#50617d;
+    --active:#09776f; --active-text:#07635e; --radius-sm:6px; --radius-md:10px;
+}
+body { font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif; }
+.pixel-icon { width:1em; height:1em; flex:none; vertical-align:-.1em; }
+body[data-scene]:not(.screen-game-active) {
+    background:linear-gradient(#ddf9f892,#eff5eade),url(hospital-morning.png) center/cover fixed var(--midnight);
+}
+body.screen-menu-active[data-scene] {
+    background:linear-gradient(90deg,#f7fff0ed 0%,#f0fff2c9 22%,#e7fbfa00 53%),linear-gradient(0deg,#ecfbf1ba,transparent 18%),url(hospital-morning.png) center/cover fixed var(--midnight);
+}
+body.screen-menu-active .app-root { max-width:none; }
+.title-screen {
+    color:var(--midnight); display:grid; grid-template-rows:auto 1fr auto;
+    min-height:100dvh; padding:clamp(20px,4vh,50px) 5vw 3vh;
+}
+.title-top,.title-footer { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.title-top span { display:flex; align-items:center; font-weight:800; gap:12px; font-size:clamp(14px,1.13vw,21px); text-shadow:0 2px white; }
+.title-top .pixel-icon { color:var(--mint); font-size:1.35em; filter:drop-shadow(0 2px #a2dcc8); }
+.title-top span+span { background:#fffef0ed; padding:6px 16px; border:2px solid #426880; box-shadow:0 3px #486c84; }
+.title-top span+span svg { color:#e49014; filter:none; }
+.title-main { width:clamp(310px,29vw,490px); margin-block:auto; padding-block:20px; }
+.title-main h1 {
+    font-family:"Noto Sans CJK SC Black","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:clamp(82px,min(8.7vw,14vh),154px); font-weight:1000; line-height:1.2;
+    letter-spacing:.04em; white-space:nowrap; color:#163854;
+    text-shadow:0 4px #77cdbd,0 8px #fffdf3;
+}
+.title-english {
+    display:flex; align-items:center; gap:12px; margin:16px 0 clamp(26px,5.4vh,76px);
+    font:900 clamp(19px,1.64vw,32px)/1.2 "Courier New",monospace; color:var(--mint);
+    text-shadow:0 2px white; white-space:nowrap;
+}
+.title-english svg { min-width:20px; flex:1; }
+.title-nav { display:grid; gap:clamp(9px,1.55vh,20px); }
+.title-choice, #btnEndless.title-choice {
+    display:flex; align-items:center; gap:16px; position:relative;
+    color:var(--midnight); padding:0 clamp(12px,1.3vw,24px); border:2px solid #4b7087; border-radius:6px;
+    height:clamp(44px,6.8vh,78px); background:#fffff6ed;
+    font-size:clamp(18px,1.55vw,29px); text-align:left; box-shadow:0 4px #52758a;
+    transition:transform .12s ease; white-space:nowrap;
+}
+.title-choice small { margin-left:auto; font-size:clamp(12px,1vw,18px); font-weight:500; }
+.title-choice .pixel-icon { color:var(--mint); }
+.title-choice:disabled,#btnEndless.title-choice { opacity:1; color:#586975; background:#e1e9e9ed; border-color:#94a8ae; box-shadow:0 3px #96aaac; }
+.title-choice:disabled .pixel-icon { color:#7885a3; }
+#btnEndless.title-choice::before,#btnEndless.title-choice::after { display:none; }
+.title-nav:not(:has(:enabled:hover,:focus-visible)) .lead,
+.title-choice:enabled:is(:hover,:focus-visible) {
+    background:var(--gold); color:#19334c; text-shadow:none; border-color:#273e55; outline:none;
+    box-shadow:0 5px #985e33, inset 0 3px #fff1bd;
+    transform:translateX(7px);
+}
+.title-nav:not(:has(:enabled:hover,:focus-visible)) .lead svg,
+.title-choice:enabled:is(:hover,:focus-visible) svg { color:#784137; }
+.title-footer { font-size:14px; color:var(--ink); font-weight:700; }
+.title-footer > span { white-space:nowrap; }
+#btnRefreshHomeTip {
+    text-align:left; color:var(--midnight); font-size:clamp(12px,1vw,16px); font-weight:500;
+    display:flex; align-items:center; gap:14px; width:min(52vw,690px);
+    background:#fffef2ed; padding:10px 18px; border:2px solid #567887;
+}
+#btnRefreshHomeTip svg { color:#b96617; font-size:21px; }
+#btnRefreshHomeTip b { color:var(--mint); margin-left:auto; font-size:21px; }
+#btnRefreshHomeTip:hover { border-color:var(--mint); }
+.title-screen :focus-visible,.screen-wizard-active .sub-screen :focus-visible { outline:3px solid var(--active-text); outline-offset:4px; }
+
+/* 选班 */
+body:not(.screen-menu-active):not(.screen-game-active) .app-root { max-width:960px; padding:3vh 2vw; justify-content:center; }
+body:not(.screen-menu-active):not(.screen-game-active) #screenContainer { flex:none; overflow:visible; }
+body[data-scene] .menu-screen:not(.home-menu-screen) {
+    width:100%; min-height:0; padding:clamp(16px,3.4vh,44px) clamp(16px,3vw,50px);
+    color:var(--ink); background:#f8fffcf5;
+    border:3px solid #37526b; border-radius:10px; box-shadow:0 6px 0 #597f8a,0 14px 36px #1c42733d;
+    gap:clamp(12px,2.6vh,27px);
+}
+body[data-scene] .menu-screen > h2,body[data-scene] .screen-sticky-title {
+    background:none; color:var(--midnight); font-weight:900; margin:0; padding:0;
+    letter-spacing:.08em; text-shadow:0 3px #a0ddcf; font-size:clamp(24px,3.7vh,42px);
+}
+.setup-steps { display:flex; justify-content:center; gap:20px; font-size:14px; font-weight:700; color:#6a7e8b; }
+.setup-steps span { padding:4px 10px; border-bottom:3px solid #cedde6; }
+.setup-steps .now { color:var(--active-text); border-color:currentColor; }
+.setup-steps .done { color:var(--mint); border-color:currentColor; }
+.menu-screen :is(.difficulty-grid,.dept-grid) { margin:0; width:100%; gap:clamp(8px,1.5vh,16px); }
+.menu-screen :is(.difficulty-btn,.dept-cell),.shift-route button {
+    color:var(--midnight); background:white; border:2px solid #799aa8; border-radius:6px;
+    box-shadow:0 4px #90aab4; min-height:clamp(48px,8vh,82px); padding:8px 4px;
+}
+.menu-screen .difficulty-btn { min-height:clamp(132px,20vh,220px); }
+.difficulty-btn svg { display:block; margin:0 auto 14px; font-size:32px; color:#d08417; }
+.menu-screen .difficulty-btn .diff-desc { color:inherit; font-weight:500; }
+.menu-screen :is(.difficulty-btn,.dept-cell):disabled,.shift-route button:disabled {
+    color:#607581; background:#e6eff0; border:2px solid #b9cacf; box-shadow:0 3px #b5c9cf; opacity:1;
+}
+.menu-screen .difficulty-btn:disabled::after,.menu-screen .difficulty-btn:disabled::before { display:none; }
+.menu-screen .difficulty-btn:disabled svg { color:#8491af; }
+.menu-screen :is(.difficulty-btn,.dept-cell).selected,.shift-route button[aria-pressed=true] {
+    color:#005c53; background:#bcf5df; border-color:var(--mint); box-shadow:0 4px #0e665f; outline:none;
+}
+.menu-screen :is(.difficulty-btn,.dept-cell):enabled:hover,.shift-route button:enabled:hover { border-color:var(--gold); }
+.menu-screen .screen-footer-actions,.menu-screen .handoff-actions { display:flex; flex-direction:row-reverse; justify-content:center; margin:6px auto 0; gap:16px; width:min(100%,550px); }
+.menu-screen .screen-footer-actions button,.menu-screen .handoff-actions button { min-height:clamp(44px,6.5vh,64px); border-radius:5px; font-size:17px; width:100%; }
+.menu-screen .btn-primary {
+    color:#1e2140; background:var(--gold); box-shadow:0 4px #b46c50,inset 0 3px #fff3bd; border:2px solid #614934;
+}
+.menu-screen .btn-secondary { background:white; color:var(--midnight); border:2px solid #5c7b92; box-shadow:0 4px #7494a5; }
+.menu-screen :is(.btn-primary,.btn-secondary):enabled:hover { filter:brightness(.96); }
+.menu-screen .briefing-card { background:none; border:0; width:100%; padding:0; gap:24px; }
+.shift-route { display:grid; grid-template-columns:repeat(8,1fr); gap:8px; }
+.shift-route button { display:grid; justify-items:center; gap:6px; padding:16px 0; }
+.shift-route svg { font-size:21px; }
+.shift-route strong { font:800 22px monospace; }
+.shift-route small { font-size:13px; }
+.shift-route button:enabled small { color:#96520a; }
+.brief-summary { display:flex; justify-content:space-between; align-items:center; font-size:16px; background:#e0f1ee; padding:14px 20px; }
+.brief-summary strong { color:var(--active-text); }
+.menu-screen :is(.handoff-summary,.handoff-tips,.game-over-panel,.handoff-card,.encyclopedia-entry) { background:var(--paper); color:var(--ink); border-radius:6px; }
+.menu-screen .subtitle,.menu-screen .empty-state,.encyclopedia-group > h3 { color:#3a5672; }
+.menu-screen.handoff-screen .settle-stars { color:#bf6719; }
+
+/* 值班中仅突出仍需处理的床位与诊疗步骤。 */
+body.screen-game-active {
+    background:linear-gradient(140deg,#e6faf2,#c3e5ef); --panel:#fffff9;
+    --slot-0:#e9f9e6; --slot-1:#caf2df; --slot-2:#ffe3a5;
+    --slot-3:#ffc396; --slot-4:#ffa8a4; --slot-5:#fd8692;
+}
+.game-header { position:relative; border-bottom:0; background:transparent; }
+.game-header .dept-title,.game-header .clock { color:var(--midnight); }
+.game-header .dept-title svg { color:#e38b17; margin-right:5px; }
+.night .dept-title svg,.night .clock { color:var(--mint); }
+.game-header .dept-sub,.game-header .shift-info { color:#395973; margin-top:4px; }
+.game-header .clock { font-family:monospace; letter-spacing:.04em; }
+.game-header .hud-help-btn { background:white; color:#31536c; border:1px solid #8cafbd; border-radius:6px; }
+.game-header .hud-help-btn:hover { background:#3b527e; color:white; }
+.shift-timeline { position:absolute; bottom:0; left:0; right:0; height:4px; background:#bdd6de; }
+.shift-timeline i { display:block; height:100%; background:#e39732; }
+.night .shift-timeline i { background:var(--mint); }
+.game-shell .notification-card { border-radius:7px; }
+.game-shell .right-slots,.game-shell .main-hud > .right-slots {
+    background:none; border:0; color:#365775; padding:4px 5px 8px;
+}
+.game-shell .slot-section h3 {
+    display:flex; gap:10px; align-items:center; color:var(--midnight);
+    font-weight:800; line-height:1.5;
+}
+.slot-section h3 .pixel-icon {color:var(--mint);}
+.slot-section h3 small {font:700 13px monospace; color:#48667e; margin-left:auto;}
+.game-shell .slot-cell { border-radius:6px; color:var(--ink); border:2px solid #638596; box-shadow:0 3px #80a4b0; }
+.game-shell .slot-cell.empty-slot {
+    background:#f4fafb9c; border:1px dashed #88a8b6; color:#587486; box-shadow:none;
+    font-size:12px; gap:8px;
+}
+.empty-slot svg { font-size:22px; color:#7288b1; }
+.bed-code { position:absolute; font:700 11px monospace; top:6px; left:6px; color:inherit; opacity:.8; }
+.bed-alert { position:absolute; top:3px; right:2px; color:white; background:#b32445; padding:1px 3px; font-size:12px; }
+.slot-face .portrait { display:block; width:clamp(32px,5vh,58px); height:auto; }
+.slot-cell .slot-face { position:relative; }
+.game-shell .slot-cell:is(:focus-visible,.selected) { border-color:var(--midnight); outline:3px solid var(--mint); outline-offset:0; }
+.game-shell .slot-cell:hover:not(.empty-slot) { border-color:var(--mint); }
+.game-shell .slot-cell .slot-label { color:inherit; opacity:.9; }
+.patient-name { display:flex; align-items:center; gap:12px; }
+.patient-name .portrait { width:50px; height:50px; flex:none; background:#cddaea; border:2px solid #405479; border-radius:5px; }
+.main-hud .narrative-quote { background:#e2f2ef; color:#124448; padding:10px; border-color:#288776; border-radius:2px; font-size:15px; }
+.main-hud .narrative-meta .narrative-pill { font-size:12px; border-radius:4px; }
+.main-hud #narrativeScroll,.main-hud .patient-workbench,.main-hud .patient-history { border-radius:7px; }
+.main-hud #narrativeScroll:only-child { display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+.main-hud #narrativeScroll:only-child .info-block { background:none; border:0; }
+.await-patient .pixel-icon { color:var(--active); width:48px; height:48px; margin-bottom:15px; }
+.game-shell .main-hud .action-buttons button,.game-shell #btnPhysicalExam {
+    border-radius:5px; border-width:1px; font-size:14px; padding-inline:6px; box-shadow:0 3px #b4c2d7;
+}
+.game-shell .main-hud .action-buttons button:not(:disabled):hover { filter:brightness(.95); }
+.game-shell .main-hud .action-buttons .btn-exit-full { color:#17203a; background:var(--gold); border:1px solid #c08942; box-shadow:0 3px #b57946; }
+.game-shell .action-pending-primary,.game-shell .pending-pointer-tag { animation:none; }
+.game-shell .pending-pointer-tag { border-radius:3px; }
+.game-shell .main-hud .action-buttons .action-pending-primary:not(.btn-exit-full),.game-shell #btnPhysicalExam.action-pending-primary {
+    background:#c1f3e7; box-shadow:0 3px #188a7a;
+}
+.game-shell .workflow-progress-strip { border-radius:5px; }
+.game-shell .workflow-pill { border-radius:4px; }
+.game-shell .bottom-rating-bar { border-radius:6px; background:#24415e; border:1px solid #3d5076; }
+.game-shell .rating-track { border-radius:2px; position:relative; }
+.game-shell .rating-track::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 2px),#161e3b88 calc(5% - 2px) 5%); }
+.game-shell .rating-current { color:#99ffdf; }
+.modal-backdrop { background:#080f2bb0; }
+.modal-panel { border:3px solid #405579; border-radius:10px; box-shadow:0 5px #0c112b,0 22px 80px #06092470; }
+.modal-panel .modal-header h2 { display:flex; align-items:center; gap:10px; }
+.modal-panel .modal-header h2::before { content:''; background:var(--active); width:16px; height:16px; clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%); }
+.modal-panel .modal-actions button { border-radius:5px; }
+.modal-panel :is(.short-list-option,.diag-option,.pharmacy-search) { border-radius:6px; }
+@media(min-width:1024px) {
+    .hud-more-menu .hud-menu-item { background:#fffef6; color:#223e5a; border:1px solid #627e95; border-radius:5px; box-shadow:0 3px #7f9db1; }
+    .hud-more-menu .hud-menu-item:hover { background:#ffedb0; }
+    .hud-more-menu .hud-menu-leave { color:#a43445; }
+    .game-shell .main-hud { padding-block:14px; }
+    .game-shell .game-header { border:0; }
+    .game-shell .slot-section { max-height:none; }
+    .game-shell .left-narrative { border-radius:8px; }
+}
+@media(min-width:1024px) and (max-height:720px) {
+    .game-shell { grid-template-rows:auto minmax(0,1fr) auto; }
+    .game-shell .notification-band { min-height:70px; }
+    .game-shell .slot-cell { min-height:80px; }
+    .game-shell .right-slots { gap:10px; }
+    .game-shell .action-buttons button { min-height:38px; }
+}
+@media(max-width:1023px) {
+    .game-shell .hud-bottom-dock { background:#dbf1f1; }
+    .game-shell .main-hud .action-buttons button { font-size:13px; }
+    .title-main { width:min(355px,91vw); }
+    .title-nav { max-width:320px; }
+    .title-choice small { font-size:11px; }
+}
+@media(max-width:760px) {
+    .title-footer { flex-direction:column-reverse; align-items:flex-start; }
+    #btnRefreshHomeTip { width:100%; }
+    .shift-route { grid-template-columns:repeat(4,1fr); }
+    .brief-summary { flex-wrap:wrap; gap:12px; }
+    .menu-screen .dept-grid,.menu-screen .difficulty-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .setup-steps { gap:0; }
+    .title-main h1 { font-size:min(22vw,80px); }
+}
+@media(prefers-reduced-motion:reduce) { .title-choice { transition:none; } }
+body[data-scene] .handoff-screen { gap:clamp(8px,2vh,20px); }
+.handoff-screen :is(.handoff-cards,.handoff-tips,.handoff-summary) { width:min(100%,660px); }
+.handoff-screen .handoff-cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.handoff-screen .handoff-summary,.handoff-screen .handoff-tips { padding:14px 20px; border:1px solid #bbcfcc; }
+.handoff-screen .handoff-summary { background:#e6f6ee; }
+.handoff-screen .handoff-card { background:white; border:1px solid #bbcfcc; padding:10px; }
+.handoff-screen .handoff-tips { text-align:left; }
+.handoff-screen .handoff-tips ul { padding-left:18px; }
+body[data-scene] .menu-screen :is(.difficulty-btn,.dept-cell,.shift-route button):focus-visible { outline:3px solid var(--active-text); outline-offset:4px; }
+.title-choice:focus-visible { outline:3px solid var(--midnight) !important; outline-offset:4px; }
+@media(max-height:670px) {
+    .title-main { padding-block:10px; }
+    .title-english { margin:10px 0 21px; }
+    .title-main h1 { font-size:74px; }
+    .title-footer { font-size:12px; }
+    .title-screen { padding-block:14px; }
+    .title-choice,#btnEndless.title-choice { height:44px; }
+    .title-nav { gap:9px; }
+}
+@media(max-width:1023px) {
+    /* 小窗口展开病历时，让通知留在抽屉背后，避免覆盖姓名和关闭按钮。 */
+    .game-shell:has(.drawer-open,.drawer-entering) .notification-band { z-index:25; }
+    .sub-screen .screen-footer-actions { padding:0; background:none; }
+}
+@media(max-height:700px) {
+    body[data-scene] .handoff-screen { gap:9px; padding-block:12px; }
+    .handoff-screen :is(.handoff-summary,.handoff-tips,.handoff-card) { padding-block:6px; }
+}

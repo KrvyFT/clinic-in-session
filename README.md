@@ -1,12 +1,12 @@
 # 接诊中 · Clinic in Session
 
-一款离线运行的值班医生模拟游戏。你在精神科接诊、查体、开检查、下诊断、选择治疗，还得赶在交班前把患者安排妥当。当前为 **0.1.1 精神科桌面试玩版**，使用 Rust 和 Tauri 2。
+一款离线运行的值班医生模拟游戏。你在精神科接诊、查体、开检查、下诊断、选择治疗，还得赶在交班前把患者安排妥当。当前为 **0.1.2 精神科桌面试玩版**，使用 Rust 和 Tauri 2。
 
 > 本项目仅用于游戏和教学演示，不是诊疗或处方工具。游戏的检查结果与判分不能作为现实中的医疗依据。
 
 ## 上游与致谢
 
-本项目改编自 [tianxiao123456/Doctor_Simulator（值班医生模拟器）](https://github.com/tianxiao123456/Doctor_Simulator)。桌面版沿用了上游的界面与诊疗玩法，并将游戏逻辑移植到 Rust，通过 Tauri 接入桌面界面。感谢 TianxiaOMO 和上游贡献者。原有 MIT 许可与版权声明见 [LICENSE](LICENSE)。
+本项目改编自 [tianxiao123456/Doctor_Simulator（值班医生模拟器）](https://github.com/tianxiao123456/Doctor_Simulator)。桌面版沿用上游的诊疗玩法，将游戏逻辑移植到 Rust，通过 Tauri 接入桌面界面。感谢 TianxiaOMO 和上游贡献者。原有 MIT 许可与版权声明见 [LICENSE](LICENSE)。
 
 部分模拟病例改编自 [MentalBench（Hoyun Song 等，CC BY 4.0）](https://huggingface.co/datasets/hysong/MentalBench)、[CMB（Apache 2.0）](https://github.com/FreedomIntelligence/CMB) 和 [medical-o1-reasoning-SFT（Apache 2.0）](https://huggingface.co/datasets/FreedomIntelligence/medical-o1-reasoning-SFT)。这些内容经过中文改写或转为游戏病例结构，来源信息保留在病例记录中；数据集继续适用各自的许可，不随代码改为 MIT。
 
@@ -15,10 +15,14 @@
 在本目录执行 `./run-linux.sh`。它优先使用 release 中的 x86_64 AppImage，开启解压运行，避免依赖 FUSE 挂载权限。也可单独复制 AppImage，给它执行权限，用下面的命令运行。
 
 ```bash
-APPIMAGE_EXTRACT_AND_RUN=1 ./doctor-demo-0.1.1-x86_64.AppImage
+APPIMAGE_EXTRACT_AND_RUN=1 ./doctor-demo-0.1.2-x86_64.AppImage
 ```
 
 本地构建产物放在 release，仓库不包含安装包。校验命令为 `cd release && sha256sum -c SHA256SUMS`。发行文件、构建缓存和测试截图不随 Git 提交。当前包在 Arch Linux 上构建，较老的发行版可能需要以本机系统库重新构建。Deb 依赖 GTK 3 和 WebKitGTK 4.1。
+
+## 界面与操作
+
+浅色像素风主菜单使用虚构医院正门作为背景。使用鼠标或方向键选择入口，按 Enter 确认，按 Esc 返回。班次确认页显示八班进度、已获星级和锁定状态。值班时点击床位查看对应患者，按中文按钮执行诊疗，没有字母快捷键。时钟下方的细条显示本班时间进度，底部的彩色条显示评分。
 
 ## 游戏范围
 

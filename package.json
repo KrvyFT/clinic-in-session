@@ -1,7 +1,7 @@
 {
   "name": "doctor-simulator-desktop-demo",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.1.2",
   "scripts": {
     "test": "cargo test --locked --no-default-features",
     "test:ui": "cargo build --example test_bridge --locked --no-default-features && node tests/desktop.cjs",

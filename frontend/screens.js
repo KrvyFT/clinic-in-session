@@ -1276,6 +1276,7 @@ function renderScreen() {
             s === 'menu' || s === 'select_difficulty' || s === 'select_dept' || s === 'briefing' || s === 'encyclopedia'
         );
     }
+    document.body.dataset.scene = s;
     if (s === 'menu') {
         const hasActiveRun = !!gameState.activeRunSnapshot;
         const canContinue = hasActiveRun && gameState.caseDataLoaded;
@@ -1287,175 +1288,7 @@ function renderScreen() {
             : hasActiveRun
                 ? formatActiveRunSummary(gameState.activeRunSnapshot)
                 : '没有进行中的班次';
-        const statusBadgeText = dataError ? '数据异常' : (hasActiveRun ? '值班进行中' : '值班就绪');
-        const statusBadgeClass = dataError ? 'status-error' : (hasActiveRun ? 'status-active' : 'status-ready');
-        const caseScaleText = stats.totalCases > 0
-            ? `${stats.deptCount} 科 · ${stats.totalCases} 例`
-            : `${stats.deptCount} 个科室`;
-
-        container.innerHTML = `
-  <div class="menu-screen home-menu-screen">
-    <div class="home-menu-main">
-      <header class="home-hero-card">
-        <div class="home-hero-brand">
-          <div class="home-emblem" aria-hidden="true">
-            <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
-              <rect x="16" y="7" width="8" height="26" rx="2.5" fill="currentColor"></rect>
-              <rect x="7" y="16" width="26" height="8" rx="2.5" fill="currentColor"></rect>
-              <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.28"></circle>
-            </svg>
-          </div>
-          <div class="home-hero-copy">
-            <div class="home-kicker">ON-CALL CLINICAL SIMULATOR</div>
-            <h1>值班医生模拟器</h1>
-            <div class="subtitle">问诊 · 查体 · 辅检 · 手术 · 守好你的每一班值守</div>
-          </div>
-        </div>
-        <div class="home-ecg-monitor ${dataError ? 'is-error' : ''}" aria-hidden="true">
-          <div class="home-ecg-head">
-            <span class="home-ecg-status"><span class="home-ecg-dot"></span>${statusBadgeText}</span>
-            <span class="home-ecg-hr">${dataError ? 'ERR' : 'HR 72'}<small>${dataError ? '' : ' bpm'}</small></span>
-          </div>
-          <div class="home-ecg-wave-wrap">
-            <svg class="home-ecg-svg" viewBox="0 0 260 46" preserveAspectRatio="none">
-              <path class="home-ecg-grid-line" d="M0 23 H260"></path>
-              <path class="home-ecg-track" d="M0 26 L36 26 L44 26 L49 18 L54 26 L62 26 L66 30 L72 6 L78 39 L84 23 L90 26 L104 26 L112 20 L120 26 L160 26 L168 26 L173 19 L178 26 L186 26 L190 30 L196 7 L202 38 L208 23 L214 26 L228 26 L236 20 L244 26 L260 26"></path>
-              <path class="home-ecg-pulse" d="M0 26 L36 26 L44 26 L49 18 L54 26 L62 26 L66 30 L72 6 L78 39 L84 23 L90 26 L104 26 L112 20 L120 26 L160 26 L168 26 L173 19 L178 26 L186 26 L190 30 L196 7 L202 38 L208 23 L214 26 L228 26 L236 20 L244 26 L260 26"></path>
-            </svg>
-          </div>
-        </div>
-      </header>
-
-      ${dataError ? '<div class="menu-error home-data-error" role="alert">无法读取试玩版病例库。</div>' : ''}
-
-      <div class="home-bento-grid">
-        <section class="home-card home-panel-actions" aria-label="值班入口">
-          <div class="home-card-header">
-            <span class="home-card-title">值班入口</span>
-            <span class="home-status-pill ${statusBadgeClass}">${statusBadgeText}</span>
-          </div>
-          <div class="menu-buttons">
-            <div class="menu-entry">
-              <button class="btn-primary home-action-btn" id="btnCampaign" ${dataError ? 'disabled' : ''}>
-                <span class="home-btn-icon" aria-hidden="true">
-                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 17V4"></path>
-                    <path d="M4 4h10l-2 4 2 4H4"></path>
-                  </svg>
-                </span>
-                <span class="home-btn-label">闯关模式</span>
-                <span class="home-btn-chevron" aria-hidden="true">›</span>
-              </button>
-            </div>
-            <div class="menu-entry">
-              <button class="btn-primary home-action-btn" id="btnEndless" disabled title="试玩版暂未开放">
-                <span class="home-btn-icon" aria-hidden="true">
-                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M7.2 13.5c-2 0-3.7-1.6-3.7-3.5s1.7-3.5 3.7-3.5c2.2 0 3.3 2 5.6 5 1 1.3 2 2 3.5 2 1.8 0 3.2-1.5 3.2-3.5s-1.4-3.5-3.2-3.5c-1.5 0-2.5.7-3.5 2"></path>
-                  </svg>
-                </span>
-                <span class="home-btn-label">无尽模式</span>
-                <span class="home-btn-chevron" aria-hidden="true">›</span>
-              </button>
-            </div>
-            <div class="menu-entry">
-              <button class="btn-secondary home-action-btn ${canContinue ? 'home-btn-continue-ready' : ''}" id="btnContinue" ${canContinue ? '' : 'disabled'}>
-                <span class="home-btn-icon" aria-hidden="true">
-                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <polygon points="7 5 15 10 7 15 7 5"></polygon>
-                  </svg>
-                </span>
-                <span class="home-btn-copy">
-                  <span class="home-btn-label">继续游戏</span>
-                  <span class="home-btn-sub ${canContinue ? 'has-run' : ''}">${escapeHtml(continueNote)}</span>
-                </span>
-                <span class="home-btn-chevron" aria-hidden="true">›</span>
-              </button>
-            </div>
-            <div class="menu-entry">
-              <button class="btn-secondary home-action-btn" id="btnEncyclopedia">
-                <span class="home-btn-icon" aria-hidden="true">
-                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H16v15H6.5A2.5 2.5 0 0 0 4 19.5v-15Z"></path>
-                    <path d="M8 6.5h4.5M8 10h4.5"></path>
-                  </svg>
-                </span>
-                <span class="home-btn-label">图鉴</span>
-                <span class="home-btn-chevron" aria-hidden="true">›</span>
-              </button>
-            </div>
-            <div class="menu-entry">
-              <button class="btn-secondary home-action-btn" id="btnSettings">
-                <span class="home-btn-icon" aria-hidden="true">
-                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="10" cy="10" r="2.8"></circle>
-                    <path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"></path>
-                  </svg>
-                </span>
-                <span class="home-btn-label">设置</span>
-                <span class="home-btn-chevron" aria-hidden="true">›</span>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <div class="home-side-column">
-          <section class="home-card home-panel-career" aria-label="医生值班履历">
-            <div class="home-card-header">
-              <span class="home-card-title">值班履历</span>
-              <span class="home-card-meta">本地档案实时同步</span>
-            </div>
-            <div class="home-stats-grid">
-              <div class="home-stat-tile">
-                <div class="home-stat-label">闯关进度</div>
-                <div class="home-stat-value">${stats.levelLabel} <small>/ 8</small></div>
-                <div class="home-stat-sub home-stat-stars">★ ${stats.totalStars} / 24</div>
-              </div>
-              <div class="home-stat-tile">
-                <div class="home-stat-label">无尽最高</div>
-                <div class="home-stat-value"><small>未开放</small></div>
-                <div class="home-stat-sub">跨科室连续值守</div>
-              </div>
-              <div class="home-stat-tile">
-                <div class="home-stat-label">图鉴收录</div>
-                <div class="home-stat-value">${stats.collectedCases} <small>/ ${stats.totalCases || '—'}</small></div>
-                <div class="home-stat-progress" aria-hidden="true"><span style="width:${stats.collectionPct}%"></span></div>
-              </div>
-              <div class="home-stat-tile">
-                <div class="home-stat-label">病例库规模</div>
-                <div class="home-stat-value home-stat-value-compact">${caseScaleText}</div>
-                <div class="home-stat-sub">覆盖白班 / 夜班场景</div>
-              </div>
-            </div>
-          </section>
-
-          <section class="home-card home-panel-brief" aria-label="临床速览与值班贴士">
-            <div class="home-card-header">
-              <span class="home-card-title">临床速览 · 值班贴士</span>
-              <button class="home-tip-refresh" id="btnRefreshHomeTip" type="button" aria-label="切换下一条值班贴士">
-                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M13.5 8a5.5 5.5 0 1 1-1.4-3.7"></path>
-                  <path d="M13.5 2.5v3h-3"></path>
-                </svg>
-                <span>换一条</span>
-              </button>
-            </div>
-            <div class="home-capability-pills">
-              <span class="home-cap-pill">门诊 / 急诊</span>
-              <span class="home-cap-pill">住院病房</span>
-              <span class="home-cap-pill">预约手术</span>
-              <span class="home-cap-pill">多科会诊</span>
-            </div>
-            <div class="home-tip-box">
-              <span class="home-tip-badge">TIP</span>
-              <p class="home-tip-text" id="homeTipText">${escapeHtml(currentTip)}</p>
-            </div>
-          </section>
-        </div>
-      </div>
-    </div>
-    <footer class="menu-github-footer">精神科试玩版 · 虚构病例，仅供游戏体验</footer>
-  </div>`;
+        container.innerHTML = titleScreen(stats, canContinue, dataError, continueNote, currentTip);
         if (!dataError) {
             document.getElementById('btnCampaign').addEventListener('click', () => {
                 transitionToScreen('select_difficulty', 'forward', () => {
@@ -1493,19 +1326,15 @@ function renderScreen() {
                 }
             });
         }
-        const homeMain = container.querySelector('.home-menu-main');
-        if (homeMain) {
-            applyStaggerEntrance(homeMain, '.home-hero-card, .home-card', 4);
-        }
     } else if (s === 'select_difficulty') {
         container.innerHTML = `
   <div class="menu-screen sub-screen">
     <h2 class="screen-sticky-title">选择难度</h2>
     <div class="difficulty-grid">
-      <button class="difficulty-btn ${gameState.difficulty==='easy'?'selected':''}" data-diff="easy">简单<span class="diff-desc">无危重 · 时间×0.8</span></button>
-      <button class="difficulty-btn ${gameState.difficulty==='normal'?'selected':''}" data-diff="normal">普通<span class="diff-desc">偶有危重 · 时间×1.0</span></button>
-      <button class="difficulty-btn ${gameState.difficulty==='hard'?'selected':''}" data-diff="hard" disabled title="试玩版暂未开放">困难<span class="diff-desc">检索压力 · 时间×1.1</span></button>
-      <button class="difficulty-btn ${gameState.difficulty==='hell'?'selected':''}" data-diff="hell" disabled title="试玩版暂未开放">地狱<span class="diff-desc">双危重 · 时间×1.25</span></button>
+      <button class="difficulty-btn ${gameState.difficulty==='easy'?'selected':''}" data-diff="easy">${pixel('sun')}简单<span class="diff-desc">无危重 · 时间×0.8</span></button>
+      <button class="difficulty-btn ${gameState.difficulty==='normal'?'selected':''}" data-diff="normal">${pixel('moon')}普通<span class="diff-desc">偶有危重 · 时间×1.0</span></button>
+      <button class="difficulty-btn ${gameState.difficulty==='hard'?'selected':''}" data-diff="hard" disabled title="试玩版暂未开放">${pixel('lock')}困难<span class="diff-desc">检索压力 · 时间×1.1</span></button>
+      <button class="difficulty-btn ${gameState.difficulty==='hell'?'selected':''}" data-diff="hell" disabled title="试玩版暂未开放">${pixel('lock')}地狱<span class="diff-desc">双危重 · 时间×1.25</span></button>
     </div>
     <div class="screen-footer-actions">
       <button class="btn-primary" id="btnDiffNext">下一步</button>
@@ -1569,17 +1398,20 @@ function renderScreen() {
   <div class="menu-screen sub-screen">
     <h2 class="screen-sticky-title">班次确认</h2>
     <div class="briefing-card">
-      ${levelPicker()}
-      <p>科室：<strong>${getDeptName(gameState.department)}</strong></p>
-      <p>难度：<strong>${getDifficultyName(gameState.difficulty)}</strong></p>
-      <p>班种：<strong>${shiftLabel}</strong></p>
-      <p>模式：<strong>${gameState.mode === 'campaign' ? '闯关' : '无尽'} · 第${gameState.shiftNumber}班</strong></p>
+      ${shiftRoute()}
+      <div class="brief-summary"><strong>${pixel(shift==='day'?'sun':'moon')} 第 ${gameState.shiftNumber} 班</strong>
+      <span>${shiftLabel}</span><span>${getDeptName(gameState.department)} · ${getDifficultyName(gameState.difficulty)}</span></div>
     </div>
     <div class="screen-footer-actions">
       <button class="btn-primary" id="btnStartShift">开始值班</button>
       <button class="btn-secondary" id="btnBriefBack">返回</button>
     </div>
   </div>`;
+        container.querySelectorAll('[data-stage]:enabled').forEach(btn => btn.addEventListener('click', () => {
+            gameState.shiftNumber = Number(btn.dataset.stage);
+            renderScreen();
+            container.querySelector(`[data-stage="${gameState.shiftNumber}"]`).focus();
+        }));
         document.getElementById('btnStartShift').addEventListener('click', () => {
             startShift();
         });
@@ -1673,6 +1505,12 @@ function renderScreen() {
             gameState.screen = 'menu';
             renderScreen();
         });
+    }
+    const step = ['select_difficulty','select_dept','briefing'].indexOf(s);
+    if (step >= 0) {
+        const steps = ['难度','科室','班次'].map((name,i) =>
+            `<span class="${i===step?'now':i<step?'done':''}">${i<step?'✓':'0'+(i+1)} ${name}</span>`).join('');
+        container.querySelector('.sub-screen').insertAdjacentHTML('afterbegin',`<div class="setup-steps">${steps}</div>`);
     }
     const handoffCards = container.querySelector('.handoff-cards');
     if (handoffCards) {
@@ -1776,7 +1614,7 @@ function renderGameHUD() {
       ${p.isReturned?'<span class="narrative-pill pill-returned">恶化返院</span>':''}
       <span class="narrative-pill pill-info">${escapeHtml(p.label)}</span>
     </div>
-    <div class="narrative-title">${escapeHtml(p.name)} · ${p.age}岁${p.sex==='male'?'男':'女'}</div>
+    <div class="narrative-title patient-name">${portrait(p)}${escapeHtml(p.name)} · ${p.age}岁${p.sex==='male'?'男':'女'}</div>
     ${surgeryBannerHtml}
     ${clinicalHintHtml}
     <div class="narrative-quote">${escapeHtml(p.caseData.patientStatement || p.caseData.chiefComplaint)}</div>
@@ -1805,12 +1643,15 @@ function renderGameHUD() {
   </div>`;
     } else {
         narrativeHtml = `<div class="narrative-scroll" id="narrativeScroll">
-  <div class="narrative-title">请选择患者</div>
+  <div class="await-patient">${pixel('cross')}<div class="narrative-title">请选择患者</div></div>
   <div class="info-block"><p>点击诊室或病床格子查看患者详情并处理。</p></div>
 </div>`;
     }
     const opIndices = gameState.shiftType === 'night' ? [1, 2] : [1, 2, 3, 4, 5, 6];
     const notifHtml = '<div class="notification-stack" id="notifStack" aria-live="polite"></div>';
+    const occupied = prefix => gameState.patients.filter(row => row.status==='active' && row.slotKey.startsWith(prefix)).length;
+    const start = gameState.shiftType==='day' ? 480 : 1020;
+    const elapsed = Math.min(100,100*(snapshot.now-start)/(snapshot.end-start));
     const drawerStateClass = drawerActive
         ? (isFreshOpen ? 'drawer-entering' : 'drawer-open')
         : '';
@@ -1821,10 +1662,10 @@ function renderGameHUD() {
     }
 
     container.innerHTML = `
-<div class="game-shell${gameState.notifications.length > 0 ? ' has-active-notifs' : ''}">
-  <div class="game-header">
+<div class="game-shell ${gameState.shiftType}${gameState.notifications.length > 0 ? ' has-active-notifs' : ''}">
+  <div class="game-header"><div class="shift-timeline" aria-hidden="true"><i style="width:${elapsed}%"></i></div>
     <div>
-      <div class="dept-title">${deptName} · ${shiftLabel}</div>
+      <div class="dept-title">${pixel(gameState.shiftType==="night"?"moon":"sun")} ${deptName} · ${shiftLabel}</div>
       <div class="dept-sub">第${snapshot.level}班 · 候诊 ${gameState.waitingQueue.length} 人</div>
     </div>
     <div class="game-header-right">
@@ -1846,8 +1687,8 @@ function renderGameHUD() {
     <div class="drawer-backdrop ${backdropStateClass}" id="drawerBackdrop" aria-hidden="true"></div>
     <div class="left-narrative ${drawerStateClass}" id="leftNarrative" role="${compact ? 'dialog' : 'region'}" aria-label="患者诊疗详情">${narrativeHtml}</div>
     <div class="right-slots">
-      <div class="slot-section"><h3>${gameState.shiftType === 'night' ? '急诊留观' : '门诊'}</h3><div class="slot-grid ${gameState.shiftType === 'night' ? 'night-op-grid' : ''}">${opIndices.map(i=>renderSlotCell('op-'+String(i).padStart(2,'0'), getPatientBySlot('op-'+String(i).padStart(2,'0')), i)).join('')}</div></div>
-      <div class="slot-section"><h3>病房</h3><div class="slot-grid">${[1,2,3,4,5,6].map(i=>renderSlotCell('wd-'+String(i).padStart(2,'0'), getPatientBySlot('wd-'+String(i).padStart(2,'0')), i)).join('')}</div></div>
+      <div class="slot-section"><h3>${pixel('cross')}${gameState.shiftType === 'night' ? '急诊留观' : '门诊'}<small>${occupied('op-')} / ${opIndices.length}</small></h3><div class="slot-grid ${gameState.shiftType === 'night' ? 'night-op-grid' : ''}">${opIndices.map(i=>renderSlotCell('op-'+String(i).padStart(2,'0'), getPatientBySlot('op-'+String(i).padStart(2,'0')), i)).join('')}</div></div>
+      <div class="slot-section"><h3>${pixel('bed')}病房<small>${occupied('wd-')} / 6</small></h3><div class="slot-grid">${[1,2,3,4,5,6].map(i=>renderSlotCell('wd-'+String(i).padStart(2,'0'), getPatientBySlot('wd-'+String(i).padStart(2,'0')), i)).join('')}</div></div>
     </div>
     <aside class="patient-history" id="patientHistory" data-patient-id="${p ? escapeHtml(p.uid) : ''}" aria-labelledby="patientHistoryHeading" tabindex="-1">
       <div class="patient-history-header">
@@ -2021,13 +1862,11 @@ function renderGameHUD() {
 
 function renderSlotCell(slotKey, patient, index) {
     if (!patient) {
-        const label = slotKey.startsWith('op-') ? '门诊' : '病房';
-        return `<div class="slot-cell empty-slot" data-slot="${slotKey}">${label}${index}</div>`;
+        return `<div class="slot-cell empty-slot" data-slot="${slotKey}"><span class="bed-code">${slotKey.slice(-2)}</span>${pixel(slotKey.startsWith('op-')?'cross':'bed')}空位</div>`;
     }
     const tier = patient.severityTier;
     const isSelected = gameState.selectedPatientId === patient.uid;
-    const faceId = getDisplayFace(patient.faceId, tier);
-    const faceSvg = renderFace(faceId, 28);
+    const faceSvg = portrait(patient);
     const slotLabel = slotKey.startsWith('op-') ?
         (gameState.shiftType === 'night' ? '急诊留观' + index : '门诊' + index) :
         '病房' + index + '床';
@@ -2041,12 +1880,14 @@ function renderSlotCell(slotKey, patient, index) {
         ? `预计 ${formatTime(patient.surgeryState.completeAt)} 回床`
         : patient.label;
     const surgeryBadgeHtml = inSurgery ? '<span class="slot-surgery-badge">手术中</span>' : '';
-    return `<div class="slot-cell ${extraClass}" data-slot="${slotKey}" title="${escapeHtml(patient.name)} · ${escapeHtml(slotSubtitle)}">
+    return `<button type="button" aria-pressed="${isSelected}" class="slot-cell ${extraClass}" data-slot="${slotKey}" title="${escapeHtml(patient.name)} · ${escapeHtml(slotSubtitle)}">
+<span class="bed-code">${slotKey.slice(-2)}</span>
 ${surgeryBadgeHtml}
+${patient.critical && !patient.stabilized && !inSurgery ? `<b class="bed-alert">${patient.deathCountdown}′</b>` : ''}
 <span class="slot-face">${faceSvg}</span>
 <span class="slot-name">${escapeHtml(patient.name)}</span>
 <span class="slot-label">${escapeHtml(slotSubtitle)}</span>
-      </div>`;
+      </button>`;
 }
 
 function attachSettingsHorizontalScrollLock(panel) {

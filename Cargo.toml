@@ -1,6 +1,6 @@
 [package]
 name = "doctor-demo"
-version = "0.1.1"
+version = "0.1.2"
 description = "值班医生模拟器 · 精神科试玩版"
 authors = ["Doctor Simulator Contributors"]
 license = "MIT"

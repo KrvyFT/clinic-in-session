@@ -84,20 +84,6 @@ function resetPanels() {
     resetMobileUIState();
 }
 
-function levelPicker() {
-    const items = snapshot.progress.map((stars, i) =>
-        `<option value="${i+1}" ${i >= snapshot.unlocked ? 'disabled' : ''} ${gameState.shiftNumber === i+1 ? 'selected' : ''}>第${i+1}班 ${i >= snapshot.unlocked ? '未解锁' : '★'.repeat(stars)}</option>`);
-    return `<label>关卡 <select id="levelPicker">${items.join('')}</select></label>`;
-}
-
-document.addEventListener('change', event => {
-    if (event.target.id === 'levelPicker') {
-        gameState.shiftNumber = Number(event.target.value);
-        renderScreen();
-        document.getElementById('levelPicker').focus();
-    }
-});
-
 function startShift({openTutorial = false} = {}) {
     const start = () => dispatch({
         kind:'start', mode:'campaign', department:'psychiatry',
@@ -224,6 +210,7 @@ document.addEventListener('click', (e) => {
     }
 });
 document.addEventListener('keydown', (event) => {
+    if (event.defaultPrevented) return;
     if (event.key === 'Escape') {
         if (document.querySelector('.abbrev-popover')) {
             closeAbbrevPopover();

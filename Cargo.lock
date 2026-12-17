@@ -592,7 +592,7 @@ dependencies = [
 
 [[package]]
 name = "doctor-demo"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "rand",
  "serde",
