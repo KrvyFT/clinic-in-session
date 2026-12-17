@@ -1,0 +1,128 @@
+{
+  "groups": [
+    {
+      "title": "精神状态评估",
+      "options": [
+        {
+          "id": "psych_thought",
+          "displayName": "思维内容与过程评估",
+          "timeCost": 5,
+          "pinyinInitials": "swnrygcpg"
+        },
+        {
+          "id": "psych_behavior",
+          "displayName": "言语、行为与精神运动评估",
+          "timeCost": 5,
+          "pinyinInitials": "yyxwyjsydpg"
+        },
+        {
+          "id": "psych_mood",
+          "displayName": "情绪与情感评估",
+          "timeCost": 5,
+          "pinyinInitials": "qxyqgpg"
+        },
+        {
+          "id": "psych_history",
+          "displayName": "发作与用药史访谈",
+          "timeCost": 5,
+          "pinyinInitials": "fzyyysft"
+        },
+        {
+          "id": "psych_perception",
+          "displayName": "知觉评估",
+          "timeCost": 5,
+          "pinyinInitials": "zjpg"
+        },
+        {
+          "id": "psych_cognition",
+          "displayName": "定向、注意与记忆评估",
+          "timeCost": 5,
+          "pinyinInitials": "dxzyyjypg"
+        }
+      ]
+    },
+    {
+      "title": "精神科常见检查",
+      "options": [
+        {
+          "id": "tsh",
+          "displayName": "促甲状腺激素（TSH）",
+          "timeCost": 20,
+          "pinyinInitials": "cjj"
+        },
+        {
+          "id": "cbc",
+          "displayName": "血常规（CBC）",
+          "timeCost": 15,
+          "pinyinInitials": "xcg"
+        },
+        {
+          "id": "cmp",
+          "displayName": "电解质面板（电解质）",
+          "timeCost": 20,
+          "pinyinInitials": "djz"
+        },
+        {
+          "id": "ecg",
+          "displayName": "心电图（ECG）",
+          "timeCost": 10,
+          "pinyinInitials": "xdt"
+        },
+        {
+          "id": "head_ct",
+          "displayName": "头颅计算机断层扫描（头颅 CT）",
+          "timeCost": 25,
+          "pinyinInitials": "tlct"
+        },
+        {
+          "id": "eeg",
+          "displayName": "脑电图（EEG）",
+          "timeCost": 30,
+          "pinyinInitials": "ndt"
+        },
+        {
+          "id": "glu",
+          "displayName": "血糖（Glu）",
+          "timeCost": 5,
+          "pinyinInitials": "xt"
+        },
+        {
+          "id": "ft4",
+          "displayName": "游离甲状腺素（FT4）",
+          "timeCost": 20,
+          "pinyinInitials": "yljzx"
+        },
+        {
+          "id": "hepatic",
+          "displayName": "肝功能（肝功）",
+          "timeCost": 20,
+          "pinyinInitials": "gg"
+        },
+        {
+          "id": "ua",
+          "displayName": "尿常规（UA）",
+          "timeCost": 15,
+          "pinyinInitials": "ncg"
+        },
+        {
+          "id": "abg",
+          "displayName": "动脉血气分析（ABG）",
+          "timeCost": 15,
+          "pinyinInitials": "dmxq"
+        },
+        {
+          "id": "mri",
+          "displayName": "磁共振成像（MRI）",
+          "timeCost": 30,
+          "pinyinInitials": "mri"
+        },
+        {
+          "id": "ctn",
+          "displayName": "肌钙蛋白（cTn）",
+          "timeCost": 20,
+          "pinyinInitials": "jg"
+        }
+      ]
+    }
+  ]
+}

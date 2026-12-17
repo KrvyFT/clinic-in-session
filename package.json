@@ -1,0 +1,16 @@
+{
+  "name": "doctor-simulator-desktop-demo",
+  "private": true,
+  "version": "0.1.1",
+  "scripts": {
+    "test": "cargo test --locked --no-default-features",
+    "test:ui": "cargo build --example test_bridge --locked --no-default-features && node tests/desktop.cjs",
+    "release:linux": "tauri build --ci --bundles deb,appimage",
+    "release:windows": "tauri build --ci --bundles nsis",
+    "release:mac": "tauri build --ci --target universal-apple-darwin --bundles app,dmg"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1",
+    "playwright": "1.66.0"
+  }
+}

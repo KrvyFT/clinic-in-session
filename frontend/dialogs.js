@@ -1,0 +1,679 @@
+function showModal(title, bodyText, buttons) {
+    const container = document.getElementById('modalContainer');
+    if (!container) return;
+    let btnsHtml = '';
+    if (buttons) {
+        buttons.forEach(b => {
+            btnsHtml +=
+                `<button class="${b.cls || 'btn-primary'}" data-modal-action="${b.label}">${b.label}</button>`;
+        });
+    }
+    container.innerHTML = `<div class="modal-backdrop" id="modalBackdrop">
+<div class="modal-panel" role="dialog" aria-modal="true">
+  <div class="modal-header"><h2>${title}</h2><button class="modal-close" id="modalClose">×</button></div>
+  <div class="modal-body"><p>${bodyText}</p></div>
+  <div class="modal-actions">${btnsHtml}</div>
+</div>
+      </div>`;
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.querySelectorAll('[data-modal-action]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const label = btn.dataset.modalAction;
+            const b = buttons?.find(bb => bb.label === label);
+            if (b) b.action();
+        });
+    });
+    document.getElementById('modalBackdrop').addEventListener('click', event => {
+        if (event.target.id === 'modalBackdrop') closeModal();
+    });
+    applyStaggerEntrance(document.querySelector('.modal-body'), ':scope > *', 8);
+    document.getElementById('modalClose')?.focus();
+    if (typeof audioEngine !== 'undefined' && typeof audioEngine.syncMusicState === 'function') {
+        audioEngine.syncMusicState();
+    }
+}
+
+function showModalHTML(html, options = {}) {
+    const container = document.getElementById('modalContainer');
+    if (!container) return;
+    const panelClass = options && options.panelClass ? ` ${options.panelClass}` : '';
+    container.innerHTML = `<div class="modal-backdrop" id="modalBackdrop"><div class="modal-panel${panelClass}" role="dialog" aria-modal="true">${html}</div></div>`;
+    document.getElementById('modalBackdrop').addEventListener('click', event => {
+        if (event.target.id === 'modalBackdrop') closeModal();
+    });
+    applyStaggerEntrance(document.querySelector('.modal-body'), ':scope > *', 8);
+    document.getElementById('modalClose')?.focus();
+    if (typeof audioEngine !== 'undefined' && typeof audioEngine.syncMusicState === 'function') {
+        audioEngine.syncMusicState();
+    }
+}
+
+function closeModal() {
+    const container = document.getElementById('modalContainer');
+    if (container) container.innerHTML = '';
+    if (typeof onTutorialModalClosed === 'function') {
+        onTutorialModalClosed();
+    }
+    if (typeof audioEngine !== 'undefined' && typeof audioEngine.syncMusicState === 'function') {
+        audioEngine.syncMusicState();
+    }
+}
+
+function isClinicalHintActive(kind = '') {
+    if (gameState.settings && gameState.settings.hintsEnabled) return true;
+    if (typeof isTutorialTempHintActive === 'function' && isTutorialTempHintActive(kind)) {
+        return true;
+    }
+    return false;
+}
+
+function closeAbbrevPopover() {
+    const container = document.getElementById('abbrevPopoverContainer');
+    if (container) container.innerHTML = '';
+}
+
+function normalizeExamText(text) {
+    return text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+}
+
+function matchesExam(fields, query) {
+    // Match ordered fragments such as “肾超” without requiring adjacent characters.
+    return fields.some(field => {
+        let offset = 0;
+        for (const char of query) {
+            const index = field.indexOf(char, offset);
+            if (index < 0) return false;
+            offset = index + 1;
+        }
+        return true;
+    });
+}
+
+function getExamGroups(patient, showHint) {
+    const assessmentTitle = '精神状态评估';
+    const checks = patient.options.exam.map(chk => {
+        const fields = [chk.displayName, chk.pinyinInitials || '', chk.id];
+        if (chk.category === 'mental_state') fields.push(assessmentTitle);
+        return {
+            chk, isRec: chk.hint, frequency: chk.frequency ?? 0, minutes: chk.minutes,
+            fields: fields.map(normalizeExamText),
+            isDone: patient.examsDone.some(item => item.id === chk.id)
+        };
+    });
+    checks.sort((a, b) => (showHint && Number(b.isRec) - Number(a.isRec)) || b.frequency - a.frequency);
+    const assessment = checks.filter(e => e.chk.category === 'mental_state');
+    const general = checks.filter(e => e.chk.category !== 'mental_state');
+    return [
+        ...(assessment.length ? [{ title: assessmentTitle, items: assessment }] : []),
+        { title: getDeptName(gameState.department) + '常见检查', items: general.filter(e => e.frequency >= 2) },
+        { title: '其他一般检查', items: general.filter(e => e.frequency < 2) }
+    ];
+}
+
+function openExamModal(patientId) {
+    const p = gameState.patients.find(pp => pp.uid === patientId);
+    if (!p || p.inSurgery || p.status !== 'active') return;
+    const showHint = isClinicalHintActive('exam');
+    const groups = getExamGroups(p, showHint);
+    const checks = groups.flatMap(g => g.items);
+    const remaining = checks.filter(e => e.isRec && !e.isDone).length;
+    const selected = new Set();
+    const hint = showHint ? `<div class="modal-hint-banner">${gameState.settings.hintsEnabled ? '临床提示' : '教学指引'} · ${remaining ? '还有 ' + remaining + ' 项推荐检查，已在各组内标出。' : '当前没有待做的推荐检查。'}</div>` : '';
+    if (typeof notifyTutorialAction === 'function') notifyTutorialAction('exam_modal_open');
+    showModalHTML(`
+        <div class="modal-header"><h2>开具检查 · ${escapeHtml(p.name)}</h2>
+            <button class="modal-close" id="modalClose" aria-label="关闭">×</button></div>
+        <input type="search" class="pharmacy-search" id="examSearch" aria-label="搜索检查"
+            placeholder="搜索检查名称、英文缩写或拼音首字母" autocomplete="off">
+        <div class="modal-body" id="examList">${hint}
+            ${groups.map(group => `<section class="exam-group">
+                <h3>${escapeHtml(group.title)}</h3>
+                <div class="exam-grid">${group.items.map(entry => {
+                    const { chk, isDone, minutes } = entry;
+                    const marked = showHint && entry.isRec && !isDone;
+                    return `<button class="short-list-option ${marked ? 'hint-highlight' : ''}"
+                        data-exam-id="${chk.id}" aria-pressed="false" ${isDone ? 'disabled' : ''}>
+                        <span>${escapeHtml(chk.displayName)}</span>
+                        <span class="option-right-tags">${marked ? '<span class="hint-badge">提示</span>' : ''}
+                            ${isDone ? '已做' : minutes + ' 分钟'}</span>
+                    </button>`;
+                }).join('')}</div>
+            </section>`).join('')}
+            <p id="examEmpty" hidden>没有匹配的检查，试试更短的关键词。</p>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-ghost" id="examClose">取消</button>
+            <button class="btn-primary" id="examConfirm" disabled aria-live="polite">确认开具 · 0 项 · 0 分钟</button>
+        </div>`, { panelClass: 'exam-panel' });
+    const list = document.getElementById('examList');
+    const search = document.getElementById('examSearch');
+    const confirm = document.getElementById('examConfirm');
+    const buttons = list.querySelectorAll('[data-exam-id]');
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('examClose').addEventListener('click', closeModal);
+    buttons.forEach((button, index) => {
+        const entry = checks[index];
+        button.addEventListener('click', () => {
+            if (selected.has(entry)) selected.delete(entry);
+            else selected.add(entry);
+            button.classList.toggle('selected', selected.has(entry));
+            button.setAttribute('aria-pressed', String(selected.has(entry)));
+            const minutes = [...selected].reduce((sum, item) => sum + item.minutes, 0);
+            confirm.disabled = !selected.size;
+            confirm.textContent = `确认开具 · ${selected.size} 项 · ${minutes} 分钟`;
+        });
+    });
+    search.addEventListener('input', () => {
+        const query = normalizeExamText(search.value);
+        buttons.forEach((button, index) => {
+            button.hidden = !matchesExam(checks[index].fields, query);
+        });
+        list.querySelectorAll('.exam-group').forEach(group => {
+            group.hidden = !group.querySelector('button:not([hidden])');
+        });
+        document.getElementById('examEmpty').hidden = !!list.querySelector('button:not([hidden])');
+        list.scrollTop = 0;
+    });
+    confirm.addEventListener('click', () => {
+        if (!selected.size || p.status !== 'active' || p.inSurgery) return;
+        clinical(p, 'exam', [...selected].map(entry => entry.chk.id));
+    });
+}
+
+function openDiagnosisModal(patientId) {
+    const p = gameState.patients.find(pp => pp.uid === patientId);
+    if (!p || p.inSurgery) return;
+    const showHint = isClinicalHintActive('diagnosis');
+    const isTempTutorialHint = !gameState.settings.hintsEnabled && showHint;
+    const opts = p.options.diagnosis.map(opt => ({
+        ...opt, label: opt.displayName, correct: opt.hint,
+        primaryDept: p.caseData.diagnosisOptions.find(d => d.id === opt.id)?.primaryDept
+    }));
+    const correctOpt = opts.find(o => o.correct);
+    const crossDeptHint = correctOpt && correctOpt.primaryDept && correctOpt.primaryDept !== gameState.department
+        ? `（主责科室为${getDeptPrimaryName(correctOpt.primaryDept)}，确诊后建议申请会诊）`
+        : '';
+    const hintBannerHtml = showHint
+        ? `<div class="modal-hint-banner">${isTempTutorialHint ? '教学指引：' : '临床提示：'}已标出符合当前病历与检查线索的诊断方向${crossDeptHint}。</div>`
+        : '';
+    let html = `<div class="modal-header"><h2>诊断 · ${escapeHtml(p.name)}</h2>
+<button class="modal-close" id="modalClose">×</button></div>
+<div class="modal-body">${hintBannerHtml}`;
+    opts.forEach(o => {
+        const isRightHint = showHint && o.correct;
+        html += `<div class="diag-option ${isRightHint ? 'hint-highlight' : ''}" data-diag-id="${escapeHtml(o.id)}" style="cursor:pointer;">
+  <input type="radio" name="diag" value="${escapeHtml(o.id)}" ${p.diagnosisId===o.id?'checked':''}>
+  <span>${escapeHtml(o.label)}</span>
+  <span style="font-size:11px;color:var(--muted);">${getDeptPrimaryName(o.primaryDept)}</span>
+  ${isRightHint ? '<span class="hint-badge">提示</span>' : ''}
+</div>`;
+    });
+    html +=
+        `</div><div class="modal-actions"><button class="btn-secondary" id="diagClose">取消</button><button class="btn-primary" id="diagConfirm">确认诊断</button></div>`;
+    if (typeof notifyTutorialAction === 'function') notifyTutorialAction('diag_modal_open');
+    showModalHTML(html);
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('diagClose').addEventListener('click', closeModal);
+    document.querySelectorAll('.diag-option').forEach(el => {
+        el.addEventListener('click', () => {
+            document.querySelectorAll('.diag-option').forEach(d => d.classList.remove(
+                'selected'));
+            el.classList.add('selected');
+            el.querySelector('input').checked = true;
+        });
+    });
+    document.getElementById('diagConfirm').addEventListener('click', () => {
+        const selected = document.querySelector('input[name="diag"]:checked');
+        if (!selected) return;
+        const diagId = selected.value;
+        clinical(p, 'diagnosis', [diagId]);
+    });
+}
+
+function updateConsultButtonState(p) {
+    const btnConsult = document.getElementById('btnConsult');
+    if (!btnConsult) return;
+    if (!p || p.inSurgery) {
+        btnConsult.disabled = true;
+        btnConsult.title = p?.inSurgery ? '患者正在手术中' : '请先给出诊断';
+        return;
+    }
+    if (!p.diagnosisId) {
+        btnConsult.disabled = true;
+        btnConsult.title = '请先给出诊断';
+        return;
+    }
+    const diag = p.caseData.diagnosisOptions.find(o => o.id === p.diagnosisId);
+    if (!diag || diag.primaryDept === gameState.department) {
+        btnConsult.disabled = true;
+        btnConsult.title = '该诊断属本科诊疗范围，无需会诊';
+    } else {
+        btnConsult.disabled = false;
+        btnConsult.title = '超出本科范围，可申请会诊';
+    }
+}
+
+function getSurgeryEligibility(p) {
+    if (!p || p.status !== 'active') return { allowed: false, reason: 'inactive' };
+    if (p.inSurgery) return { allowed: false, reason: 'in_surgery' };
+    const inWard = Boolean(p.slotKey && p.slotKey.startsWith('wd-'));
+    if (inWard || p.critical) {
+        return { allowed: true, reason: 'ok' };
+    }
+    return { allowed: false, reason: 'needs_admission' };
+}
+
+function openSurgeryModal(patientId) {
+    const p = gameState.patients.find(pp => pp.uid === patientId);
+    if (!p || p.status !== 'active') return;
+    const eligibility = getSurgeryEligibility(p);
+    if (!eligibility.allowed) {
+        if (eligibility.reason === 'needs_admission') {
+            showModal(
+                '需先收治入院',
+                '门诊患者需先收治入院，再安排手术。',
+                [
+                    {
+                        label: '去收治入院',
+                        action: () => {
+                            closeModal();
+                            handleTransfer(p.uid);
+                        }
+                    },
+                    {
+                        label: '知道了',
+                        action: () => closeModal(),
+                        cls: 'btn-secondary'
+                    }
+                ]
+            );
+        }
+        return;
+    }
+
+    const plan = surgeryPresentation(p);
+    const choices = plan.choices || [];
+    if (!choices.length) return;
+
+    const repeatWarning = p.surgeryResolved
+        ? '<div class="surgery-repeat-warn">提示：该患者已完成对症手术，再次预约手术将按重复手术扣分（-30 分）。</div>'
+        : '';
+    const noIndicationHint = gameState.settings.hintsEnabled && !plan.hasSurgicalIndication
+        ? '<div class="modal-hint-banner">临床提示：当前病例无手术指征，建议点击「取消」，优先采用药物/内科对症治疗。</div>'
+        : '';
+
+    let html = `<div class="modal-header"><h2>预约手术 · ${escapeHtml(p.name)}</h2>
+<button class="modal-close" id="modalClose" aria-label="关闭">×</button></div>
+<div class="modal-body">
+  ${repeatWarning}
+  ${noIndicationHint}
+  <p class="surgery-modal-hint">请结合当前病情在以下 3 个术式中选择一项（术前准备约 10 分钟，术后返回原床位）：</p>
+  <div class="surgery-option-list">`;
+
+    choices.forEach((choice) => {
+        const showHint = Boolean(gameState.settings.hintsEnabled && choice.hint);
+        html += `<div class="diag-option surgery-option ${showHint ? 'hint-highlight' : ''}" data-surgery-id="${escapeHtml(choice.id)}" style="cursor:pointer;">
+    <input type="radio" name="surgeryChoice" value="${escapeHtml(choice.id)}">
+    <div class="surgery-option-content">
+      <div class="surgery-option-head">
+        <span class="surgery-option-name">${escapeHtml(choice.displayName)}</span>
+        <span class="surgery-option-time">约 ${choice.durationMin ?? getSurgeryById(choice.id)?.durationMin} 分钟</span>
+        ${showHint ? '<span class="hint-badge">提示</span>' : ''}
+      </div>
+      <div class="surgery-option-desc">${escapeHtml(choice.description)}</div>
+    </div>
+  </div>`;
+    });
+
+    html += `</div></div>
+<div class="modal-actions">
+  <button class="btn-secondary" id="surgeryCancel">取消</button>
+  <button class="btn-primary" id="surgeryConfirm" disabled>确认预约</button>
+</div>`;
+
+    showModalHTML(html);
+    document.getElementById('modalClose')?.addEventListener('click', closeModal);
+    document.getElementById('surgeryCancel')?.addEventListener('click', closeModal);
+
+    const confirmBtn = document.getElementById('surgeryConfirm');
+    let selectedId = null;
+    document.querySelectorAll('.surgery-option').forEach(el => {
+        el.addEventListener('click', () => {
+            document.querySelectorAll('.surgery-option').forEach(item => item.classList.remove('selected'));
+            el.classList.add('selected');
+            const radio = el.querySelector('input[type="radio"]');
+            if (radio) radio.checked = true;
+            selectedId = el.dataset.surgeryId;
+            if (confirmBtn) confirmBtn.disabled = false;
+        });
+    });
+
+    confirmBtn?.addEventListener('click', () => {
+        if (!selectedId) return;
+        const chosen = choices.find(c => c.id === selectedId);
+        if (!chosen) return;
+        clinical(p, 'surgery', [selectedId]);
+    });
+}
+
+function openConsultModal(patientId) {
+    const p = gameState.patients.find(pp => pp.uid === patientId);
+    if (!p || p.inSurgery) return;
+    if (!p.diagnosisId) return;
+    const diag = p.caseData.diagnosisOptions.find(o => o.id === p.diagnosisId);
+    if (!diag || diag.primaryDept === gameState.department) return;
+    const showHint = isClinicalHintActive('consult');
+    const correctDept = diag.primaryDept;
+    let targetDepts = DEPARTMENTS.filter(d => d.id !== gameState.department);
+    if (showHint) {
+        targetDepts = [...targetDepts].sort((a, b) => Number(b.id === correctDept) - Number(a.id === correctDept));
+    }
+    const consultHintHtml = showHint
+        ? `<div class="modal-hint-banner">临床提示：当前诊断主责科室为<strong>${escapeHtml(getDeptName(correctDept))}</strong>，已为您置顶标出。</div>`
+        : '';
+    let html = `<div class="modal-header"><h2>会诊申请 · ${escapeHtml(p.name)}</h2>
+<button class="modal-close" id="modalClose">×</button></div>
+<div class="modal-body">${consultHintHtml}<p>选择会诊科室：</p>`;
+    targetDepts.forEach(d => {
+        const isTarget = showHint && d.id === correctDept;
+        html += `<div class="short-list-option ${isTarget ? 'hint-highlight' : ''}" data-dept-id="${d.id}" style="cursor:pointer;">
+  <span>${d.name}</span>
+  ${isTarget ? '<span class="hint-badge">提示</span>' : ''}
+</div>`;
+    });
+    html +=
+        `</div><div class="modal-actions"><button class="btn-secondary" id="consultClose">取消</button></div>`;
+    showModalHTML(html);
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('consultClose').addEventListener('click', closeModal);
+    document.querySelectorAll('[data-dept-id]').forEach(el => {
+        el.addEventListener('click', () => {
+            const deptId = el.dataset.deptId;
+            clinical(p, 'consult', [deptId]);
+        });
+    });
+}
+
+function renderSelectionCheckMarkup() {
+    return `<span class="check-indicator select-check-badge" aria-hidden="true">
+      <svg viewBox="0 0 16 16" width="12" height="12" fill="none">
+        <path class="select-check-path" d="M3.2 8.4L6.5 11.6L12.8 4.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </span>`;
+}
+
+function triggerOptionSelectMotion(el, isSelected) {
+    if (!el || !el.classList) return;
+    el.classList.remove('is-just-selected', 'is-just-deselected');
+    void el.offsetWidth;
+    const cls = isSelected ? 'is-just-selected' : 'is-just-deselected';
+    el.classList.add(cls);
+    clearTimeout(el._selectMotionTimer);
+    el._selectMotionTimer = setTimeout(() => {
+        el.classList.remove('is-just-selected', 'is-just-deselected');
+    }, isSelected ? 340 : 200);
+}
+
+function updateConfirmCountButton(btnId, baseLabel, count, animateBadge = false) {
+    const btn = document.getElementById(btnId);
+    if (!btn) return;
+    const safeCount = Math.max(0, Number(count) || 0);
+    btn.innerHTML = safeCount > 0
+        ? `<span class="confirm-btn-text">${baseLabel}</span><span class="confirm-count-badge" aria-label="已选 ${safeCount} 项">${safeCount}</span>`
+        : `<span class="confirm-btn-text">${baseLabel}</span>`;
+    if (animateBadge && safeCount > 0) {
+        const badge = btn.querySelector('.confirm-count-badge');
+        if (badge) {
+            badge.classList.remove('is-bumping');
+            void badge.offsetWidth;
+            badge.classList.add('is-bumping');
+        }
+    }
+}
+
+function openDrugModal(patientId) {
+    const p = gameState.patients.find(pp => pp.uid === patientId);
+    if (!p || p.status !== 'active' || p.inSurgery) return;
+    const diagnosis = getSelectedPrescriptionDiagnosis(p);
+    if (!diagnosis) {
+        showModal('用药 · ' + escapeHtml(p.name), '请先开具诊断。', [
+            {label:'关闭', cls:'btn-secondary', action:closeModal}
+        ]);
+        return;
+    }
+    const choices = p.options.drug;
+    const catalog = new Map(DRUGS.map(d => [d.id, d]));
+    const selected = new Set(choices.filter(c => p.drugsUsed.includes(c.id)).map(c => c.id));
+    const showHint = p.diagnosisCorrect === true && isClinicalHintActive('drug');
+    const groups = [
+        ['drugCommon', '当前诊断常用药', choices.filter(c => c.common)],
+        ['drugOther', '其他精神科用药', choices.filter(c => !c.common)]
+    ];
+    function renderChoice(c) {
+        const checked = selected.has(c.id);
+        const highlighted = showHint && c.hint;
+        return `<button type="button" class="short-list-option treatment-choice-card${checked?' selected':''}${highlighted?' hint-highlight':''}"
+            data-drug-choice="${escapeHtml(c.id)}" role="checkbox" aria-checked="${checked}">
+            ${renderSelectionCheckMarkup()}<span class="choice-label-text">${escapeHtml(c.displayName)}</span>
+            ${highlighted ? '<span class="hint-badge">提示</span>' : ''}
+        </button>`;
+    }
+    showModalHTML(`
+        <div class="modal-header"><h2>用药 · ${escapeHtml(p.name)}</h2>
+            <button class="modal-close" id="modalClose" aria-label="关闭">×</button></div>
+        <p class="drug-diagnosis">当前诊断：<strong>${escapeHtml(diagnosis.label)}</strong></p>
+        <input type="search" class="pharmacy-search" id="drugSearch" aria-label="搜索药品"
+            placeholder="搜索药名、商品名、拼音或首字母" autocomplete="off">
+        <div class="modal-body" id="drugList">
+        ${groups.map(([id,title,items]) => `<section class="drug-group" id="${id}">
+            <h3>${title} <span>${items.length}</span></h3>
+            ${items.length ? `<div class="drug-grid">${items.map(renderChoice).join('')}</div>`
+                : '<p class="drug-muted">同诊断病例暂无常用药记录，可从下方选择。</p>'}
+        </section>`).join('')}
+        <p class="empty-state" id="drugEmpty" role="status" hidden>未找到匹配的药品，请换个关键词。</p>
+        </div>
+        <div class="modal-actions">
+            <button type="button" id="drugSelected" aria-pressed="false" disabled>只看已选</button>
+            <button class="btn-secondary" id="drugClose">取消</button>
+            <button class="btn-primary confirm-count-btn" id="drugConfirm" disabled>开立</button>
+        </div>`, {panelClass:'drug-panel'});
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('drugClose').addEventListener('click', closeModal);
+    const confirm = document.getElementById('drugConfirm');
+    const search = document.getElementById('drugSearch');
+    const list = document.getElementById('drugList');
+    const toggle = document.getElementById('drugSelected');
+    const rows = [...list.querySelectorAll('[data-drug-choice]')].map(button => {
+        const id = button.dataset.drugChoice;
+        const d = catalog.get(id);
+        const fields = [d.displayName, d.pinyin, d.pinyinInitials, id].filter(Boolean).map(normalizeExamText);
+        return {button, id, fields};
+    });
+    let onlySelected = false;
+    function filter() {
+        const query = normalizeExamText(search.value);
+        for (const {button, id, fields} of rows) {
+            button.hidden = (onlySelected && !selected.has(id)) || !matchesExam(fields, query);
+        }
+        for (const group of list.querySelectorAll('.drug-group')) {
+            const visible = group.querySelectorAll('[data-drug-choice]:not([hidden])').length;
+            group.querySelector('h3 span').textContent = visible;
+            group.hidden = !visible && (onlySelected || !!query);
+        }
+        document.getElementById('drugEmpty').hidden = !!list.querySelector('[data-drug-choice]:not([hidden])');
+    }
+    function update(animate = false) {
+        if (!selected.size) onlySelected = false;
+        toggle.disabled = confirm.disabled = !selected.size;
+        toggle.setAttribute('aria-pressed', String(onlySelected));
+        toggle.textContent = onlySelected ? '查看全部' : '只看已选';
+        updateConfirmCountButton('drugConfirm', '开立', selected.size, animate);
+        filter();
+    }
+    search.addEventListener('input', () => { filter(); list.scrollTop = 0; });
+    toggle.addEventListener('click', () => {
+        onlySelected = !onlySelected;
+        search.value = '';
+        update();
+        list.scrollTop = 0;
+    });
+    for (const {button, id} of rows) {
+        button.addEventListener('click', () => {
+            const select = !selected.has(id);
+            if (select) selected.add(id);
+            else selected.delete(id);
+            button.classList.toggle('selected', select);
+            button.setAttribute('aria-checked', String(select));
+            triggerOptionSelectMotion(button, select);
+            audioEngine.selectOption(select);
+            update(true);
+        });
+    }
+    update();
+    confirm.addEventListener('click', () => clinical(p, 'drug', [...selected]));
+}
+
+function openDeviceModal(patientId) {
+    const p = gameState.patients.find(pp => pp.uid === patientId);
+    if (!p || p.inSurgery) return;
+        const showHint = isClinicalHintActive('device');
+        let choices = p.options.device;
+        if (showHint) {
+            choices = [...choices].sort((a, b) => Number(b.hint) - Number(a.hint));
+        }
+        const devHintBanner = showHint && (p.caseData.correctDeviceIds || []).length === 0
+            ? '<div class="modal-hint-banner">临床提示：本病例无必须使用的仪器治疗，如无需要可点击取消。</div>'
+            : '';
+        let html = `<div class="modal-header"><h2>仪器 · ${escapeHtml(p.name)}</h2>
+  <button class="modal-close" id="modalClose">×</button></div>
+  <div class="modal-body">${devHintBanner}<p style="font-size:12px;color:var(--muted);margin-bottom:6px;">可多选</p>`;
+        choices.forEach(c => {
+            const selected = p.devicesUsed.includes(c.id);
+            const isRight = showHint && c.hint;
+            html += `<div class="short-list-option treatment-choice-card ${selected?'selected':''} ${isRight?'hint-highlight':''}" data-device-choice="${c.id}" role="checkbox" aria-checked="${selected ? 'true' : 'false'}" tabindex="0">
+    ${renderSelectionCheckMarkup()}
+    <span class="choice-label-text">${escapeHtml(c.displayName)}</span>
+    ${isRight?'<span class="hint-badge">提示</span>':''}
+  </div>`;
+        });
+        html +=
+            `</div><div class="modal-actions"><button class="btn-secondary" id="devClose">取消</button><button class="btn-primary confirm-count-btn" id="devConfirm">使用</button></div>`;
+        showModalHTML(html);
+        document.getElementById('modalClose').addEventListener('click', closeModal);
+        document.getElementById('devClose').addEventListener('click', closeModal);
+        let selectedDevs = [...p.devicesUsed];
+        updateConfirmCountButton('devConfirm', '使用', selectedDevs.length, false);
+        document.querySelectorAll('[data-device-choice]').forEach(el => {
+            const toggleDeviceChoice = () => {
+                const id = el.dataset.deviceChoice;
+                const willSelect = !selectedDevs.includes(id);
+                if (willSelect) {
+                    selectedDevs.push(id);
+                } else {
+                    selectedDevs = selectedDevs.filter(d => d !== id);
+                }
+                el.classList.toggle('selected', willSelect);
+                el.setAttribute('aria-checked', willSelect ? 'true' : 'false');
+                triggerOptionSelectMotion(el, willSelect);
+                if (typeof audioEngine !== 'undefined' && typeof audioEngine.selectOption === 'function') {
+                    audioEngine.selectOption(willSelect);
+                }
+                updateConfirmCountButton('devConfirm', '使用', selectedDevs.length, true);
+            };
+            el.addEventListener('click', toggleDeviceChoice);
+            el.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleDeviceChoice();
+                }
+            });
+        });
+        document.getElementById('devConfirm').addEventListener('click', () => {
+            clinical(p, 'device', selectedDevs);
+        });
+}
+
+function showUrgentWardVacate(p) {
+    const wardPatients = gameState.patients
+        .filter(item => item.status === 'active' && item.slotKey?.startsWith('wd-') && !item.inSurgery)
+        .sort((a, b) => a.slotKey.localeCompare(b.slotKey));
+    let html = `<div class="modal-header"><h2>加急腾床 · ${escapeHtml(p.name)}</h2>
+        <button class="modal-close" id="modalClose" aria-label="关闭">×</button></div>
+        <div class="modal-body">${wardPatients.length
+            ? '<p>请选择一名当前病房患者办理出院：</p>'
+            : '<p>当前病房患者均在手术中，暂无法加急腾床。</p>'}`;
+    wardPatients.forEach(patient => {
+        html += `<div class="short-list-option" data-urgent-discharge-uid="${escapeHtml(patient.uid)}" role="button" tabindex="0" style="cursor:pointer;">
+            <span>${escapeHtml(patient.name)}</span>
+            <span style="color:var(--muted);font-size:12px;">${escapeHtml(getSlotLabel(patient.slotKey))}</span>
+        </div>`;
+    });
+    html += `</div><div class="modal-actions"><button class="btn-secondary" id="urgentVacateCancel">取消</button></div>`;
+    showModalHTML(html);
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('urgentVacateCancel').addEventListener('click', closeModal);
+    document.querySelectorAll('[data-urgent-discharge-uid]').forEach(row => {
+        const choosePatient = () => {
+            const chosen = gameState.patients.find(item =>
+                item.uid === row.dataset.urgentDischargeUid
+            );
+            if (!chosen || chosen.status !== 'active' ||
+                !chosen.slotKey?.startsWith('wd-')) return;
+            clinical(p, 'expedite', [chosen.uid]);
+        };
+        row.addEventListener('click', choosePatient);
+        row.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                choosePatient();
+            }
+        });
+    });
+}
+
+function handleTransfer(patientId) {
+    const p = gameState.patients.find(pp => pp.uid === patientId);
+    if (!p || p.status !== 'active' || p.inSurgery) return;
+    const freeWard = gameState.patients.filter(p => p.status === 'active' && p.slotKey.startsWith('wd-')).length < 6;
+    const alreadyInWard = p.slotKey?.startsWith('wd-');
+    if (!alreadyInWard) {
+        if (freeWard) {
+            showModal('收治入院', '患者将转入当前空病房床。', [{
+                label: '收治入院',
+                action: () => clinical(p, 'admit')
+            }, {
+                label: '申请转科',
+                action: () => clinical(p, 'transfer'),
+                cls: 'btn-secondary'
+            }, {
+                label: '取消',
+                action: () => closeModal(),
+                cls: 'btn-secondary'
+            }]);
+        } else {
+            showModal('病房满员', '病房已满，可以申请转科或加急腾床。', [{
+                label: '加急腾床',
+                action: () => showUrgentWardVacate(p)
+            }, {
+                label: '申请转科',
+                action: () => clinical(p, 'transfer'),
+                cls: 'btn-secondary'
+            }, {
+                label: '取消',
+                action: () => closeModal(),
+                cls: 'btn-secondary'
+            }]);
+        }
+        return;
+    }
+    if (!freeWard) {
+        // 已在病房的患者保持原有转科流程。
+        showModal('病房满员', '病房已满，可以申请转科或加急腾床。', [{
+            label: '申请转科',
+            action: () => clinical(p, 'transfer'),
+            cls: 'btn-secondary'
+        }, { label: '取消', action: () => closeModal(), cls: 'btn-secondary' }]);
+        return;
+    }
+    clinical(p, 'admit');
+}

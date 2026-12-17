@@ -1,0 +1,319 @@
+[
+  {
+    "id": "ns_iv",
+    "displayName": "0.9%氯化钠注射液",
+    "indication": "体液补充；静脉用药溶媒",
+    "category": "补液电解质",
+    "pinyin": "luhuana",
+    "pinyinInitials": "lhnzsy",
+    "tags": [
+      "补液",
+      "肾内"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "furosemide_tab",
+    "displayName": "呋塞米片（速尿）",
+    "indication": "水肿、心衰、部分高血压的利尿",
+    "category": "利尿",
+    "pinyin": "fusaimi",
+    "pinyinInitials": "fsm",
+    "tags": [
+      "利尿",
+      "心内",
+      "肾内"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "hydrochlorothiazide",
+    "displayName": "氢氯噻嗪片",
+    "indication": "轻中度高血压与水肿利尿【审】",
+    "category": "利尿",
+    "pinyin": "qinglvsaiqin",
+    "pinyinInitials": "qlsq",
+    "tags": [
+      "利尿",
+      "心内"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "nifedipine",
+    "displayName": "硝苯地平片（心痛定）",
+    "indication": "高血压、心绞痛【审】",
+    "category": "降压",
+    "pinyin": "xiaobendiping",
+    "pinyinInitials": "xbdp",
+    "tags": [
+      "降压",
+      "心内"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "metoprolol",
+    "displayName": "酒石酸美托洛尔片（倍他乐克）",
+    "indication": "心率血压控制【审】",
+    "category": "降压",
+    "pinyin": "meituoluoer",
+    "pinyinInitials": "mteer",
+    "tags": [
+      "降压",
+      "心内"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "nitroglycerin",
+    "displayName": "硝酸甘油片",
+    "indication": "心绞痛急救【审】",
+    "category": "心血管",
+    "pinyin": "xiaosuangan",
+    "pinyinInitials": "xsgy",
+    "tags": [
+      "心绞痛",
+      "心内"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "digoxin",
+    "displayName": "地高辛片",
+    "indication": "慢性心衰、部分心律失常【审】",
+    "category": "心血管",
+    "pinyin": "digaoxin",
+    "pinyinInitials": "dgx",
+    "tags": [
+      "心血管",
+      "心内"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "amiodarone",
+    "displayName": "盐酸胺碘酮片（可达龙）",
+    "indication": "心律失常【审】",
+    "category": "心血管",
+    "pinyin": "andiantong",
+    "pinyinInitials": "adt",
+    "tags": [
+      "抗心律失常",
+      "心内"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "morphine_inj",
+    "displayName": "盐酸吗啡注射液",
+    "indication": "急性左心衰/剧痛【精麻，审】",
+    "category": "镇痛",
+    "pinyin": "mafei",
+    "pinyinInitials": "mf",
+    "tags": [
+      "镇痛",
+      "精麻"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "metformin",
+    "displayName": "盐酸二甲双胍片（格华止）",
+    "indication": "2型糖尿病口服降糖【审】",
+    "category": "降糖",
+    "pinyin": "erjiashuanggua",
+    "pinyinInitials": "ejsg",
+    "tags": [
+      "降糖",
+      "内分泌"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "pred_tab",
+    "displayName": "醋酸泼尼松片",
+    "indication": "口服糖皮质激素【审】",
+    "category": "激素免疫抑制",
+    "pinyin": "posong",
+    "pinyinInitials": "pns",
+    "tags": [
+      "激素",
+      "全科"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "ceftriaxone",
+    "displayName": "注射用头孢曲松钠（罗氏芬）",
+    "indication": "抗感染【审】",
+    "category": "抗感染",
+    "pinyin": "toubaoqusong",
+    "pinyinInitials": "tbqs",
+    "tags": [
+      "抗感染",
+      "全科"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "acyclovir",
+    "displayName": "阿昔洛韦片",
+    "indication": "带状疱疹等疱疹病毒感染【审】",
+    "category": "抗感染",
+    "pinyin": "axiluowei",
+    "pinyinInitials": "axlw",
+    "tags": [
+      "抗病毒",
+      "皮肤"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "omeprazole",
+    "displayName": "奥美拉唑肠溶胶囊（洛赛克）",
+    "indication": "抑酸、溃疡、上消化道出血辅助【审】",
+    "category": "消化肝病",
+    "pinyin": "aomeilazuo",
+    "pinyinInitials": "amlz",
+    "tags": [
+      "抑酸",
+      "消化"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "albuterol",
+    "displayName": "硫酸沙丁胺醇吸入气雾剂（万托林）",
+    "indication": "支气管痉挛缓解【审】",
+    "category": "呼吸",
+    "pinyin": "shadinganchun",
+    "pinyinInitials": "sdac",
+    "tags": [
+      "呼吸"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "aminophylline",
+    "displayName": "氨茶碱注射液",
+    "indication": "支气管舒张（教学慎用）【审】",
+    "category": "呼吸",
+    "pinyin": "anchajian",
+    "pinyinInitials": "acj",
+    "tags": [
+      "呼吸"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "diazepam_iv",
+    "displayName": "地西泮注射液（安定）",
+    "indication": "癫痫持续状态等【审】",
+    "category": "神经抗癫痫",
+    "pinyin": "dixipan",
+    "pinyinInitials": "dxp",
+    "tags": [
+      "神经",
+      "急诊"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "levetiracetam",
+    "displayName": "左乙拉西坦片（开浦兰）",
+    "indication": "抗癫痫【审】",
+    "category": "神经抗癫痫",
+    "pinyin": "zuoyilaxitan",
+    "pinyinInitials": "zylxt",
+    "tags": [
+      "神经"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "carbamazepine",
+    "displayName": "卡马西平片（得理多）",
+    "indication": "抗癫痫、三叉神经痛等【审】",
+    "category": "神经抗癫痫",
+    "pinyin": "kamaxiping",
+    "pinyinInitials": "kmxp",
+    "tags": [
+      "神经"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "levothyroxine",
+    "displayName": "左甲状腺素钠片（优甲乐）",
+    "indication": "甲状腺功能减退替代【审】",
+    "category": "内分泌甲状腺",
+    "pinyin": "zuojiazhuang",
+    "pinyinInitials": "zjzx",
+    "tags": [
+      "内分泌"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "methimazole",
+    "displayName": "甲巯咪唑片（赛治）",
+    "indication": "抗甲状腺【审】",
+    "category": "内分泌甲状腺",
+    "pinyin": "jiaqiumizuo",
+    "pinyinInitials": "jqmz",
+    "tags": [
+      "内分泌"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "desmopressin",
+    "displayName": "醋酸去氨加压素片（弥凝）",
+    "indication": "中枢性尿崩等【审】",
+    "category": "内分泌甲状腺",
+    "pinyin": "quanjia",
+    "pinyinInitials": "qajys",
+    "tags": [
+      "内分泌"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "metoclopramide",
+    "displayName": "甲氧氯普胺片（胃复安）",
+    "indication": "恶心呕吐、胃动力【审】",
+    "category": "消化肝病",
+    "pinyin": "jiayang",
+    "pinyinInitials": "jylpa",
+    "tags": [
+      "消化"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "mecobalamin",
+    "displayName": "甲钴胺片（弥可保）",
+    "indication": "周围神经病变辅助【审】",
+    "category": "神经抗癫痫",
+    "pinyin": "jiaguan",
+    "pinyinInitials": "jga",
+    "tags": [
+      "神经",
+      "内分泌"
+    ],
+    "harmful": false
+  },
+  {
+    "id": "vitamin_b1",
+    "displayName": "维生素B1片",
+    "indication": "维生素B1缺乏【审】",
+    "category": "补液电解质",
+    "pinyin": "weishengsuB1",
+    "pinyinInitials": "wssb1",
+    "tags": [
+      "补液"
+    ],
+    "harmful": false
+  }
+]
