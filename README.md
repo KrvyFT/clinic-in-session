@@ -1,8 +1,16 @@
-# 值班医生模拟器 · 精神科试玩版 0.1.1
+# 接诊中 · Clinic in Session
 
-这是独立的 Rust / Tauri 2 桌面项目，离线运行。病例仅用于游戏。
+一款离线运行的值班医生模拟游戏。你在精神科接诊、查体、开检查、下诊断、选择治疗，还得赶在交班前把患者安排妥当。当前为 **0.1.1 精神科桌面试玩版**，使用 Rust 和 Tauri 2。
 
-## 在这台 Linux 电脑上试玩
+> 本项目仅用于游戏和教学演示，不是诊疗或处方工具。游戏的检查结果与判分不能作为现实中的医疗依据。
+
+## 上游与致谢
+
+本项目改编自 [tianxiao123456/Doctor_Simulator（值班医生模拟器）](https://github.com/tianxiao123456/Doctor_Simulator)。桌面版沿用了上游的界面与诊疗玩法，并将游戏逻辑移植到 Rust，通过 Tauri 接入桌面界面。感谢 TianxiaOMO 和上游贡献者。原有 MIT 许可与版权声明见 [LICENSE](LICENSE)。
+
+部分模拟病例改编自 [MentalBench（Hoyun Song 等，CC BY 4.0）](https://huggingface.co/datasets/hysong/MentalBench)、[CMB（Apache 2.0）](https://github.com/FreedomIntelligence/CMB) 和 [medical-o1-reasoning-SFT（Apache 2.0）](https://huggingface.co/datasets/FreedomIntelligence/medical-o1-reasoning-SFT)。这些内容经过中文改写或转为游戏病例结构，来源信息保留在病例记录中；数据集继续适用各自的许可，不随代码改为 MIT。
+
+## Linux 试玩
 
 在本目录执行 `./run-linux.sh`。它优先使用 release 中的 x86_64 AppImage，开启解压运行，避免依赖 FUSE 挂载权限。也可单独复制 AppImage，给它执行权限，用下面的命令运行。
 
@@ -10,7 +18,7 @@
 APPIMAGE_EXTRACT_AND_RUN=1 ./doctor-demo-0.1.1-x86_64.AppImage
 ```
 
-本机产物放在 release，校验命令为 `cd release && sha256sum -c SHA256SUMS`。发行文件、构建缓存和测试截图不随 Git 提交。当前包在 Arch Linux 上构建，较老的发行版可能需要以本机系统库重新构建。Deb 依赖 GTK 3 和 WebKitGTK 4.1。
+本地构建产物放在 release，仓库不包含安装包。校验命令为 `cd release && sha256sum -c SHA256SUMS`。发行文件、构建缓存和测试截图不随 Git 提交。当前包在 Arch Linux 上构建，较老的发行版可能需要以本机系统库重新构建。Deb 依赖 GTK 3 和 WebKitGTK 4.1。
 
 ## 游戏范围
 
@@ -20,7 +28,7 @@ APPIMAGE_EXTRACT_AND_RUN=1 ./doctor-demo-0.1.1-x86_64.AppImage
 
 诊断后打开用药弹窗。当前诊断常用药来自病历中同一诊断的药品合集，其他精神科用药显示 146 种精神科药品中其余的药物。补充药品只有在属于该诊断常用药时才列出。支持药名、商品名、拼音和首字母搜索，切换搜索词会保留勾选，可点“只看已选”复核。评分仍按患者本人的用药和仪器需求判定。
 
-病例、药品和检查源自 `/home/krvy/Documents/data/` 三份 JSON，快照在 database 目录，构建时嵌入，发行后不依赖原始路径。107 例中有 381 条检查结果。19 项检查加上病例独有的 8 项，共 27 项。检查 ID 只在当前病例 exams 中匹配，未命中显示“未见异常”，命中保留原文。精神状态评估也适用。146 种药品之外，从原项目目录补入病例引用的 25 种药物，单独列在补充药品.json。仪器、术式、科室和缩写取自原项目 js/data/catalogs.js。
+病例、药品和检查快照在 [database/](database/)，构建时嵌入，运行时无需外部数据文件。107 例中有 381 条检查结果。19 项检查加上病例独有的 8 项，共 27 项。检查 ID 只在当前病例 exams 中匹配，未命中显示“未见异常”，命中保留原文。精神状态评估也适用。146 种药品之外，从原项目目录补入病例引用的 25 种药物，单独列在补充药品.json。仪器、术式、科室和缩写取自原项目 js/data/catalogs.js。
 
 Rust 引擎由 src/lib.rs 统一处理命令和状态，catalog.rs 读取数据，options.rs 生成候选，clinical.rs 管理诊疗、手术和离院，shift.rs 推进时间、分床和计分。frontend 复用网页的页面模板、CSS、音效和交互，通过 Tauri 调用 Rust。发行包不加载原网页引擎。游戏在应用数据目录 com.krvy.doctor-demo 下写入 demo-v1.json，独立于网页存档。更换病例顺序会改变存档中的病例索引，因此更换病例库前应备份旧存档。
 
