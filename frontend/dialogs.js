@@ -97,7 +97,8 @@ function getExamGroups(patient, showHint) {
         return {
             chk, isRec: chk.hint, frequency: chk.frequency ?? 0, minutes: chk.minutes,
             fields: fields.map(normalizeExamText),
-            isDone: patient.examsDone.some(item => item.id === chk.id)
+            isDone: patient.examsDone.some(item => item.id === chk.id),
+            dueAt: chk.dueAt
         };
     });
     checks.sort((a, b) => (showHint && Number(b.isRec) - Number(a.isRec)) || b.frequency - a.frequency);
@@ -116,9 +117,9 @@ function openExamModal(patientId) {
     const showHint = isClinicalHintActive('exam');
     const groups = getExamGroups(p, showHint);
     const checks = groups.flatMap(g => g.items);
-    const remaining = checks.filter(e => e.isRec && !e.isDone).length;
+    const remaining = checks.filter(e => e.isRec && !e.isDone && e.dueAt == null).length;
     const selected = new Set();
-    const hint = showHint ? `<div class="modal-hint-banner">${gameState.settings.hintsEnabled ? '临床提示' : '教学指引'} · ${remaining ? '还有 ' + remaining + ' 项推荐检查，已在各组内标出。' : '当前没有待做的推荐检查。'}</div>` : '';
+    const hint = showHint ? `<div class="modal-hint-banner">${gameState.settings.hintsEnabled ? '临床提示' : '教学指引'} · ${remaining ? '还有 ' + remaining + ' 项推荐检查，已在各组内标出。' : '没有尚未开具的推荐检查。'}</div>` : '';
     if (typeof notifyTutorialAction === 'function') notifyTutorialAction('exam_modal_open');
     showModalHTML(`
         <div class="modal-header"><h2>开具检查 · ${escapeHtml(p.name)}</h2>
@@ -126,16 +127,19 @@ function openExamModal(patientId) {
         <input type="search" class="pharmacy-search" id="examSearch" aria-label="搜索检查"
             placeholder="搜索检查名称、英文缩写或拼音首字母" autocomplete="off">
         <div class="modal-body" id="examList">${hint}
+            <p class="exam-policy-note">开具后患者离开诊室，检查并行进行。继续接诊或待命；所有结果回报后，患者回来续诊。</p>
+            <p class="exam-policy-note">门诊完成任一项推荐检查即可拿到检查分。每位患者额外排查前两项免扣，第三项起每项扣 2 分，最多扣 10 分。</p>
             ${groups.map(group => `<section class="exam-group">
                 <h3>${escapeHtml(group.title)}</h3>
                 <div class="exam-grid">${group.items.map(entry => {
-                    const { chk, isDone, minutes } = entry;
-                    const marked = showHint && entry.isRec && !isDone;
+                    const { chk, isDone, minutes, dueAt } = entry;
+                    const isPending = Number.isFinite(dueAt);
+                    const marked = showHint && entry.isRec && !isDone && !isPending;
                     return `<button class="short-list-option ${marked ? 'hint-highlight' : ''}"
-                        data-exam-id="${chk.id}" aria-pressed="false" ${isDone ? 'disabled' : ''}>
+                        data-exam-id="${escapeHtml(chk.id)}" aria-pressed="false" ${isDone || isPending ? 'disabled' : ''}>
                         <span>${escapeHtml(chk.displayName)}</span>
                         <span class="option-right-tags">${marked ? '<span class="hint-badge">提示</span>' : ''}
-                            ${isDone ? '已做' : minutes + ' 分钟'}</span>
+                            ${isDone ? '结果已回' : isPending ? '待回报 · ' + formatTime(dueAt) : minutes + ' 分钟'}</span>
                     </button>`;
                 }).join('')}</div>
             </section>`).join('')}
@@ -143,7 +147,7 @@ function openExamModal(patientId) {
         </div>
         <div class="modal-actions">
             <button class="btn-ghost" id="examClose">取消</button>
-            <button class="btn-primary" id="examConfirm" disabled aria-live="polite">确认开具 · 0 项 · 0 分钟</button>
+            <button class="btn-primary" id="examConfirm" disabled aria-live="polite">确认开具 · 0 项</button>
         </div>`, { panelClass: 'exam-panel' });
     const list = document.getElementById('examList');
     const search = document.getElementById('examSearch');
@@ -158,9 +162,11 @@ function openExamModal(patientId) {
             else selected.add(entry);
             button.classList.toggle('selected', selected.has(entry));
             button.setAttribute('aria-pressed', String(selected.has(entry)));
-            const minutes = [...selected].reduce((sum, item) => sum + item.minutes, 0);
+            const minutes = Math.max(0, ...[...selected].map(item => item.minutes));
             confirm.disabled = !selected.size;
-            confirm.textContent = `确认开具 · ${selected.size} 项 · ${minutes} 分钟`;
+            confirm.textContent = selected.size
+                ? `确认开具 · ${selected.size} 项 · 最晚预计 ${formatTime(gameState.gameMinutes + minutes)}`
+                : '确认开具 · 0 项';
         });
     });
     search.addEventListener('input', () => {
@@ -447,7 +453,7 @@ function openDrugModal(patientId) {
     const showHint = p.diagnosisCorrect === true && isClinicalHintActive('drug');
     const groups = [
         ['drugCommon', '当前诊断常用药', choices.filter(c => c.common)],
-        ['drugOther', '其他精神科用药', choices.filter(c => !c.common)]
+        ['drugOther', '其他药品', choices.filter(c => !c.common)]
     ];
     function renderChoice(c) {
         const checked = selected.has(c.id);
@@ -462,6 +468,7 @@ function openDrugModal(patientId) {
         <div class="modal-header"><h2>用药 · ${escapeHtml(p.name)}</h2>
             <button class="modal-close" id="modalClose" aria-label="关闭">×</button></div>
         <p class="drug-diagnosis">当前诊断：<strong>${escapeHtml(diagnosis.label)}</strong></p>
+        <p class="drug-muted">能开立不等于有评分规则。提示里可能有可互相替代的方案，不必全选。</p>
         <input type="search" class="pharmacy-search" id="drugSearch" aria-label="搜索药品"
             placeholder="搜索药名、商品名、拼音或首字母" autocomplete="off">
         <div class="modal-body" id="drugList">

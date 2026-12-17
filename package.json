@@ -3,11 +3,13 @@
   "private": true,
   "version": "0.1.2",
   "scripts": {
-    "test": "cargo test --locked --no-default-features",
-    "test:ui": "cargo build --example test_bridge --locked --no-default-features && node tests/desktop.cjs",
-    "release:linux": "tauri build --ci --bundles deb,appimage",
-    "release:windows": "tauri build --ci --bundles nsis",
-    "release:mac": "tauri build --ci --target universal-apple-darwin --bundles app,dmg"
+    "test": "cargo test --manifest-path src-tauri/Cargo.toml --locked --no-default-features",
+    "test:ui": "cargo build --manifest-path src-tauri/Cargo.toml --example test_bridge --locked --no-default-features && node tests/desktop.cjs",
+    "build": "cargo build --manifest-path src-tauri/Cargo.toml --locked --release && node scripts/collect-release.mjs native",
+    "release:linux": "tauri build --ci --bundles deb,appimage && node scripts/collect-release.mjs linux",
+    "release:windows": "tauri build --ci --bundles nsis && node scripts/collect-release.mjs windows",
+    "release:windows:cross": "tauri build --ci --bundles nsis --runner cargo-xwin --target x86_64-pc-windows-msvc && node scripts/collect-release.mjs windows",
+    "release:mac": "tauri build --ci --target universal-apple-darwin --bundles app,dmg && node scripts/collect-release.mjs mac"
   },
   "devDependencies": {
     "@tauri-apps/cli": "2.13.1",

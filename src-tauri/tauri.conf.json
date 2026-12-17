@@ -1,0 +1,30 @@
+{
+    "$schema": "https://schema.tauri.app/config/2",
+    "productName": "Clinic in Session",
+    "version": "0.1.2",
+    "identifier": "com.antares.clinic-in-session",
+    "build": {
+        "frontendDist": "../frontend"
+    },
+    "app": {
+        "withGlobalTauri": true,
+        "windows": [
+            {
+                "title": "接诊中 · 精神科试玩版",
+                "width": 1280,
+                "height": 850,
+                "minWidth": 880,
+                "minHeight": 600,
+                "center": true
+            }
+        ]
+    },
+    "bundle": {
+        "active": true,
+        "icon": [
+            "icons/icon.png",
+            "icons/icon.ico",
+            "icons/icon.icns"
+        ]
+    }
+}

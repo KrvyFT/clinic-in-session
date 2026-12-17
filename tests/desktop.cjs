@@ -1,13 +1,14 @@
-// Run with cargo build --example test_bridge --no-default-features && node tests/desktop.cjs
+// Run with cargo build --manifest-path src-tauri/Cargo.toml --example test_bridge --no-default-features && node tests/desktop.cjs
 const {chromium}=require('playwright');
 const {spawn}=require('node:child_process');
 const assert=require('node:assert/strict');
 const {createInterface}=require('node:readline');
 const {pathToFileURL}=require('node:url');
 const path=require('node:path');
+const workup=require('../database/psychiatry/exams.json').resultsByCase;
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
- const engine=spawn('target/debug/examples/test_bridge',[],{stdio:['pipe','pipe','inherit']});
+ const engine=spawn('src-tauri/target/debug/examples/test_bridge',[],{stdio:['pipe','pipe','inherit']});
  const lines=createInterface({input:engine.stdout})[Symbol.asyncIterator]();
  const page=await browser.newPage({viewport:{width:1456,height:900},reducedMotion:'reduce'});
  const errors=[];
@@ -54,19 +55,34 @@ const path=require('node:path');
  await click('#btnPhysicalExam');
  await page.waitForFunction(()=>getSelectedPatient()?.physical);
  await click('#btnExam');
- const [hit,miss,expected]=await page.evaluate(()=>{
- const c=getSelectedPatient().caseData;
- return [c.exams[0].id,snapshot.checks.find(e=>!c.exams.some(x=>x.id===e.id)&&e.id.startsWith('psych_'))?.id||snapshot.checks.find(e=>!c.exams.some(x=>x.id===e.id)).id,c.exams[0].result];
+ const [examUid,caseId,hit,miss,expected,beforeExam]=await page.evaluate(()=>{
+ const p=getSelectedPatient();
+ const c=p.caseData;
+ return [p.uid,c.id,c.exams[0].id,'crp',c.exams[0].result,snapshot.now];
  });
- assert.equal(await page.locator('[data-exam-id]:enabled').count(),27);
+ assert.equal(await page.locator('[data-exam-id]:enabled').count(),66);
  await click('[data-exam-id="'+hit+'"]');
  await click('[data-exam-id="'+miss+'"]');
  await click('#examConfirm');
- await page.waitForFunction(()=>getSelectedPatient()?.examsDone.length===2);
- assert.deepEqual(await page.evaluate(()=>getSelectedPatient().examsDone.map(e=>e.result)),[expected,'未见异常']);
+ const examRow = page.locator('[data-examining-patient="'+examUid+'"]');
+ await examRow.waitFor();
+ assert.equal(await page.evaluate(()=>snapshot.now),beforeExam);
+ assert.equal(await page.evaluate(id=>gameState.patients[id].examsDone.length,examUid),0);
+ for(let n=0;n<3 && await examRow.count();n++){
+   const before=await page.evaluate(()=>snapshot.now);
+   await click('#btnStandby30');
+   await page.waitForFunction(t=>snapshot.now>t,before);
+ }
+ await examRow.waitFor({state:'detached'});
+ const after=await page.evaluate(id=>gameState.patients[id],examUid);
+ assert.equal(after.status,'active');
+ assert.deepEqual(Object.fromEntries(after.examsDone.map(e=>[e.id,e.result])),{[hit]:expected,[miss]:workup[caseId][miss]});
+ assert(await page.evaluate(()=>snapshot.notices.some(n=>n.includes('检查结果已回'))));
+ await page.evaluate(id=>selectPatient(id),examUid);
  await shot('game');
  await click('#btnDiag');
- await click('.diag-option');
+ const correctDiagId=await page.evaluate(()=>getSelectedPatient().caseData.correctDiagnosisId);
+ await click('.diag-option[data-diag-id="'+correctDiagId+'"]');
  await click('#diagConfirm');
  await page.waitForFunction(()=>getSelectedPatient()?.correct===true);
  await click('#btnDrug');

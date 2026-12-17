@@ -40,6 +40,8 @@ impl Game {
         self.score = 0;
         self.stars = 0;
         self.overtime = false;
+        self.overtime_settled = false;
+        self.exam_overtime = false;
         self.early = false;
         self.notices.clear();
         self.patients.clear();
@@ -65,10 +67,9 @@ impl Game {
     fn critical_slot_free(&self) -> bool {
         !self.easy()
             && self.critical_enabled
-            && !self
-                .patients
-                .iter()
-                .any(|p| p.critical && matches!(p.status.as_str(), "active" | "waiting"))
+            && !self.patients.iter().any(|p| {
+                p.critical && matches!(p.status.as_str(), "active" | "waiting" | "examining")
+            })
     }
 
     fn arrival(&mut self) {
@@ -163,21 +164,35 @@ impl Game {
     }
 
     pub(crate) fn assign_waiting(&mut self) {
-        // 返院保留原下标，以本次抵达时间排队，避免优先占用新空出的床位。
+        // Returning from testing is the continuation of the same visit.
         let mut queue: Vec<_> = self
             .patients
             .iter()
             .enumerate()
-            .filter(|(_, p)| p.status == "waiting")
-            .map(|(i, p)| (p.spawn, i, p.needs_admission || p.critical))
+            .filter(|(_, p)| p.status == "waiting" && (!self.exam_overtime || p.exam_followthrough))
+            .map(|(i, p)| {
+                let ward = p.critical
+                    || if p.exam_returning {
+                        p.exam_from_ward
+                    } else {
+                        p.needs_admission
+                    };
+                (!p.exam_returning, p.spawn, i, ward)
+            })
             .collect();
         queue.sort_unstable();
-        for (_, i, ward) in queue {
+        for (_, _, i, ward) in queue {
             if let Some(slot) = self.free_slot(ward, false) {
                 let p = &mut self.patients[i];
                 p.slot = slot;
                 p.status = "active".into();
-                let message = format!("{} 已入格", p.name);
+                let event = if p.exam_returning {
+                    "检查完成，已返回续诊"
+                } else {
+                    "已入格"
+                };
+                p.exam_returning = false;
+                let message = format!("{} {event}", p.name);
                 self.notify(message);
             }
         }
@@ -187,6 +202,7 @@ impl Game {
         enum Event {
             Arrival,
             Surgery(usize),
+            Exams(usize),
             Followup(usize),
         }
         let end = self.now;
@@ -197,6 +213,13 @@ impl Game {
             self.next_arrival = 0;
         }
         for (i, p) in self.patients.iter().enumerate() {
+            let times: std::collections::BTreeSet<_> = p
+                .pending_exams
+                .iter()
+                .map(|exam| exam.due_at)
+                .filter(|&at| at <= end)
+                .collect();
+            events.extend(times.into_iter().map(|at| (at, Event::Exams(i))));
             if p.surgery_until > 0 && p.surgery_until <= end {
                 events.push((p.surgery_until, Event::Surgery(i)));
             }
@@ -210,14 +233,15 @@ impl Game {
             self.now = at;
             match event {
                 Event::Arrival => {
-                    if !self.overtime {
+                    if !self.overtime && (!self.exam_overtime || at < self.end) {
                         self.arrival();
-                        schedule = true;
+                        schedule = !self.exam_overtime;
                     }
                 }
                 Event::Surgery(i) => self.settle_surgery(i),
+                Event::Exams(i) => self.settle_exams(i),
                 Event::Followup(i) => {
-                    if self.overtime {
+                    if self.overtime || (self.exam_overtime && at >= self.end) {
                         self.patients[i].followup_done = true
                     } else if self.patients[i].monitor["active"] != true {
                         self.followup(i, at)
@@ -329,6 +353,9 @@ impl Game {
             let dt = delta.min(self.now - p.spawn).max(0);
             match p.status.as_str() {
                 "discharged" => {
+                    if self.exam_overtime {
+                        continue;
+                    }
                     self.tick_discharged(i, delta);
                     let p = &self.patients[i];
                     if !p.followup_done
@@ -344,18 +371,21 @@ impl Game {
                 "waiting" => {
                     p.wait += dt;
                     if p.wait > 30
+                        && !p.exam_returning
                         && !p.critical
                         && p.severity < 3
                         && rand::thread_rng().gen_bool(0.18)
                     {
                         p.status = "left".into();
+                        p.pending_exams.clear();
                         self.stats.left += 1;
                         messages.push(format!("{} 候诊超时离院", p.name));
                     }
                 }
-                "active" if p.surgery_until == 0 => {
+                "active" | "examining" if p.surgery_until == 0 => {
                     p.progress(dt, rate, limit, allow_critical, &mut messages);
                     if p.status == "deceased" {
+                        p.pending_exams.clear();
                         self.stats.deaths += 1;
                     }
                 }
@@ -382,17 +412,47 @@ impl Game {
             .any(|p| p.status == "active" && p.critical && !p.stabilized && p.surgery_until == 0)
     }
 
-    // 加班时不能待命，手术床也不能操作。没有新的可操作患者时沿用交班手术结算。
+    // 两种加班各自独立结算：
+    // - 检查延时结束不中断仍在进行的抢救；
+    // - 抢救达到 60 分钟上限或无可操作患者时照常结算，但不踢走仍在续诊的检查患者。
     pub(crate) fn finish_empty_overtime(&mut self) {
-        if !self.overtime {
+        if self.phase != "game" {
             return;
         }
-        self.assign_waiting();
-        if !self
-            .patients
-            .iter()
-            .any(|p| p.status == "active" && p.surgery_until == 0)
-        {
+        if self.exam_overtime {
+            self.assign_waiting();
+            if !self.patients.iter().any(|p| {
+                p.exam_followthrough
+                    && matches!(p.status.as_str(), "examining" | "waiting" | "active")
+            }) {
+                self.exam_overtime = false;
+            }
+        }
+        if self.overtime {
+            self.assign_waiting();
+            let capped = self.now >= self.end + 60;
+            let no_operable = !self
+                .patients
+                .iter()
+                .any(|p| p.status == "active" && p.surgery_until == 0);
+            if capped || no_operable {
+                if capped
+                    && !self.overtime_settled
+                    && self
+                        .patients
+                        .iter()
+                        .any(|p| p.status == "active" && p.critical && !p.stabilized)
+                {
+                    self.stats.unstable_prognosis += 1;
+                }
+                self.overtime = false;
+                self.overtime_settled = true;
+                if self.exam_overtime {
+                    self.notify("抢救加班已结算，继续等待检查返诊患者完成接诊".into());
+                }
+            }
+        }
+        if self.now >= self.end && !self.overtime && !self.exam_overtime {
             self.finish(false);
         }
     }
@@ -404,12 +464,32 @@ impl Game {
         let old = self.now;
         let limit = if self.overtime {
             self.end + 60
+        } else if self.exam_overtime {
+            i32::MAX
         } else {
             self.end
         };
-        self.now = (old + self.minutes(minutes)).min(limit);
+        self.now = old.saturating_add(self.minutes(minutes)).min(limit);
+        if old <= self.end && self.now >= self.end && !self.exam_overtime {
+            let mut count = 0;
+            for p in &mut self.patients {
+                if p.status == "examining" && !p.pending_exams.is_empty() {
+                    p.exam_followthrough = true;
+                    count += 1;
+                }
+            }
+            if count > 0 {
+                self.exam_overtime = true;
+                if self.next_arrival >= self.end {
+                    self.next_arrival = 0;
+                }
+                self.notify(format!(
+                    "检查延时：等待 {count} 位患者返回并完成接诊，不再接收新患者"
+                ));
+            }
+        }
         let before = self.overtime;
-        if self.now >= self.end && !standby && self.rescuing() {
+        if self.now >= self.end && !standby && !self.overtime_settled && self.rescuing() {
             self.overtime = true;
         }
         self.process_events();
@@ -418,7 +498,7 @@ impl Game {
         if self.phase != "game" || self.now < self.end {
             return;
         }
-        if !self.overtime && self.rescuing() {
+        if !self.overtime && !self.overtime_settled && self.rescuing() {
             self.overtime = true;
         }
         self.finish_empty_overtime();
@@ -427,17 +507,6 @@ impl Game {
         }
         if self.overtime && !before {
             self.notify("已进入加班，仍有危重患者在抢救".into());
-        }
-        if !self.overtime || self.now >= self.end + 60 {
-            if self.overtime
-                && self
-                    .patients
-                    .iter()
-                    .any(|p| p.status == "active" && p.critical && !p.stabilized)
-            {
-                self.stats.unstable_prognosis += 1;
-            }
-            self.finish(false);
         }
     }
 
@@ -515,6 +584,7 @@ impl Game {
             return;
         }
         for i in 0..self.patients.len() {
+            self.patients[i].pending_exams.clear();
             if self.patients[i].surgery_until > 0 {
                 self.settle_surgery(i)
             }

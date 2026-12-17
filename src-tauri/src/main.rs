@@ -1,5 +1,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
-use doctor_demo::Game;
+use clinic_in_session::Game;
 use serde_json::Value;
 use std::{fs, path::PathBuf, sync::Mutex};
 use tauri::Manager;

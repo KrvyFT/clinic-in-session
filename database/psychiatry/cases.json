@@ -130,7 +130,41 @@
       "recordSignedBy": "门诊医师（系统）",
       "sourceNote": "教学虚构"
     },
-    "sourceNote": "教学虚构"
+    "sourceNote": "教学虚构",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "paroxetine",
+      "venlafaxine",
+      "duloxetine",
+      "pregabalin",
+      "sertraline"
+    ],
+    "secondaryDrugIds": [
+      "buspirone",
+      "tandospirone",
+      "hydroxyzine",
+      "citalopram",
+      "fluoxetine",
+      "fluvoxamine",
+      "mirtazapine",
+      "trazodone",
+      "vortioxetine",
+      "agomelatine",
+      "desvenlafaxine",
+      "flupentixol_melitracen",
+      "imipramine",
+      "doxepin",
+      "alprazolam",
+      "clonazepam",
+      "diazepam",
+      "oxazepam",
+      "estazolam",
+      "bromazepam",
+      "etizolam",
+      "tofisopam",
+      "propranolol",
+      "lorazepam"
+    ]
   },
   {
     "id": "psy_delirium_01",
@@ -266,7 +300,15 @@
       "recordSignedBy": "急诊/门诊医师（系统）",
       "sourceNote": "无可靠公开 URL；教学虚构病例。"
     },
-    "sourceNote": "无可靠公开 URL；教学虚构病例。"
+    "sourceNote": "无可靠公开 URL；教学虚构病例。",
+    "effectiveDrugIds": [],
+    "secondaryDrugIds": [
+      "haloperidol",
+      "quetiapine",
+      "olanzapine",
+      "risperidone",
+      "tiapride"
+    ]
   },
   {
     "id": "psy_depression_01",
@@ -392,7 +434,43 @@
       "recordSignedBy": "急诊/门诊医师（系统）",
       "sourceNote": "改编自公开病例《精神科病例标准化病人——抑郁症（重庆医科大学）》，URL：https://csc.cqmu.edu.cn/info/1044/1233.htm。已去标识，虚构教学用途。"
     },
-    "sourceNote": "改编自公开病例《精神科病例标准化病人——抑郁症（重庆医科大学）》，URL：https://csc.cqmu.edu.cn/info/1044/1233.htm。已去标识，虚构教学用途。"
+    "sourceNote": "改编自公开病例《精神科病例标准化病人——抑郁症（重庆医科大学）》，URL：https://csc.cqmu.edu.cn/info/1044/1233.htm。已去标识，虚构教学用途。",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "fluoxetine",
+      "citalopram",
+      "paroxetine",
+      "fluvoxamine",
+      "venlafaxine",
+      "duloxetine",
+      "desvenlafaxine",
+      "mirtazapine",
+      "bupropion",
+      "vortioxetine",
+      "agomelatine",
+      "sertraline"
+    ],
+    "secondaryDrugIds": [
+      "milnacipran",
+      "levomilnacipran",
+      "toludesvenlafaxine",
+      "trazodone",
+      "vilazodone",
+      "mianserin",
+      "reboxetine",
+      "tianeptine",
+      "dextromethorphan_bupropion",
+      "flupentixol_melitracen",
+      "amitriptyline",
+      "nortriptyline",
+      "imipramine",
+      "desipramine",
+      "clomipramine",
+      "doxepin",
+      "trimipramine",
+      "maprotiline",
+      "moclobemide"
+    ]
   },
   {
     "id": "psy_insomnia_01",
@@ -524,7 +602,34 @@
       "recordSignedBy": "门诊医师（系统）",
       "sourceNote": "教学虚构"
     },
-    "sourceNote": "教学虚构"
+    "sourceNote": "教学虚构",
+    "effectiveDrugIds": [
+      "zolpidem",
+      "zopiclone",
+      "eszopiclone",
+      "zaleplon",
+      "lemborexant",
+      "daridorexant",
+      "suvorexant",
+      "ramelteon",
+      "dimdazenil"
+    ],
+    "secondaryDrugIds": [
+      "estazolam",
+      "temazepam",
+      "alprazolam",
+      "oxazepam",
+      "triazolam",
+      "flurazepam",
+      "nitrazepam",
+      "etizolam",
+      "trazodone",
+      "doxepin",
+      "mirtazapine",
+      "agomelatine",
+      "mianserin",
+      "hydroxyzine"
+    ]
   },
   {
     "id": "psy_nms_01",
@@ -669,7 +774,44 @@
       "recordSignedBy": "急诊医师（系统）",
       "sourceNote": "教学改编，非公开原始病例"
     },
-    "sourceNote": "教学改编，非公开原始病例"
+    "sourceNote": "教学改编，非公开原始病例",
+    "effectiveDrugIds": [],
+    "secondaryDrugIds": [
+      "diazepam",
+      "clonazepam",
+      "oxazepam",
+      "bromocriptine",
+      "dantrolene",
+      "amantadine"
+    ],
+    "effectiveRegimens": [
+      [
+        "ns_iv",
+        "bromocriptine"
+      ],
+      [
+        "ns_iv",
+        "dantrolene"
+      ],
+      [
+        "ns_iv",
+        "lorazepam"
+      ],
+      [
+        "ns_iv",
+        "diazepam_iv"
+      ],
+      [
+        "ns_iv",
+        "bromocriptine",
+        "lorazepam"
+      ],
+      [
+        "ns_iv",
+        "dantrolene",
+        "lorazepam"
+      ]
+    ]
   },
   {
     "id": "psy_bipolar_mania_01",
@@ -795,7 +937,31 @@
       "recordSignedBy": "精神科值班医师（系统）",
       "sourceNote": "改编自《中国双相障碍防治指南》精神科公开临床教学病例，已去标识"
     },
-    "sourceNote": "改编自《中国双相障碍防治指南》精神科公开临床教学病例，已去标识"
+    "sourceNote": "改编自《中国双相障碍防治指南》精神科公开临床教学病例，已去标识",
+    "effectiveDrugIds": [
+      "valproate",
+      "divalproex",
+      "magnesium_valproate",
+      "quetiapine",
+      "risperidone",
+      "aripiprazole",
+      "paliperidone",
+      "asenapine",
+      "cariprazine",
+      "lithium",
+      "olanzapine"
+    ],
+    "secondaryDrugIds": [
+      "carbamazepine",
+      "oxcarbazepine",
+      "ziprasidone",
+      "iloperidone",
+      "haloperidol",
+      "chlorpromazine",
+      "loxapine",
+      "zuclopenthixol",
+      "zotepine"
+    ]
   },
   {
     "id": "psy_panic_01",
@@ -916,7 +1082,33 @@
       "recordSignedBy": "精神科门诊医师（系统）",
       "sourceNote": "改编自《中国焦虑障碍防治指南》惊恐障碍公开临床教学病例，已去标识"
     },
-    "sourceNote": "改编自《中国焦虑障碍防治指南》惊恐障碍公开临床教学病例，已去标识"
+    "sourceNote": "改编自《中国焦虑障碍防治指南》惊恐障碍公开临床教学病例，已去标识",
+    "effectiveDrugIds": [
+      "sertraline",
+      "paroxetine",
+      "fluoxetine",
+      "citalopram",
+      "venlafaxine",
+      "clonazepam",
+      "lorazepam",
+      "escitalopram",
+      "alprazolam"
+    ],
+    "secondaryDrugIds": [
+      "fluvoxamine",
+      "duloxetine",
+      "desvenlafaxine",
+      "mirtazapine",
+      "clomipramine",
+      "imipramine",
+      "diazepam",
+      "oxazepam",
+      "bromazepam",
+      "etizolam",
+      "hydroxyzine",
+      "propranolol",
+      "pregabalin"
+    ]
   },
   {
     "id": "ext_psychiatry_048d81d8",
@@ -1034,7 +1226,28 @@
       "recordSignedBy": "未提供",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:17301）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:17301）",
+    "effectiveDrugIds": [
+      "quetiapine",
+      "risperidone",
+      "aripiprazole",
+      "paliperidone",
+      "asenapine",
+      "cariprazine",
+      "lithium",
+      "valproate",
+      "divalproex",
+      "magnesium_valproate"
+    ],
+    "secondaryDrugIds": [
+      "ziprasidone",
+      "iloperidone",
+      "haloperidol",
+      "carbamazepine",
+      "oxcarbazepine",
+      "chlorpromazine",
+      "zuclopenthixol"
+    ]
   },
   {
     "id": "ext_psychiatry_065cdbf9",
@@ -1158,7 +1371,42 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:11728）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:11728）",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "fluoxetine",
+      "citalopram",
+      "paroxetine",
+      "fluvoxamine",
+      "venlafaxine",
+      "duloxetine",
+      "desvenlafaxine",
+      "mirtazapine",
+      "bupropion",
+      "vortioxetine",
+      "agomelatine"
+    ],
+    "secondaryDrugIds": [
+      "milnacipran",
+      "levomilnacipran",
+      "toludesvenlafaxine",
+      "trazodone",
+      "vilazodone",
+      "mianserin",
+      "reboxetine",
+      "tianeptine",
+      "dextromethorphan_bupropion",
+      "flupentixol_melitracen",
+      "amitriptyline",
+      "nortriptyline",
+      "imipramine",
+      "desipramine",
+      "clomipramine",
+      "doxepin",
+      "trimipramine",
+      "maprotiline",
+      "moclobemide"
+    ]
   },
   {
     "id": "ext_psychiatry_08fd5653",
@@ -1278,7 +1526,25 @@
       "recordSignedBy": "门诊医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:6990）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:6990）",
+    "effectiveDrugIds": [
+      "quetiapine",
+      "aripiprazole",
+      "paliperidone",
+      "lurasidone",
+      "brexpiprazole",
+      "olanzapine",
+      "risperidone"
+    ],
+    "secondaryDrugIds": [
+      "amisulpride",
+      "ziprasidone",
+      "blonanserin",
+      "perospirone",
+      "sulpiride",
+      "haloperidol",
+      "perphenazine"
+    ]
   },
   {
     "id": "ext_psychiatry_0a58bb2b",
@@ -1406,7 +1672,42 @@
       "recordSignedBy": "精神科医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:2215）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:2215）",
+    "effectiveDrugIds": [
+      "diazepam_iv",
+      "diazepam",
+      "clonazepam"
+    ],
+    "secondaryDrugIds": [
+      "zolpidem",
+      "amantadine",
+      "memantine",
+      "quetiapine",
+      "aripiprazole",
+      "topiramate",
+      "valproate",
+      "carbamazepine",
+      "paliperidone",
+      "amisulpride"
+    ],
+    "effectiveRegimens": [
+      [
+        "lorazepam",
+        "olanzapine"
+      ],
+      [
+        "lorazepam",
+        "risperidone"
+      ],
+      [
+        "lorazepam",
+        "quetiapine"
+      ],
+      [
+        "lorazepam",
+        "aripiprazole"
+      ]
+    ]
   },
   {
     "id": "ext_psychiatry_0acebe66",
@@ -1536,7 +1837,27 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D004:gpt5:l001）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D004:gpt5:l001）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D004:gpt5:l001）。",
+    "effectiveDrugIds": [
+      "olanzapine",
+      "aripiprazole",
+      "amisulpride",
+      "paliperidone",
+      "quetiapine"
+    ],
+    "secondaryDrugIds": [
+      "lurasidone",
+      "ziprasidone",
+      "cariprazine",
+      "brexpiprazole",
+      "blonanserin",
+      "perospirone",
+      "asenapine",
+      "pimozide",
+      "haloperidol",
+      "perphenazine",
+      "sulpiride"
+    ]
   },
   {
     "id": "ext_psychiatry_0ef4c4e1",
@@ -1672,7 +1993,60 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D007:gpt5:l003）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D007:gpt5:l003）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D007:gpt5:l003）。",
+    "effectiveDrugIds": [
+      "paliperidone",
+      "olanzapine",
+      "risperidone",
+      "aripiprazole",
+      "lurasidone"
+    ],
+    "secondaryDrugIds": [
+      "amisulpride",
+      "ziprasidone",
+      "cariprazine",
+      "brexpiprazole",
+      "lumateperone",
+      "lithium",
+      "lamotrigine",
+      "haloperidol",
+      "perphenazine",
+      "sulpiride"
+    ],
+    "effectiveRegimens": [
+      [
+        "paliperidone",
+        "sertraline"
+      ],
+      [
+        "olanzapine",
+        "sertraline"
+      ],
+      [
+        "risperidone",
+        "sertraline"
+      ],
+      [
+        "quetiapine",
+        "sertraline"
+      ],
+      [
+        "paliperidone",
+        "escitalopram"
+      ],
+      [
+        "olanzapine",
+        "escitalopram"
+      ],
+      [
+        "risperidone",
+        "escitalopram"
+      ],
+      [
+        "quetiapine",
+        "escitalopram"
+      ]
+    ]
   },
   {
     "id": "ext_psychiatry_1731cf2a",
@@ -1796,7 +2170,43 @@
       "recordSignedBy": "未提供",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D013:gpt5:l001）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D013:gpt5:l001）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D013:gpt5:l001）。",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "fluoxetine",
+      "citalopram",
+      "paroxetine",
+      "fluvoxamine",
+      "venlafaxine",
+      "duloxetine",
+      "desvenlafaxine",
+      "mirtazapine",
+      "bupropion",
+      "vortioxetine",
+      "agomelatine",
+      "esketamine_nasal"
+    ],
+    "secondaryDrugIds": [
+      "milnacipran",
+      "levomilnacipran",
+      "toludesvenlafaxine",
+      "trazodone",
+      "vilazodone",
+      "mianserin",
+      "reboxetine",
+      "tianeptine",
+      "dextromethorphan_bupropion",
+      "flupentixol_melitracen",
+      "amitriptyline",
+      "nortriptyline",
+      "imipramine",
+      "desipramine",
+      "clomipramine",
+      "doxepin",
+      "trimipramine",
+      "maprotiline",
+      "moclobemide"
+    ]
   },
   {
     "id": "ext_psychiatry_17684c0d",
@@ -1914,7 +2324,27 @@
       "recordSignedBy": "未提供",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:14801）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:14801）",
+    "effectiveDrugIds": [
+      "olanzapine",
+      "aripiprazole",
+      "amisulpride",
+      "paliperidone",
+      "quetiapine"
+    ],
+    "secondaryDrugIds": [
+      "lurasidone",
+      "ziprasidone",
+      "cariprazine",
+      "brexpiprazole",
+      "blonanserin",
+      "perospirone",
+      "asenapine",
+      "pimozide",
+      "haloperidol",
+      "perphenazine",
+      "sulpiride"
+    ]
   },
   {
     "id": "ext_psychiatry_19e11556",
@@ -2049,7 +2479,51 @@
       "recordSignedBy": "急诊医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:7007）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:7007）",
+    "effectiveDrugIds": [
+      "olanzapine",
+      "risperidone",
+      "quetiapine",
+      "aripiprazole",
+      "paliperidone",
+      "ziprasidone",
+      "asenapine",
+      "amisulpride"
+    ],
+    "secondaryDrugIds": [
+      "lurasidone",
+      "cariprazine",
+      "loxapine",
+      "chlorpromazine",
+      "zuclopenthixol",
+      "perphenazine",
+      "levomepromazine",
+      "diazepam_iv",
+      "diazepam",
+      "haloperidol"
+    ],
+    "effectiveRegimens": [
+      [
+        "olanzapine",
+        "lorazepam"
+      ],
+      [
+        "risperidone",
+        "lorazepam"
+      ],
+      [
+        "haloperidol",
+        "diazepam_iv"
+      ],
+      [
+        "quetiapine",
+        "lorazepam"
+      ],
+      [
+        "aripiprazole",
+        "lorazepam"
+      ]
+    ]
   },
   {
     "id": "ext_psychiatry_1eaaf0bb",
@@ -2173,7 +2647,30 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:10893）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:10893）",
+    "effectiveDrugIds": [
+      "lithium",
+      "olanzapine",
+      "risperidone",
+      "aripiprazole",
+      "paliperidone",
+      "asenapine",
+      "cariprazine"
+    ],
+    "secondaryDrugIds": [
+      "carbamazepine",
+      "oxcarbazepine",
+      "ziprasidone",
+      "iloperidone",
+      "haloperidol",
+      "chlorpromazine",
+      "loxapine",
+      "zuclopenthixol",
+      "zotepine",
+      "valproate",
+      "divalproex",
+      "magnesium_valproate"
+    ]
   },
   {
     "id": "ext_psychiatry_1f34c0cf",
@@ -2291,7 +2788,40 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:175473）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:175473）",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "paroxetine",
+      "venlafaxine",
+      "duloxetine",
+      "pregabalin"
+    ],
+    "secondaryDrugIds": [
+      "buspirone",
+      "tandospirone",
+      "hydroxyzine",
+      "citalopram",
+      "fluoxetine",
+      "fluvoxamine",
+      "mirtazapine",
+      "trazodone",
+      "vortioxetine",
+      "agomelatine",
+      "desvenlafaxine",
+      "flupentixol_melitracen",
+      "imipramine",
+      "doxepin",
+      "lorazepam",
+      "alprazolam",
+      "clonazepam",
+      "diazepam",
+      "oxazepam",
+      "estazolam",
+      "bromazepam",
+      "etizolam",
+      "tofisopam",
+      "propranolol"
+    ]
   },
   {
     "id": "ext_psychiatry_237ec913",
@@ -2417,7 +2947,50 @@
       "recordSignedBy": "急诊/精神科医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:7108）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:7108）",
+    "effectiveDrugIds": [
+      "olanzapine",
+      "quetiapine",
+      "aripiprazole",
+      "paliperidone",
+      "amisulpride",
+      "ziprasidone",
+      "asenapine",
+      "lurasidone",
+      "risperidone"
+    ],
+    "secondaryDrugIds": [
+      "iloperidone",
+      "sertindole",
+      "zotepine",
+      "loxapine",
+      "sulpiride",
+      "perphenazine",
+      "chlorpromazine",
+      "fluphenazine",
+      "trifluoperazine",
+      "chlorprothixene",
+      "flupentixol",
+      "zuclopenthixol",
+      "levomepromazine",
+      "penfluridol",
+      "lorazepam",
+      "haloperidol"
+    ],
+    "effectiveRegimens": [
+      [
+        "olanzapine",
+        "lorazepam"
+      ],
+      [
+        "haloperidol",
+        "lorazepam"
+      ],
+      [
+        "risperidone",
+        "lorazepam"
+      ]
+    ]
   },
   {
     "id": "ext_psychiatry_23d29a35",
@@ -2544,7 +3117,33 @@
       "recordSignedBy": "急诊医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:4521）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:4521）",
+    "effectiveDrugIds": [
+      "paroxetine",
+      "fluoxetine",
+      "citalopram",
+      "venlafaxine",
+      "alprazolam",
+      "clonazepam",
+      "sertraline",
+      "escitalopram"
+    ],
+    "secondaryDrugIds": [
+      "fluvoxamine",
+      "duloxetine",
+      "desvenlafaxine",
+      "mirtazapine",
+      "clomipramine",
+      "imipramine",
+      "diazepam",
+      "oxazepam",
+      "bromazepam",
+      "etizolam",
+      "hydroxyzine",
+      "propranolol",
+      "pregabalin",
+      "lorazepam"
+    ]
   },
   {
     "id": "ext_psychiatry_266480ed",
@@ -2675,7 +3274,32 @@
       "recordSignedBy": "急诊医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:946）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:946）",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "paroxetine",
+      "fluoxetine",
+      "citalopram",
+      "venlafaxine",
+      "alprazolam",
+      "clonazepam",
+      "lorazepam"
+    ],
+    "secondaryDrugIds": [
+      "fluvoxamine",
+      "duloxetine",
+      "desvenlafaxine",
+      "mirtazapine",
+      "clomipramine",
+      "imipramine",
+      "diazepam",
+      "oxazepam",
+      "bromazepam",
+      "etizolam",
+      "hydroxyzine",
+      "propranolol",
+      "pregabalin"
+    ]
   },
   {
     "id": "ext_psychiatry_26f63589",
@@ -2799,7 +3423,42 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:17878）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:17878）",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "fluoxetine",
+      "citalopram",
+      "paroxetine",
+      "fluvoxamine",
+      "venlafaxine",
+      "duloxetine",
+      "desvenlafaxine",
+      "mirtazapine",
+      "bupropion",
+      "vortioxetine",
+      "agomelatine"
+    ],
+    "secondaryDrugIds": [
+      "milnacipran",
+      "levomilnacipran",
+      "toludesvenlafaxine",
+      "trazodone",
+      "vilazodone",
+      "mianserin",
+      "reboxetine",
+      "tianeptine",
+      "dextromethorphan_bupropion",
+      "flupentixol_melitracen",
+      "amitriptyline",
+      "nortriptyline",
+      "imipramine",
+      "desipramine",
+      "clomipramine",
+      "doxepin",
+      "trimipramine",
+      "maprotiline",
+      "moclobemide"
+    ]
   },
   {
     "id": "ext_psychiatry_27066bc8",
@@ -2918,7 +3577,40 @@
       "recordSignedBy": "精神科医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:7471）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:7471）",
+    "effectiveDrugIds": [
+      "olanzapine",
+      "quetiapine",
+      "aripiprazole",
+      "paliperidone",
+      "amisulpride",
+      "lurasidone",
+      "ziprasidone",
+      "cariprazine",
+      "brexpiprazole",
+      "lumateperone",
+      "asenapine",
+      "blonanserin",
+      "perospirone",
+      "xanomeline_trospium"
+    ],
+    "secondaryDrugIds": [
+      "iloperidone",
+      "sertindole",
+      "zotepine",
+      "loxapine",
+      "sulpiride",
+      "haloperidol",
+      "perphenazine",
+      "chlorpromazine",
+      "fluphenazine",
+      "trifluoperazine",
+      "chlorprothixene",
+      "flupentixol",
+      "zuclopenthixol",
+      "levomepromazine",
+      "penfluridol"
+    ]
   },
   {
     "id": "ext_psychiatry_29ba1ed3",
@@ -3048,7 +3740,35 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D008:gpt5:l001）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D008:gpt5:l001）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D008:gpt5:l001）。",
+    "effectiveDrugIds": [
+      "lurasidone",
+      "cariprazine",
+      "lumateperone",
+      "lithium",
+      "lamotrigine"
+    ],
+    "secondaryDrugIds": [
+      "valproate",
+      "divalproex",
+      "magnesium_valproate",
+      "olanzapine",
+      "carbamazepine"
+    ],
+    "effectiveRegimens": [
+      [
+        "lithium",
+        "sertraline"
+      ],
+      [
+        "lithium",
+        "lamotrigine"
+      ],
+      [
+        "quetiapine",
+        "lithium"
+      ]
+    ]
   },
   {
     "id": "ext_psychiatry_2b86c564",
@@ -3184,7 +3904,44 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D007:gpt5:l001）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D007:gpt5:l001）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D007:gpt5:l001）。",
+    "effectiveDrugIds": [
+      "paliperidone",
+      "olanzapine",
+      "risperidone",
+      "aripiprazole",
+      "lurasidone"
+    ],
+    "secondaryDrugIds": [
+      "amisulpride",
+      "ziprasidone",
+      "cariprazine",
+      "brexpiprazole",
+      "lumateperone",
+      "lithium",
+      "lamotrigine",
+      "haloperidol",
+      "perphenazine",
+      "sulpiride"
+    ],
+    "effectiveRegimens": [
+      [
+        "paliperidone",
+        "sertraline"
+      ],
+      [
+        "olanzapine",
+        "sertraline"
+      ],
+      [
+        "risperidone",
+        "sertraline"
+      ],
+      [
+        "quetiapine",
+        "sertraline"
+      ]
+    ]
   },
   {
     "id": "ext_psychiatry_2bae099e",
@@ -3302,7 +4059,28 @@
       "recordSignedBy": "未提供",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D014:gpt5:l001）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D014:gpt5:l001）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D014:gpt5:l001）。",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "citalopram",
+      "mirtazapine",
+      "venlafaxine",
+      "duloxetine",
+      "desvenlafaxine",
+      "vortioxetine",
+      "bupropion"
+    ],
+    "secondaryDrugIds": [
+      "fluoxetine",
+      "fluvoxamine",
+      "trazodone",
+      "agomelatine",
+      "vilazodone",
+      "mianserin",
+      "tianeptine",
+      "moclobemide",
+      "milnacipran"
+    ]
   },
   {
     "id": "ext_psychiatry_2c90d200",
@@ -3432,7 +4210,27 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D004:gpt5:l005）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D004:gpt5:l005）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D004:gpt5:l005）。",
+    "effectiveDrugIds": [
+      "olanzapine",
+      "aripiprazole",
+      "amisulpride",
+      "paliperidone",
+      "quetiapine"
+    ],
+    "secondaryDrugIds": [
+      "lurasidone",
+      "ziprasidone",
+      "cariprazine",
+      "brexpiprazole",
+      "blonanserin",
+      "perospirone",
+      "asenapine",
+      "pimozide",
+      "haloperidol",
+      "perphenazine",
+      "sulpiride"
+    ]
   },
   {
     "id": "ext_psychiatry_3203bb6b",
@@ -3550,7 +4348,23 @@
       "recordSignedBy": "未提供",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:9921）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:9921）",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "fluvoxamine",
+      "fluoxetine",
+      "citalopram",
+      "paroxetine",
+      "venlafaxine"
+    ],
+    "secondaryDrugIds": [
+      "duloxetine",
+      "propranolol",
+      "buspirone",
+      "tandospirone",
+      "moclobemide",
+      "pregabalin"
+    ]
   },
   {
     "id": "ext_psychiatry_333711a7",
@@ -3668,7 +4482,19 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:14526）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:14526）",
+    "effectiveDrugIds": [
+      "escitalopram"
+    ],
+    "secondaryDrugIds": [
+      "sertraline",
+      "citalopram",
+      "fluvoxamine",
+      "mirtazapine",
+      "venlafaxine",
+      "duloxetine",
+      "bupropion"
+    ]
   },
   {
     "id": "ext_psychiatry_3c5ace2d",
@@ -3798,7 +4624,28 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D006:gpt5:l001）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D006:gpt5:l001）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D006:gpt5:l001）。",
+    "effectiveDrugIds": [
+      "paliperidone",
+      "risperidone",
+      "quetiapine",
+      "aripiprazole",
+      "asenapine",
+      "cariprazine",
+      "lithium"
+    ],
+    "secondaryDrugIds": [
+      "valproate",
+      "divalproex",
+      "magnesium_valproate",
+      "amisulpride",
+      "ziprasidone",
+      "lurasidone",
+      "haloperidol",
+      "carbamazepine",
+      "oxcarbazepine",
+      "perphenazine"
+    ]
   },
   {
     "id": "ext_psychiatry_3d00d6eb",
@@ -3910,7 +4757,23 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:157593）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:157593）",
+    "effectiveDrugIds": [
+      "paroxetine",
+      "fluoxetine",
+      "venlafaxine"
+    ],
+    "secondaryDrugIds": [
+      "escitalopram",
+      "citalopram",
+      "mirtazapine",
+      "duloxetine",
+      "prazosin",
+      "trazodone",
+      "amitriptyline",
+      "imipramine",
+      "phenelzine"
+    ]
   },
   {
     "id": "ext_psychiatry_3f61c80d",
@@ -4035,7 +4898,27 @@
       "recordSignedBy": "急诊医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:2001）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:2001）",
+    "effectiveDrugIds": [
+      "sertraline",
+      "citalopram",
+      "mirtazapine",
+      "venlafaxine",
+      "duloxetine",
+      "desvenlafaxine",
+      "vortioxetine",
+      "bupropion"
+    ],
+    "secondaryDrugIds": [
+      "fluoxetine",
+      "fluvoxamine",
+      "trazodone",
+      "agomelatine",
+      "vilazodone",
+      "mianserin",
+      "tianeptine",
+      "moclobemide"
+    ]
   },
   {
     "id": "ext_psychiatry_40647b47",
@@ -4159,7 +5042,24 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:1981）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:1981）",
+    "effectiveDrugIds": [
+      "diazepam",
+      "lorazepam",
+      "chlordiazepoxide",
+      "oxazepam",
+      "vitamin_b1"
+    ],
+    "secondaryDrugIds": [
+      "clorazepate",
+      "clonazepam",
+      "tiapride",
+      "carbamazepine",
+      "clonidine",
+      "propranolol",
+      "ns_iv",
+      "haloperidol"
+    ]
   },
   {
     "id": "ext_psychiatry_4176230e",
@@ -4271,7 +5171,27 @@
       "recordSignedBy": "未提供",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:13606）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:13606）",
+    "effectiveDrugIds": [
+      "olanzapine",
+      "aripiprazole",
+      "amisulpride",
+      "paliperidone",
+      "quetiapine"
+    ],
+    "secondaryDrugIds": [
+      "lurasidone",
+      "ziprasidone",
+      "cariprazine",
+      "brexpiprazole",
+      "blonanserin",
+      "perospirone",
+      "asenapine",
+      "pimozide",
+      "haloperidol",
+      "perphenazine",
+      "sulpiride"
+    ]
   },
   {
     "id": "ext_psychiatry_4478950e",
@@ -4396,7 +5316,34 @@
       "recordSignedBy": "门诊医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:3411）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:3411）",
+    "effectiveDrugIds": [
+      "zolpidem",
+      "zopiclone",
+      "eszopiclone",
+      "zaleplon",
+      "lemborexant",
+      "daridorexant",
+      "suvorexant",
+      "ramelteon",
+      "dimdazenil"
+    ],
+    "secondaryDrugIds": [
+      "estazolam",
+      "temazepam",
+      "alprazolam",
+      "oxazepam",
+      "triazolam",
+      "flurazepam",
+      "nitrazepam",
+      "etizolam",
+      "trazodone",
+      "doxepin",
+      "mirtazapine",
+      "agomelatine",
+      "mianserin",
+      "hydroxyzine"
+    ]
   },
   {
     "id": "ext_psychiatry_459bb82c",
@@ -4514,7 +5461,38 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:30835）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:30835）",
+    "effectiveDrugIds": [
+      "olanzapine",
+      "quetiapine",
+      "aripiprazole",
+      "paliperidone",
+      "amisulpride",
+      "cariprazine",
+      "lurasidone",
+      "brexpiprazole",
+      "lumateperone",
+      "ziprasidone",
+      "asenapine",
+      "xanomeline_trospium"
+    ],
+    "secondaryDrugIds": [
+      "iloperidone",
+      "sertindole",
+      "zotepine",
+      "loxapine",
+      "sulpiride",
+      "haloperidol",
+      "perphenazine",
+      "chlorpromazine",
+      "fluphenazine",
+      "trifluoperazine",
+      "chlorprothixene",
+      "flupentixol",
+      "zuclopenthixol",
+      "levomepromazine",
+      "penfluridol"
+    ]
   },
   {
     "id": "ext_psychiatry_45f9e590",
@@ -4632,7 +5610,24 @@
       "recordSignedBy": "未提供",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:10906）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:10906）",
+    "effectiveDrugIds": [
+      "olanzapine",
+      "amisulpride",
+      "aripiprazole",
+      "paliperidone",
+      "quetiapine"
+    ],
+    "secondaryDrugIds": [
+      "pimozide",
+      "haloperidol",
+      "ziprasidone",
+      "lurasidone",
+      "blonanserin",
+      "perospirone",
+      "sulpiride",
+      "perphenazine"
+    ]
   },
   {
     "id": "ext_psychiatry_488f8c7c",
@@ -4762,7 +5757,30 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D009:gpt5:l002）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D009:gpt5:l002）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D009:gpt5:l002）。",
+    "effectiveDrugIds": [
+      "lumateperone",
+      "lurasidone",
+      "lamotrigine",
+      "lithium"
+    ],
+    "secondaryDrugIds": [
+      "valproate",
+      "divalproex",
+      "magnesium_valproate",
+      "cariprazine",
+      "olanzapine"
+    ],
+    "effectiveRegimens": [
+      [
+        "quetiapine",
+        "lamotrigine"
+      ],
+      [
+        "lithium",
+        "lamotrigine"
+      ]
+    ]
   },
   {
     "id": "ext_psychiatry_4ab8bbf6",
@@ -4892,7 +5910,26 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D009:gpt5:l001）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D009:gpt5:l001）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D009:gpt5:l001）。",
+    "effectiveDrugIds": [
+      "lithium",
+      "valproate",
+      "divalproex",
+      "magnesium_valproate",
+      "olanzapine",
+      "risperidone",
+      "aripiprazole",
+      "asenapine",
+      "cariprazine"
+    ],
+    "secondaryDrugIds": [
+      "lamotrigine",
+      "carbamazepine",
+      "oxcarbazepine",
+      "ziprasidone",
+      "paliperidone",
+      "haloperidol"
+    ]
   },
   {
     "id": "ext_psychiatry_4b1481c9",
@@ -5010,7 +6047,37 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:8751）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:8751）",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "fluoxetine",
+      "citalopram",
+      "paroxetine",
+      "fluvoxamine",
+      "venlafaxine",
+      "duloxetine",
+      "desvenlafaxine",
+      "mirtazapine",
+      "bupropion",
+      "vortioxetine",
+      "agomelatine",
+      "esketamine_nasal"
+    ],
+    "secondaryDrugIds": [
+      "milnacipran",
+      "levomilnacipran",
+      "toludesvenlafaxine",
+      "trazodone",
+      "vilazodone",
+      "mianserin",
+      "reboxetine",
+      "tianeptine",
+      "dextromethorphan_bupropion",
+      "flupentixol_melitracen",
+      "lithium",
+      "nortriptyline",
+      "moclobemide"
+    ]
   },
   {
     "id": "ext_psychiatry_4bc5512b",
@@ -5128,7 +6195,23 @@
       "recordSignedBy": "精神科值班医师（系统）",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D018:gpt5:l004）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D018:gpt5:l004）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D018:gpt5:l004）。",
+    "effectiveDrugIds": [
+      "paroxetine",
+      "fluoxetine",
+      "venlafaxine"
+    ],
+    "secondaryDrugIds": [
+      "escitalopram",
+      "citalopram",
+      "mirtazapine",
+      "duloxetine",
+      "prazosin",
+      "trazodone",
+      "amitriptyline",
+      "imipramine",
+      "phenelzine"
+    ]
   },
   {
     "id": "ext_psychiatry_4c6fb64a",
@@ -5264,7 +6347,28 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D010:gpt5:l002）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D010:gpt5:l002）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D010:gpt5:l002）。",
+    "effectiveDrugIds": [
+      "quetiapine",
+      "risperidone",
+      "aripiprazole",
+      "paliperidone",
+      "asenapine",
+      "cariprazine",
+      "lithium",
+      "valproate",
+      "divalproex",
+      "magnesium_valproate"
+    ],
+    "secondaryDrugIds": [
+      "ziprasidone",
+      "iloperidone",
+      "haloperidol",
+      "carbamazepine",
+      "oxcarbazepine",
+      "chlorpromazine",
+      "zuclopenthixol"
+    ]
   },
   {
     "id": "ext_psychiatry_4de63d43",
@@ -5382,7 +6486,21 @@
       "recordSignedBy": "精神科值班医师（系统）",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D022:gpt5:l006）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D022:gpt5:l006）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D022:gpt5:l006）。",
+    "effectiveDrugIds": [
+      "sertraline",
+      "escitalopram",
+      "citalopram",
+      "topiramate"
+    ],
+    "secondaryDrugIds": [
+      "fluvoxamine",
+      "paroxetine",
+      "trazodone",
+      "imipramine",
+      "desipramine",
+      "lisdexamfetamine"
+    ]
   },
   {
     "id": "ext_psychiatry_56844b12",
@@ -5494,7 +6612,21 @@
       "recordSignedBy": "未提供",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D016:gpt5:l002）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D016:gpt5:l002）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D016:gpt5:l002）。",
+    "effectiveDrugIds": [
+      "fluoxetine",
+      "fluvoxamine",
+      "paroxetine",
+      "escitalopram",
+      "citalopram",
+      "clomipramine"
+    ],
+    "secondaryDrugIds": [
+      "venlafaxine",
+      "duloxetine",
+      "mirtazapine",
+      "desvenlafaxine"
+    ]
   },
   {
     "id": "ext_psychiatry_5aff454d",
@@ -5606,7 +6738,21 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:30817）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:30817）",
+    "effectiveDrugIds": [
+      "fluoxetine",
+      "fluvoxamine",
+      "paroxetine",
+      "escitalopram",
+      "citalopram",
+      "clomipramine"
+    ],
+    "secondaryDrugIds": [
+      "venlafaxine",
+      "duloxetine",
+      "mirtazapine",
+      "desvenlafaxine"
+    ]
   },
   {
     "id": "ext_psychiatry_6014f66b",
@@ -5726,7 +6872,41 @@
       "recordSignedBy": "精神科医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:3933）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:3933）",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "paroxetine",
+      "venlafaxine",
+      "duloxetine",
+      "pregabalin",
+      "sertraline"
+    ],
+    "secondaryDrugIds": [
+      "buspirone",
+      "tandospirone",
+      "hydroxyzine",
+      "citalopram",
+      "fluoxetine",
+      "fluvoxamine",
+      "mirtazapine",
+      "trazodone",
+      "vortioxetine",
+      "agomelatine",
+      "desvenlafaxine",
+      "flupentixol_melitracen",
+      "imipramine",
+      "doxepin",
+      "alprazolam",
+      "clonazepam",
+      "diazepam",
+      "oxazepam",
+      "estazolam",
+      "bromazepam",
+      "etizolam",
+      "tofisopam",
+      "propranolol",
+      "lorazepam"
+    ]
   },
   {
     "id": "ext_psychiatry_61dcc5bc",
@@ -5845,7 +7025,14 @@
       "recordSignedBy": "精神科医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:4881）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:4881）",
+    "effectiveDrugIds": [
+      "aripiprazole"
+    ],
+    "secondaryDrugIds": [
+      "guanfacine",
+      "clonidine"
+    ]
   },
   {
     "id": "ext_psychiatry_6b4969b4",
@@ -5965,7 +7152,35 @@
       "recordSignedBy": "门诊医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:6159）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:6159）",
+    "effectiveDrugIds": [
+      "sertraline",
+      "escitalopram",
+      "paroxetine",
+      "venlafaxine",
+      "duloxetine"
+    ],
+    "secondaryDrugIds": [
+      "buspirone",
+      "tandospirone",
+      "citalopram",
+      "fluoxetine",
+      "hydroxyzine",
+      "tofisopam",
+      "alprazolam",
+      "clonazepam",
+      "diazepam",
+      "oxazepam",
+      "estazolam",
+      "flupentixol_melitracen",
+      "trazodone",
+      "mirtazapine",
+      "zolpidem",
+      "zopiclone",
+      "propranolol",
+      "metoprolol",
+      "lorazepam"
+    ]
   },
   {
     "id": "ext_psychiatry_6d989080",
@@ -6077,7 +7292,19 @@
       "recordSignedBy": "未提供",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D017:gpt5:l002）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D017:gpt5:l002）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D017:gpt5:l002）。",
+    "effectiveDrugIds": [
+      "sertraline",
+      "escitalopram",
+      "citalopram",
+      "fluvoxamine",
+      "paroxetine",
+      "clomipramine"
+    ],
+    "secondaryDrugIds": [
+      "venlafaxine",
+      "duloxetine"
+    ]
   },
   {
     "id": "ext_psychiatry_6fb03c1a",
@@ -6195,7 +7422,26 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:111568）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:111568）",
+    "effectiveDrugIds": [
+      "diazepam_iv",
+      "diazepam",
+      "clonazepam"
+    ],
+    "secondaryDrugIds": [
+      "zolpidem",
+      "amantadine",
+      "memantine",
+      "olanzapine",
+      "quetiapine",
+      "aripiprazole",
+      "topiramate",
+      "valproate",
+      "carbamazepine",
+      "risperidone",
+      "paliperidone",
+      "amisulpride"
+    ]
   },
   {
     "id": "ext_psychiatry_70181829",
@@ -6313,7 +7559,40 @@
       "recordSignedBy": "未提供",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:19126）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:19126）",
+    "effectiveDrugIds": [
+      "olanzapine",
+      "quetiapine",
+      "aripiprazole",
+      "paliperidone",
+      "amisulpride",
+      "lurasidone",
+      "ziprasidone",
+      "cariprazine",
+      "brexpiprazole",
+      "lumateperone",
+      "asenapine",
+      "blonanserin",
+      "perospirone",
+      "xanomeline_trospium"
+    ],
+    "secondaryDrugIds": [
+      "iloperidone",
+      "sertindole",
+      "zotepine",
+      "loxapine",
+      "sulpiride",
+      "haloperidol",
+      "perphenazine",
+      "chlorpromazine",
+      "fluphenazine",
+      "trifluoperazine",
+      "chlorprothixene",
+      "flupentixol",
+      "zuclopenthixol",
+      "levomepromazine",
+      "penfluridol"
+    ]
   },
   {
     "id": "ext_psychiatry_70bb5f18",
@@ -6425,7 +7704,34 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:10273）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:10273）",
+    "effectiveDrugIds": [
+      "zolpidem",
+      "zopiclone",
+      "eszopiclone",
+      "zaleplon",
+      "lemborexant",
+      "daridorexant",
+      "suvorexant",
+      "ramelteon",
+      "dimdazenil"
+    ],
+    "secondaryDrugIds": [
+      "estazolam",
+      "temazepam",
+      "alprazolam",
+      "oxazepam",
+      "triazolam",
+      "flurazepam",
+      "nitrazepam",
+      "etizolam",
+      "trazodone",
+      "doxepin",
+      "mirtazapine",
+      "agomelatine",
+      "mianserin",
+      "hydroxyzine"
+    ]
   },
   {
     "id": "ext_psychiatry_716ed923",
@@ -6551,7 +7857,141 @@
       "recordSignedBy": "精神科医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:4371）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:4371）",
+    "effectiveDrugIds": [
+      "esketamine_nasal"
+    ],
+    "secondaryDrugIds": [
+      "sertraline",
+      "fluoxetine",
+      "citalopram",
+      "paroxetine",
+      "fluvoxamine",
+      "venlafaxine",
+      "duloxetine",
+      "desvenlafaxine",
+      "mirtazapine",
+      "olanzapine",
+      "quetiapine",
+      "risperidone",
+      "aripiprazole",
+      "vortioxetine",
+      "escitalopram"
+    ],
+    "effectiveRegimens": [
+      [
+        "sertraline",
+        "olanzapine"
+      ],
+      [
+        "sertraline",
+        "quetiapine"
+      ],
+      [
+        "sertraline",
+        "risperidone"
+      ],
+      [
+        "sertraline",
+        "aripiprazole"
+      ],
+      [
+        "escitalopram",
+        "olanzapine"
+      ],
+      [
+        "escitalopram",
+        "quetiapine"
+      ],
+      [
+        "escitalopram",
+        "risperidone"
+      ],
+      [
+        "escitalopram",
+        "aripiprazole"
+      ],
+      [
+        "fluoxetine",
+        "olanzapine"
+      ],
+      [
+        "fluoxetine",
+        "quetiapine"
+      ],
+      [
+        "fluoxetine",
+        "risperidone"
+      ],
+      [
+        "fluoxetine",
+        "aripiprazole"
+      ],
+      [
+        "citalopram",
+        "olanzapine"
+      ],
+      [
+        "citalopram",
+        "quetiapine"
+      ],
+      [
+        "citalopram",
+        "risperidone"
+      ],
+      [
+        "citalopram",
+        "aripiprazole"
+      ],
+      [
+        "venlafaxine",
+        "olanzapine"
+      ],
+      [
+        "venlafaxine",
+        "quetiapine"
+      ],
+      [
+        "venlafaxine",
+        "risperidone"
+      ],
+      [
+        "venlafaxine",
+        "aripiprazole"
+      ],
+      [
+        "duloxetine",
+        "olanzapine"
+      ],
+      [
+        "duloxetine",
+        "quetiapine"
+      ],
+      [
+        "duloxetine",
+        "risperidone"
+      ],
+      [
+        "duloxetine",
+        "aripiprazole"
+      ],
+      [
+        "mirtazapine",
+        "olanzapine"
+      ],
+      [
+        "mirtazapine",
+        "quetiapine"
+      ],
+      [
+        "mirtazapine",
+        "risperidone"
+      ],
+      [
+        "mirtazapine",
+        "aripiprazole"
+      ]
+    ]
   },
   {
     "id": "ext_psychiatry_7262e82b",
@@ -6675,7 +8115,24 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:37172）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:37172）",
+    "effectiveDrugIds": [
+      "diazepam",
+      "lorazepam",
+      "chlordiazepoxide",
+      "oxazepam",
+      "vitamin_b1"
+    ],
+    "secondaryDrugIds": [
+      "clorazepate",
+      "clonazepam",
+      "tiapride",
+      "carbamazepine",
+      "clonidine",
+      "propranolol",
+      "ns_iv",
+      "haloperidol"
+    ]
   },
   {
     "id": "ext_psychiatry_72f435f7",
@@ -6799,7 +8256,26 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:7306）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:7306）",
+    "effectiveDrugIds": [
+      "risperidone",
+      "quetiapine",
+      "aripiprazole",
+      "haloperidol",
+      "lorazepam",
+      "diazepam_iv",
+      "diazepam"
+    ],
+    "secondaryDrugIds": [
+      "paliperidone",
+      "ziprasidone",
+      "asenapine",
+      "amisulpride",
+      "perphenazine",
+      "chlorpromazine",
+      "oxazepam",
+      "clonazepam"
+    ]
   },
   {
     "id": "ext_psychiatry_73e00d2a",
@@ -6911,7 +8387,41 @@
       "recordSignedBy": "未提供",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D011:gpt5:l001）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D011:gpt5:l001）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D011:gpt5:l001）。",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "paroxetine",
+      "venlafaxine",
+      "duloxetine",
+      "pregabalin"
+    ],
+    "secondaryDrugIds": [
+      "buspirone",
+      "tandospirone",
+      "hydroxyzine",
+      "citalopram",
+      "fluoxetine",
+      "fluvoxamine",
+      "mirtazapine",
+      "trazodone",
+      "vortioxetine",
+      "agomelatine",
+      "desvenlafaxine",
+      "flupentixol_melitracen",
+      "imipramine",
+      "doxepin",
+      "lorazepam",
+      "alprazolam",
+      "clonazepam",
+      "diazepam",
+      "oxazepam",
+      "estazolam",
+      "bromazepam",
+      "etizolam",
+      "tofisopam",
+      "propranolol",
+      "prazosin"
+    ]
   },
   {
     "id": "ext_psychiatry_7939362d",
@@ -7030,7 +8540,25 @@
       "recordSignedBy": "精神科医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:3766）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:3766）",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "fluoxetine",
+      "citalopram",
+      "paroxetine",
+      "venlafaxine",
+      "duloxetine"
+    ],
+    "secondaryDrugIds": [
+      "fluvoxamine",
+      "mirtazapine",
+      "trazodone",
+      "buspirone",
+      "tandospirone",
+      "lorazepam",
+      "hydroxyzine",
+      "vortioxetine"
+    ]
   },
   {
     "id": "ext_psychiatry_7ad1c7b4",
@@ -7142,7 +8670,19 @@
       "recordSignedBy": "未提供",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D017:gpt5:l001）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D017:gpt5:l001）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D017:gpt5:l001）。",
+    "effectiveDrugIds": [
+      "sertraline",
+      "escitalopram",
+      "citalopram",
+      "fluvoxamine",
+      "paroxetine",
+      "clomipramine"
+    ],
+    "secondaryDrugIds": [
+      "venlafaxine",
+      "duloxetine"
+    ]
   },
   {
     "id": "ext_psychiatry_86b252b2",
@@ -7254,7 +8794,21 @@
       "recordSignedBy": "未提供",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D016:gpt5:l003）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D016:gpt5:l003）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D016:gpt5:l003）。",
+    "effectiveDrugIds": [
+      "fluoxetine",
+      "fluvoxamine",
+      "paroxetine",
+      "escitalopram",
+      "citalopram",
+      "clomipramine"
+    ],
+    "secondaryDrugIds": [
+      "venlafaxine",
+      "duloxetine",
+      "mirtazapine",
+      "desvenlafaxine"
+    ]
   },
   {
     "id": "ext_psychiatry_88a31506",
@@ -7366,7 +8920,32 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:20184）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:20184）",
+    "effectiveDrugIds": [
+      "sertraline",
+      "escitalopram",
+      "paroxetine",
+      "fluoxetine",
+      "citalopram",
+      "venlafaxine",
+      "alprazolam",
+      "clonazepam"
+    ],
+    "secondaryDrugIds": [
+      "fluvoxamine",
+      "duloxetine",
+      "desvenlafaxine",
+      "mirtazapine",
+      "clomipramine",
+      "imipramine",
+      "diazepam",
+      "oxazepam",
+      "bromazepam",
+      "etizolam",
+      "hydroxyzine",
+      "propranolol",
+      "pregabalin"
+    ]
   },
   {
     "id": "ext_psychiatry_8c05a6e4",
@@ -7492,7 +9071,31 @@
       "recordSignedBy": "精神科医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:4551）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:4551）",
+    "effectiveDrugIds": [
+      "olanzapine",
+      "risperidone",
+      "aripiprazole",
+      "paliperidone",
+      "asenapine",
+      "cariprazine",
+      "lithium",
+      "quetiapine"
+    ],
+    "secondaryDrugIds": [
+      "carbamazepine",
+      "oxcarbazepine",
+      "ziprasidone",
+      "iloperidone",
+      "haloperidol",
+      "chlorpromazine",
+      "loxapine",
+      "zuclopenthixol",
+      "zotepine",
+      "valproate",
+      "divalproex",
+      "magnesium_valproate"
+    ]
   },
   {
     "id": "ext_psychiatry_8cff52bb",
@@ -7611,7 +9214,40 @@
       "recordSignedBy": "精神科医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:3978）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:3978）",
+    "effectiveDrugIds": [
+      "olanzapine",
+      "quetiapine",
+      "aripiprazole",
+      "paliperidone",
+      "amisulpride",
+      "lurasidone",
+      "ziprasidone",
+      "cariprazine",
+      "brexpiprazole",
+      "lumateperone",
+      "asenapine",
+      "blonanserin",
+      "perospirone",
+      "xanomeline_trospium"
+    ],
+    "secondaryDrugIds": [
+      "iloperidone",
+      "sertindole",
+      "zotepine",
+      "loxapine",
+      "sulpiride",
+      "haloperidol",
+      "perphenazine",
+      "chlorpromazine",
+      "fluphenazine",
+      "trifluoperazine",
+      "chlorprothixene",
+      "flupentixol",
+      "zuclopenthixol",
+      "levomepromazine",
+      "penfluridol"
+    ]
   },
   {
     "id": "ext_psychiatry_8e5d977a",
@@ -7736,7 +9372,136 @@
       "recordSignedBy": "未提供",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D015:gpt5:l002）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D015:gpt5:l002）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D015:gpt5:l002）。",
+    "effectiveDrugIds": [],
+    "secondaryDrugIds": [
+      "sertraline",
+      "escitalopram",
+      "citalopram",
+      "paroxetine",
+      "fluvoxamine",
+      "venlafaxine",
+      "duloxetine",
+      "desvenlafaxine",
+      "mirtazapine",
+      "quetiapine",
+      "risperidone",
+      "aripiprazole",
+      "amitriptyline",
+      "nortriptyline",
+      "fluoxetine",
+      "olanzapine"
+    ],
+    "effectiveRegimens": [
+      [
+        "sertraline",
+        "olanzapine"
+      ],
+      [
+        "sertraline",
+        "quetiapine"
+      ],
+      [
+        "sertraline",
+        "risperidone"
+      ],
+      [
+        "sertraline",
+        "aripiprazole"
+      ],
+      [
+        "escitalopram",
+        "olanzapine"
+      ],
+      [
+        "escitalopram",
+        "quetiapine"
+      ],
+      [
+        "escitalopram",
+        "risperidone"
+      ],
+      [
+        "escitalopram",
+        "aripiprazole"
+      ],
+      [
+        "fluoxetine",
+        "quetiapine"
+      ],
+      [
+        "fluoxetine",
+        "risperidone"
+      ],
+      [
+        "fluoxetine",
+        "aripiprazole"
+      ],
+      [
+        "citalopram",
+        "olanzapine"
+      ],
+      [
+        "citalopram",
+        "quetiapine"
+      ],
+      [
+        "citalopram",
+        "risperidone"
+      ],
+      [
+        "citalopram",
+        "aripiprazole"
+      ],
+      [
+        "venlafaxine",
+        "olanzapine"
+      ],
+      [
+        "venlafaxine",
+        "quetiapine"
+      ],
+      [
+        "venlafaxine",
+        "risperidone"
+      ],
+      [
+        "venlafaxine",
+        "aripiprazole"
+      ],
+      [
+        "duloxetine",
+        "olanzapine"
+      ],
+      [
+        "duloxetine",
+        "quetiapine"
+      ],
+      [
+        "duloxetine",
+        "risperidone"
+      ],
+      [
+        "duloxetine",
+        "aripiprazole"
+      ],
+      [
+        "mirtazapine",
+        "olanzapine"
+      ],
+      [
+        "mirtazapine",
+        "quetiapine"
+      ],
+      [
+        "mirtazapine",
+        "risperidone"
+      ],
+      [
+        "mirtazapine",
+        "aripiprazole"
+      ]
+    ]
   },
   {
     "id": "ext_psychiatry_8ebe9e93",
@@ -7854,7 +9619,21 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:35249）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:35249）",
+    "effectiveDrugIds": [
+      "fluoxetine",
+      "fluvoxamine",
+      "paroxetine",
+      "escitalopram",
+      "citalopram",
+      "clomipramine"
+    ],
+    "secondaryDrugIds": [
+      "venlafaxine",
+      "duloxetine",
+      "mirtazapine",
+      "desvenlafaxine"
+    ]
   },
   {
     "id": "ext_psychiatry_8ee3cd41",
@@ -7966,7 +9745,55 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:8949）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:8949）",
+    "effectiveDrugIds": [
+      "aripiprazole",
+      "amisulpride",
+      "paliperidone",
+      "haloperidol",
+      "olanzapine",
+      "quetiapine"
+    ],
+    "secondaryDrugIds": [
+      "lurasidone",
+      "ziprasidone",
+      "cariprazine",
+      "brexpiprazole",
+      "perphenazine",
+      "fluphenazine",
+      "sulpiride",
+      "valproate",
+      "levetiracetam",
+      "carbamazepine",
+      "oxcarbazepine",
+      "lamotrigine"
+    ],
+    "effectiveRegimens": [
+      [
+        "risperidone",
+        "valproate"
+      ],
+      [
+        "risperidone",
+        "levetiracetam"
+      ],
+      [
+        "risperidone",
+        "carbamazepine"
+      ],
+      [
+        "olanzapine",
+        "valproate"
+      ],
+      [
+        "quetiapine",
+        "valproate"
+      ],
+      [
+        "aripiprazole",
+        "valproate"
+      ]
+    ]
   },
   {
     "id": "ext_psychiatry_8f17d604",
@@ -8092,7 +9919,41 @@
       "recordSignedBy": "精神科医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:2824）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:2824）",
+    "effectiveDrugIds": [
+      "quetiapine",
+      "aripiprazole",
+      "paliperidone",
+      "amisulpride",
+      "lurasidone",
+      "ziprasidone",
+      "cariprazine",
+      "brexpiprazole",
+      "lumateperone",
+      "asenapine",
+      "blonanserin",
+      "perospirone",
+      "xanomeline_trospium",
+      "olanzapine",
+      "risperidone"
+    ],
+    "secondaryDrugIds": [
+      "iloperidone",
+      "sertindole",
+      "zotepine",
+      "loxapine",
+      "sulpiride",
+      "haloperidol",
+      "perphenazine",
+      "chlorpromazine",
+      "fluphenazine",
+      "trifluoperazine",
+      "chlorprothixene",
+      "flupentixol",
+      "zuclopenthixol",
+      "levomepromazine",
+      "penfluridol"
+    ]
   },
   {
     "id": "ext_psychiatry_93edfc4d",
@@ -8210,7 +10071,23 @@
       "recordSignedBy": "精神科值班医师（系统）",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D018:gpt5:l001）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D018:gpt5:l001）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D018:gpt5:l001）。",
+    "effectiveDrugIds": [
+      "paroxetine",
+      "fluoxetine",
+      "venlafaxine"
+    ],
+    "secondaryDrugIds": [
+      "escitalopram",
+      "citalopram",
+      "mirtazapine",
+      "duloxetine",
+      "prazosin",
+      "trazodone",
+      "amitriptyline",
+      "imipramine",
+      "phenelzine"
+    ]
   },
   {
     "id": "ext_psychiatry_9694f079",
@@ -8330,7 +10207,26 @@
       "recordSignedBy": "精神科医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:3390）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:3390）",
+    "effectiveDrugIds": [
+      "aripiprazole",
+      "amisulpride",
+      "lurasidone",
+      "cariprazine",
+      "lumateperone",
+      "brexpiprazole",
+      "xanomeline_trospium"
+    ],
+    "secondaryDrugIds": [
+      "asenapine",
+      "iloperidone",
+      "ziprasidone",
+      "blonanserin",
+      "trihexyphenidyl",
+      "benztropine",
+      "biperiden",
+      "amantadine"
+    ]
   },
   {
     "id": "ext_psychiatry_994d8255",
@@ -8460,7 +10356,29 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D006:gpt5:l003）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D006:gpt5:l003）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D006:gpt5:l003）。",
+    "effectiveDrugIds": [
+      "paliperidone",
+      "risperidone",
+      "quetiapine",
+      "aripiprazole",
+      "asenapine",
+      "cariprazine",
+      "lithium",
+      "valproate",
+      "divalproex",
+      "magnesium_valproate"
+    ],
+    "secondaryDrugIds": [
+      "amisulpride",
+      "ziprasidone",
+      "lurasidone",
+      "haloperidol",
+      "carbamazepine",
+      "oxcarbazepine",
+      "perphenazine",
+      "chlorpromazine"
+    ]
   },
   {
     "id": "ext_psychiatry_99b5bfb7",
@@ -8572,7 +10490,21 @@
       "recordSignedBy": "精神科值班医师（系统）",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D022:gpt5:l004）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D022:gpt5:l004）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D022:gpt5:l004）。",
+    "effectiveDrugIds": [
+      "sertraline",
+      "escitalopram",
+      "citalopram",
+      "topiramate"
+    ],
+    "secondaryDrugIds": [
+      "fluvoxamine",
+      "paroxetine",
+      "trazodone",
+      "imipramine",
+      "desipramine",
+      "lisdexamfetamine"
+    ]
   },
   {
     "id": "ext_psychiatry_9a3d2bb9",
@@ -8692,7 +10624,25 @@
       "recordSignedBy": "精神科医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:910）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:910）",
+    "effectiveDrugIds": [
+      "quetiapine",
+      "aripiprazole",
+      "paliperidone",
+      "lurasidone",
+      "brexpiprazole",
+      "olanzapine",
+      "risperidone"
+    ],
+    "secondaryDrugIds": [
+      "amisulpride",
+      "ziprasidone",
+      "blonanserin",
+      "perospirone",
+      "sulpiride",
+      "haloperidol",
+      "perphenazine"
+    ]
   },
   {
     "id": "ext_psychiatry_a0f38b34",
@@ -8811,7 +10761,134 @@
       "recordSignedBy": "未提供",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:10537）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:10537）",
+    "effectiveDrugIds": [],
+    "secondaryDrugIds": [
+      "sertraline",
+      "escitalopram",
+      "citalopram",
+      "paroxetine",
+      "fluvoxamine",
+      "venlafaxine",
+      "duloxetine",
+      "desvenlafaxine",
+      "mirtazapine",
+      "quetiapine",
+      "risperidone",
+      "aripiprazole",
+      "fluoxetine",
+      "olanzapine"
+    ],
+    "effectiveRegimens": [
+      [
+        "sertraline",
+        "olanzapine"
+      ],
+      [
+        "sertraline",
+        "quetiapine"
+      ],
+      [
+        "sertraline",
+        "risperidone"
+      ],
+      [
+        "sertraline",
+        "aripiprazole"
+      ],
+      [
+        "escitalopram",
+        "olanzapine"
+      ],
+      [
+        "escitalopram",
+        "quetiapine"
+      ],
+      [
+        "escitalopram",
+        "risperidone"
+      ],
+      [
+        "escitalopram",
+        "aripiprazole"
+      ],
+      [
+        "fluoxetine",
+        "quetiapine"
+      ],
+      [
+        "fluoxetine",
+        "risperidone"
+      ],
+      [
+        "fluoxetine",
+        "aripiprazole"
+      ],
+      [
+        "citalopram",
+        "olanzapine"
+      ],
+      [
+        "citalopram",
+        "quetiapine"
+      ],
+      [
+        "citalopram",
+        "risperidone"
+      ],
+      [
+        "citalopram",
+        "aripiprazole"
+      ],
+      [
+        "venlafaxine",
+        "olanzapine"
+      ],
+      [
+        "venlafaxine",
+        "quetiapine"
+      ],
+      [
+        "venlafaxine",
+        "risperidone"
+      ],
+      [
+        "venlafaxine",
+        "aripiprazole"
+      ],
+      [
+        "duloxetine",
+        "olanzapine"
+      ],
+      [
+        "duloxetine",
+        "quetiapine"
+      ],
+      [
+        "duloxetine",
+        "risperidone"
+      ],
+      [
+        "duloxetine",
+        "aripiprazole"
+      ],
+      [
+        "mirtazapine",
+        "olanzapine"
+      ],
+      [
+        "mirtazapine",
+        "quetiapine"
+      ],
+      [
+        "mirtazapine",
+        "risperidone"
+      ],
+      [
+        "mirtazapine",
+        "aripiprazole"
+      ]
+    ]
   },
   {
     "id": "ext_psychiatry_a9275dce",
@@ -8929,7 +11006,40 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:18908）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:18908）",
+    "effectiveDrugIds": [
+      "olanzapine",
+      "quetiapine",
+      "aripiprazole",
+      "paliperidone",
+      "amisulpride",
+      "lurasidone",
+      "ziprasidone",
+      "cariprazine",
+      "brexpiprazole",
+      "lumateperone",
+      "asenapine",
+      "blonanserin",
+      "perospirone",
+      "xanomeline_trospium"
+    ],
+    "secondaryDrugIds": [
+      "iloperidone",
+      "sertindole",
+      "zotepine",
+      "loxapine",
+      "sulpiride",
+      "haloperidol",
+      "perphenazine",
+      "chlorpromazine",
+      "fluphenazine",
+      "trifluoperazine",
+      "chlorprothixene",
+      "flupentixol",
+      "zuclopenthixol",
+      "levomepromazine",
+      "penfluridol"
+    ]
   },
   {
     "id": "ext_psychiatry_a9431dd7",
@@ -9059,7 +11169,28 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D010:gpt5:l001）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D010:gpt5:l001）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D010:gpt5:l001）。",
+    "effectiveDrugIds": [
+      "quetiapine",
+      "risperidone",
+      "aripiprazole",
+      "paliperidone",
+      "asenapine",
+      "cariprazine",
+      "lithium",
+      "valproate",
+      "divalproex",
+      "magnesium_valproate"
+    ],
+    "secondaryDrugIds": [
+      "ziprasidone",
+      "iloperidone",
+      "haloperidol",
+      "carbamazepine",
+      "oxcarbazepine",
+      "chlorpromazine",
+      "zuclopenthixol"
+    ]
   },
   {
     "id": "ext_psychiatry_aabbd318",
@@ -9178,7 +11309,137 @@
       "recordSignedBy": "精神科医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:4580）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:4580）",
+    "effectiveDrugIds": [
+      "esketamine_nasal"
+    ],
+    "secondaryDrugIds": [
+      "escitalopram",
+      "fluoxetine",
+      "citalopram",
+      "paroxetine",
+      "venlafaxine",
+      "duloxetine",
+      "mirtazapine",
+      "olanzapine",
+      "quetiapine",
+      "risperidone",
+      "aripiprazole"
+    ],
+    "effectiveRegimens": [
+      [
+        "sertraline",
+        "olanzapine"
+      ],
+      [
+        "sertraline",
+        "quetiapine"
+      ],
+      [
+        "sertraline",
+        "risperidone"
+      ],
+      [
+        "sertraline",
+        "aripiprazole"
+      ],
+      [
+        "escitalopram",
+        "olanzapine"
+      ],
+      [
+        "escitalopram",
+        "quetiapine"
+      ],
+      [
+        "escitalopram",
+        "risperidone"
+      ],
+      [
+        "escitalopram",
+        "aripiprazole"
+      ],
+      [
+        "fluoxetine",
+        "olanzapine"
+      ],
+      [
+        "fluoxetine",
+        "quetiapine"
+      ],
+      [
+        "fluoxetine",
+        "risperidone"
+      ],
+      [
+        "fluoxetine",
+        "aripiprazole"
+      ],
+      [
+        "citalopram",
+        "olanzapine"
+      ],
+      [
+        "citalopram",
+        "quetiapine"
+      ],
+      [
+        "citalopram",
+        "risperidone"
+      ],
+      [
+        "citalopram",
+        "aripiprazole"
+      ],
+      [
+        "venlafaxine",
+        "olanzapine"
+      ],
+      [
+        "venlafaxine",
+        "quetiapine"
+      ],
+      [
+        "venlafaxine",
+        "risperidone"
+      ],
+      [
+        "venlafaxine",
+        "aripiprazole"
+      ],
+      [
+        "duloxetine",
+        "olanzapine"
+      ],
+      [
+        "duloxetine",
+        "quetiapine"
+      ],
+      [
+        "duloxetine",
+        "risperidone"
+      ],
+      [
+        "duloxetine",
+        "aripiprazole"
+      ],
+      [
+        "mirtazapine",
+        "olanzapine"
+      ],
+      [
+        "mirtazapine",
+        "quetiapine"
+      ],
+      [
+        "mirtazapine",
+        "risperidone"
+      ],
+      [
+        "mirtazapine",
+        "aripiprazole"
+      ]
+    ]
   },
   {
     "id": "ext_psychiatry_b0e03929",
@@ -9302,7 +11563,32 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D005:gpt5:l002）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D005:gpt5:l002）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D005:gpt5:l002）。",
+    "effectiveDrugIds": [
+      "olanzapine",
+      "quetiapine",
+      "aripiprazole",
+      "paliperidone",
+      "amisulpride",
+      "lurasidone",
+      "ziprasidone",
+      "cariprazine",
+      "brexpiprazole",
+      "lumateperone",
+      "asenapine",
+      "blonanserin",
+      "perospirone",
+      "xanomeline_trospium"
+    ],
+    "secondaryDrugIds": [
+      "iloperidone",
+      "sertindole",
+      "zotepine",
+      "loxapine",
+      "sulpiride",
+      "perphenazine",
+      "haloperidol"
+    ]
   },
   {
     "id": "ext_psychiatry_b955012d",
@@ -9429,7 +11715,41 @@
       "recordSignedBy": "精神科医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:4712）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:4712）",
+    "effectiveDrugIds": [
+      "paroxetine",
+      "venlafaxine",
+      "duloxetine",
+      "pregabalin",
+      "escitalopram",
+      "sertraline"
+    ],
+    "secondaryDrugIds": [
+      "buspirone",
+      "tandospirone",
+      "hydroxyzine",
+      "citalopram",
+      "fluoxetine",
+      "fluvoxamine",
+      "mirtazapine",
+      "trazodone",
+      "vortioxetine",
+      "agomelatine",
+      "desvenlafaxine",
+      "flupentixol_melitracen",
+      "imipramine",
+      "doxepin",
+      "alprazolam",
+      "clonazepam",
+      "diazepam",
+      "oxazepam",
+      "estazolam",
+      "bromazepam",
+      "etizolam",
+      "tofisopam",
+      "propranolol",
+      "lorazepam"
+    ]
   },
   {
     "id": "ext_psychiatry_bc096268",
@@ -9541,7 +11861,32 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:20802）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:20802）",
+    "effectiveDrugIds": [
+      "sertraline",
+      "escitalopram",
+      "paroxetine",
+      "fluoxetine",
+      "citalopram",
+      "venlafaxine",
+      "alprazolam",
+      "clonazepam"
+    ],
+    "secondaryDrugIds": [
+      "fluvoxamine",
+      "duloxetine",
+      "desvenlafaxine",
+      "mirtazapine",
+      "clomipramine",
+      "imipramine",
+      "diazepam",
+      "oxazepam",
+      "bromazepam",
+      "etizolam",
+      "hydroxyzine",
+      "propranolol",
+      "pregabalin"
+    ]
   },
   {
     "id": "ext_psychiatry_bfb4edbb",
@@ -9666,7 +12011,24 @@
       "recordSignedBy": "急诊医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:2182）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:2182）",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "fluoxetine",
+      "citalopram",
+      "buspirone",
+      "tandospirone"
+    ],
+    "secondaryDrugIds": [
+      "paroxetine",
+      "fluvoxamine",
+      "mirtazapine",
+      "venlafaxine",
+      "trazodone",
+      "agomelatine",
+      "lorazepam",
+      "propranolol"
+    ]
   },
   {
     "id": "ext_psychiatry_c46405e7",
@@ -9800,7 +12162,25 @@
       "recordSignedBy": "急诊医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:6551）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:6551）",
+    "effectiveDrugIds": [
+      "diazepam",
+      "alprazolam",
+      "clonazepam",
+      "oxazepam"
+    ],
+    "secondaryDrugIds": [
+      "diazepam_iv",
+      "sertraline",
+      "escitalopram",
+      "fluoxetine",
+      "paroxetine",
+      "buspirone",
+      "tandospirone",
+      "hydroxyzine",
+      "etizolam",
+      "bromazepam"
+    ]
   },
   {
     "id": "ext_psychiatry_c8e63ba7",
@@ -9918,7 +12298,28 @@
       "recordSignedBy": "未提供",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D014:gpt5:l003）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D014:gpt5:l003）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D014:gpt5:l003）。",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "citalopram",
+      "mirtazapine",
+      "venlafaxine",
+      "duloxetine",
+      "desvenlafaxine",
+      "vortioxetine",
+      "bupropion"
+    ],
+    "secondaryDrugIds": [
+      "fluoxetine",
+      "fluvoxamine",
+      "trazodone",
+      "agomelatine",
+      "vilazodone",
+      "mianserin",
+      "tianeptine",
+      "moclobemide",
+      "milnacipran"
+    ]
   },
   {
     "id": "ext_psychiatry_ca1c5144",
@@ -10048,7 +12449,30 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:6398）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:6398）",
+    "effectiveDrugIds": [
+      "paliperidone",
+      "risperidone",
+      "quetiapine",
+      "aripiprazole",
+      "asenapine",
+      "cariprazine",
+      "lithium",
+      "valproate",
+      "divalproex",
+      "magnesium_valproate"
+    ],
+    "secondaryDrugIds": [
+      "amisulpride",
+      "ziprasidone",
+      "lurasidone",
+      "haloperidol",
+      "carbamazepine",
+      "oxcarbazepine",
+      "perphenazine",
+      "chlorpromazine",
+      "zuclopenthixol"
+    ]
   },
   {
     "id": "ext_psychiatry_ca82d962",
@@ -10160,7 +12584,21 @@
       "recordSignedBy": "未提供",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D016:gpt5:l001）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D016:gpt5:l001）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D016:gpt5:l001）。",
+    "effectiveDrugIds": [
+      "fluoxetine",
+      "fluvoxamine",
+      "paroxetine",
+      "escitalopram",
+      "citalopram",
+      "clomipramine"
+    ],
+    "secondaryDrugIds": [
+      "venlafaxine",
+      "duloxetine",
+      "mirtazapine",
+      "desvenlafaxine"
+    ]
   },
   {
     "id": "ext_psychiatry_cfd25e44",
@@ -10278,7 +12716,23 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:167525）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:167525）",
+    "effectiveDrugIds": [
+      "paroxetine",
+      "fluoxetine",
+      "venlafaxine"
+    ],
+    "secondaryDrugIds": [
+      "escitalopram",
+      "citalopram",
+      "mirtazapine",
+      "duloxetine",
+      "prazosin",
+      "trazodone",
+      "amitriptyline",
+      "imipramine",
+      "phenelzine"
+    ]
   },
   {
     "id": "ext_psychiatry_d09500ed",
@@ -10391,7 +12845,21 @@
       "recordSignedBy": "精神科医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:6829）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:6829）",
+    "effectiveDrugIds": [
+      "fluoxetine",
+      "fluvoxamine",
+      "paroxetine",
+      "escitalopram",
+      "citalopram",
+      "clomipramine"
+    ],
+    "secondaryDrugIds": [
+      "venlafaxine",
+      "duloxetine",
+      "mirtazapine",
+      "desvenlafaxine"
+    ]
   },
   {
     "id": "ext_psychiatry_d14ecfef",
@@ -10509,7 +12977,30 @@
       "recordSignedBy": "未提供",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:11210）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:11210）",
+    "effectiveDrugIds": [
+      "valproate",
+      "divalproex",
+      "magnesium_valproate",
+      "olanzapine",
+      "quetiapine",
+      "risperidone",
+      "aripiprazole",
+      "paliperidone",
+      "asenapine",
+      "cariprazine"
+    ],
+    "secondaryDrugIds": [
+      "carbamazepine",
+      "oxcarbazepine",
+      "ziprasidone",
+      "iloperidone",
+      "haloperidol",
+      "chlorpromazine",
+      "loxapine",
+      "zuclopenthixol",
+      "zotepine"
+    ]
   },
   {
     "id": "ext_psychiatry_d45349e7",
@@ -10641,7 +13132,36 @@
       "recordSignedBy": "门诊医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:6365）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:6365）",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "paroxetine",
+      "venlafaxine",
+      "duloxetine",
+      "sertraline"
+    ],
+    "secondaryDrugIds": [
+      "citalopram",
+      "fluoxetine",
+      "fluvoxamine",
+      "buspirone",
+      "tandospirone",
+      "hydroxyzine",
+      "tofisopam",
+      "alprazolam",
+      "clonazepam",
+      "diazepam",
+      "oxazepam",
+      "estazolam",
+      "flupentixol_melitracen",
+      "trazodone",
+      "mirtazapine",
+      "zolpidem",
+      "zopiclone",
+      "propranolol",
+      "metoprolol",
+      "lorazepam"
+    ]
   },
   {
     "id": "ext_psychiatry_d5eca731",
@@ -10767,7 +13287,32 @@
       "recordSignedBy": "急诊医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:2005）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:2005）",
+    "effectiveDrugIds": [
+      "sertraline",
+      "fluoxetine",
+      "citalopram",
+      "fluvoxamine",
+      "venlafaxine",
+      "duloxetine",
+      "desvenlafaxine",
+      "mirtazapine",
+      "vortioxetine",
+      "agomelatine",
+      "bupropion",
+      "esketamine_nasal"
+    ],
+    "secondaryDrugIds": [
+      "trazodone",
+      "vilazodone",
+      "milnacipran",
+      "levomilnacipran",
+      "toludesvenlafaxine",
+      "tianeptine",
+      "moclobemide",
+      "dextromethorphan_bupropion",
+      "reboxetine"
+    ]
   },
   {
     "id": "ext_psychiatry_dc9e1a11",
@@ -10885,7 +13430,31 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:7815）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:7815）",
+    "effectiveDrugIds": [
+      "lithium",
+      "valproate",
+      "divalproex",
+      "magnesium_valproate",
+      "olanzapine",
+      "quetiapine",
+      "risperidone",
+      "aripiprazole",
+      "paliperidone",
+      "asenapine",
+      "cariprazine"
+    ],
+    "secondaryDrugIds": [
+      "carbamazepine",
+      "oxcarbazepine",
+      "ziprasidone",
+      "iloperidone",
+      "chlorpromazine",
+      "loxapine",
+      "zuclopenthixol",
+      "zotepine",
+      "lorazepam"
+    ]
   },
   {
     "id": "ext_psychiatry_de06fcb2",
@@ -10997,7 +13566,51 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:384）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:384）",
+    "effectiveDrugIds": [
+      "methimazole",
+      "propranolol",
+      "olanzapine",
+      "quetiapine",
+      "risperidone",
+      "aripiprazole",
+      "lithium",
+      "divalproex",
+      "magnesium_valproate"
+    ],
+    "secondaryDrugIds": [
+      "metoprolol",
+      "asenapine",
+      "cariprazine",
+      "paliperidone",
+      "carbamazepine",
+      "oxcarbazepine",
+      "haloperidol",
+      "lorazepam",
+      "clonazepam"
+    ],
+    "effectiveRegimens": [
+      [
+        "methimazole",
+        "propranolol"
+      ],
+      [
+        "methimazole",
+        "valproate"
+      ],
+      [
+        "methimazole",
+        "olanzapine"
+      ],
+      [
+        "methimazole",
+        "quetiapine"
+      ],
+      [
+        "methimazole",
+        "lithium"
+      ]
+    ]
   },
   {
     "id": "ext_psychiatry_dfe3a2e3",
@@ -11121,7 +13734,31 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:13946）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:13946）",
+    "effectiveDrugIds": [
+      "lurasidone",
+      "cariprazine",
+      "lumateperone",
+      "lithium",
+      "lamotrigine"
+    ],
+    "secondaryDrugIds": [
+      "valproate",
+      "divalproex",
+      "magnesium_valproate",
+      "olanzapine",
+      "carbamazepine"
+    ],
+    "effectiveRegimens": [
+      [
+        "lithium",
+        "lamotrigine"
+      ],
+      [
+        "quetiapine",
+        "lithium"
+      ]
+    ]
   },
   {
     "id": "ext_psychiatry_e01e82db",
@@ -11240,7 +13877,30 @@
       "recordSignedBy": "精神科医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:1747）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:1747）",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "fluoxetine",
+      "citalopram",
+      "paroxetine",
+      "fluvoxamine",
+      "duloxetine",
+      "venlafaxine"
+    ],
+    "secondaryDrugIds": [
+      "mirtazapine",
+      "desvenlafaxine",
+      "milnacipran",
+      "amitriptyline",
+      "nortriptyline",
+      "sulpiride",
+      "buspirone",
+      "tandospirone",
+      "pregabalin",
+      "flupentixol_melitracen",
+      "trazodone",
+      "vortioxetine"
+    ]
   },
   {
     "id": "ext_psychiatry_e0985421",
@@ -11354,7 +14014,9 @@
       "recordSignedBy": "精神科医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:3149）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:3149）",
+    "effectiveDrugIds": [],
+    "secondaryDrugIds": []
   },
   {
     "id": "ext_psychiatry_e1c0af1c",
@@ -11484,7 +14146,27 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D004:gpt5:l003）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D004:gpt5:l003）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D004:gpt5:l003）。",
+    "effectiveDrugIds": [
+      "olanzapine",
+      "aripiprazole",
+      "amisulpride",
+      "paliperidone",
+      "quetiapine"
+    ],
+    "secondaryDrugIds": [
+      "lurasidone",
+      "ziprasidone",
+      "cariprazine",
+      "brexpiprazole",
+      "blonanserin",
+      "perospirone",
+      "asenapine",
+      "pimozide",
+      "haloperidol",
+      "perphenazine",
+      "sulpiride"
+    ]
   },
   {
     "id": "ext_psychiatry_e8543d13",
@@ -11602,7 +14284,23 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:34337）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:34337）",
+    "effectiveDrugIds": [
+      "paroxetine",
+      "fluoxetine",
+      "venlafaxine"
+    ],
+    "secondaryDrugIds": [
+      "escitalopram",
+      "citalopram",
+      "mirtazapine",
+      "duloxetine",
+      "prazosin",
+      "trazodone",
+      "amitriptyline",
+      "imipramine",
+      "phenelzine"
+    ]
   },
   {
     "id": "ext_psychiatry_eaa928d3",
@@ -11726,7 +14424,30 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:162678）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:162678）",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "citalopram",
+      "mirtazapine",
+      "venlafaxine",
+      "duloxetine",
+      "desvenlafaxine",
+      "vortioxetine",
+      "agomelatine",
+      "esketamine_nasal"
+    ],
+    "secondaryDrugIds": [
+      "fluoxetine",
+      "fluvoxamine",
+      "paroxetine",
+      "trazodone",
+      "bupropion",
+      "vilazodone",
+      "mianserin",
+      "milnacipran",
+      "tianeptine",
+      "flupentixol_melitracen"
+    ]
   },
   {
     "id": "ext_psychiatry_efd6fa2c",
@@ -11851,7 +14572,136 @@
       "recordSignedBy": "未提供",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D015:gpt5:l005）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D015:gpt5:l005）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D015:gpt5:l005）。",
+    "effectiveDrugIds": [],
+    "secondaryDrugIds": [
+      "sertraline",
+      "escitalopram",
+      "citalopram",
+      "paroxetine",
+      "fluvoxamine",
+      "venlafaxine",
+      "duloxetine",
+      "desvenlafaxine",
+      "mirtazapine",
+      "quetiapine",
+      "risperidone",
+      "aripiprazole",
+      "amitriptyline",
+      "nortriptyline",
+      "fluoxetine",
+      "olanzapine"
+    ],
+    "effectiveRegimens": [
+      [
+        "sertraline",
+        "olanzapine"
+      ],
+      [
+        "sertraline",
+        "quetiapine"
+      ],
+      [
+        "sertraline",
+        "risperidone"
+      ],
+      [
+        "sertraline",
+        "aripiprazole"
+      ],
+      [
+        "escitalopram",
+        "olanzapine"
+      ],
+      [
+        "escitalopram",
+        "quetiapine"
+      ],
+      [
+        "escitalopram",
+        "risperidone"
+      ],
+      [
+        "escitalopram",
+        "aripiprazole"
+      ],
+      [
+        "fluoxetine",
+        "quetiapine"
+      ],
+      [
+        "fluoxetine",
+        "risperidone"
+      ],
+      [
+        "fluoxetine",
+        "aripiprazole"
+      ],
+      [
+        "citalopram",
+        "olanzapine"
+      ],
+      [
+        "citalopram",
+        "quetiapine"
+      ],
+      [
+        "citalopram",
+        "risperidone"
+      ],
+      [
+        "citalopram",
+        "aripiprazole"
+      ],
+      [
+        "venlafaxine",
+        "olanzapine"
+      ],
+      [
+        "venlafaxine",
+        "quetiapine"
+      ],
+      [
+        "venlafaxine",
+        "risperidone"
+      ],
+      [
+        "venlafaxine",
+        "aripiprazole"
+      ],
+      [
+        "duloxetine",
+        "olanzapine"
+      ],
+      [
+        "duloxetine",
+        "quetiapine"
+      ],
+      [
+        "duloxetine",
+        "risperidone"
+      ],
+      [
+        "duloxetine",
+        "aripiprazole"
+      ],
+      [
+        "mirtazapine",
+        "olanzapine"
+      ],
+      [
+        "mirtazapine",
+        "quetiapine"
+      ],
+      [
+        "mirtazapine",
+        "risperidone"
+      ],
+      [
+        "mirtazapine",
+        "aripiprazole"
+      ]
+    ]
   },
   {
     "id": "ext_psychiatry_f1ab07f8",
@@ -11975,7 +14825,40 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D005:gpt5:l001）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D005:gpt5:l001）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D005:gpt5:l001）。",
+    "effectiveDrugIds": [
+      "olanzapine",
+      "quetiapine",
+      "aripiprazole",
+      "paliperidone",
+      "amisulpride",
+      "lurasidone",
+      "ziprasidone",
+      "cariprazine",
+      "brexpiprazole",
+      "lumateperone",
+      "asenapine",
+      "blonanserin",
+      "perospirone",
+      "xanomeline_trospium"
+    ],
+    "secondaryDrugIds": [
+      "iloperidone",
+      "sertindole",
+      "zotepine",
+      "loxapine",
+      "sulpiride",
+      "haloperidol",
+      "perphenazine",
+      "chlorpromazine",
+      "fluphenazine",
+      "trifluoperazine",
+      "chlorprothixene",
+      "flupentixol",
+      "zuclopenthixol",
+      "levomepromazine",
+      "penfluridol"
+    ]
   },
   {
     "id": "ext_psychiatry_f2431c12",
@@ -12093,7 +14976,42 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:15124）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:15124）",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "fluoxetine",
+      "citalopram",
+      "paroxetine",
+      "fluvoxamine",
+      "venlafaxine",
+      "duloxetine",
+      "desvenlafaxine",
+      "mirtazapine",
+      "bupropion",
+      "vortioxetine",
+      "agomelatine"
+    ],
+    "secondaryDrugIds": [
+      "milnacipran",
+      "levomilnacipran",
+      "toludesvenlafaxine",
+      "trazodone",
+      "vilazodone",
+      "mianserin",
+      "reboxetine",
+      "tianeptine",
+      "dextromethorphan_bupropion",
+      "flupentixol_melitracen",
+      "amitriptyline",
+      "nortriptyline",
+      "imipramine",
+      "desipramine",
+      "clomipramine",
+      "doxepin",
+      "trimipramine",
+      "maprotiline",
+      "moclobemide"
+    ]
   },
   {
     "id": "ext_psychiatry_f28ef163",
@@ -12217,7 +15135,43 @@
       "recordSignedBy": "未提供",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D013:gpt5:l004）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D013:gpt5:l004）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D013:gpt5:l004）。",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "fluoxetine",
+      "citalopram",
+      "paroxetine",
+      "fluvoxamine",
+      "venlafaxine",
+      "duloxetine",
+      "desvenlafaxine",
+      "bupropion",
+      "vortioxetine",
+      "agomelatine"
+    ],
+    "secondaryDrugIds": [
+      "milnacipran",
+      "levomilnacipran",
+      "toludesvenlafaxine",
+      "mirtazapine",
+      "trazodone",
+      "vilazodone",
+      "reboxetine",
+      "tianeptine",
+      "dextromethorphan_bupropion",
+      "moclobemide",
+      "phenelzine",
+      "tranylcypromine",
+      "selegiline_patch",
+      "amitriptyline",
+      "nortriptyline",
+      "imipramine",
+      "desipramine",
+      "clomipramine",
+      "doxepin",
+      "trimipramine",
+      "maprotiline"
+    ]
   },
   {
     "id": "ext_psychiatry_f323999f",
@@ -12329,7 +15283,26 @@
       "recordSignedBy": "未提供",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:12331）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:12331）",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "fluoxetine",
+      "citalopram",
+      "paroxetine",
+      "fluvoxamine",
+      "venlafaxine",
+      "duloxetine"
+    ],
+    "secondaryDrugIds": [
+      "clomipramine",
+      "mirtazapine",
+      "buspirone",
+      "tandospirone",
+      "pregabalin",
+      "trazodone",
+      "vortioxetine",
+      "imipramine"
+    ]
   },
   {
     "id": "ext_psychiatry_f3a46c52",
@@ -12447,7 +15420,24 @@
       "recordSignedBy": "门诊医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:5778）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:5778）",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "fluoxetine",
+      "citalopram",
+      "paroxetine",
+      "venlafaxine",
+      "duloxetine"
+    ],
+    "secondaryDrugIds": [
+      "fluvoxamine",
+      "mirtazapine",
+      "bupropion",
+      "vortioxetine",
+      "trazodone",
+      "buspirone",
+      "tandospirone"
+    ]
   },
   {
     "id": "ext_psychiatry_f40413dd",
@@ -12572,7 +15562,136 @@
       "recordSignedBy": "未提供",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D015:gpt5:l001）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D015:gpt5:l001）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D015:gpt5:l001）。",
+    "effectiveDrugIds": [],
+    "secondaryDrugIds": [
+      "sertraline",
+      "escitalopram",
+      "citalopram",
+      "paroxetine",
+      "fluvoxamine",
+      "venlafaxine",
+      "duloxetine",
+      "desvenlafaxine",
+      "mirtazapine",
+      "quetiapine",
+      "risperidone",
+      "aripiprazole",
+      "amitriptyline",
+      "nortriptyline",
+      "fluoxetine",
+      "olanzapine"
+    ],
+    "effectiveRegimens": [
+      [
+        "sertraline",
+        "olanzapine"
+      ],
+      [
+        "sertraline",
+        "quetiapine"
+      ],
+      [
+        "sertraline",
+        "risperidone"
+      ],
+      [
+        "sertraline",
+        "aripiprazole"
+      ],
+      [
+        "escitalopram",
+        "olanzapine"
+      ],
+      [
+        "escitalopram",
+        "quetiapine"
+      ],
+      [
+        "escitalopram",
+        "risperidone"
+      ],
+      [
+        "escitalopram",
+        "aripiprazole"
+      ],
+      [
+        "fluoxetine",
+        "quetiapine"
+      ],
+      [
+        "fluoxetine",
+        "risperidone"
+      ],
+      [
+        "fluoxetine",
+        "aripiprazole"
+      ],
+      [
+        "citalopram",
+        "olanzapine"
+      ],
+      [
+        "citalopram",
+        "quetiapine"
+      ],
+      [
+        "citalopram",
+        "risperidone"
+      ],
+      [
+        "citalopram",
+        "aripiprazole"
+      ],
+      [
+        "venlafaxine",
+        "olanzapine"
+      ],
+      [
+        "venlafaxine",
+        "quetiapine"
+      ],
+      [
+        "venlafaxine",
+        "risperidone"
+      ],
+      [
+        "venlafaxine",
+        "aripiprazole"
+      ],
+      [
+        "duloxetine",
+        "olanzapine"
+      ],
+      [
+        "duloxetine",
+        "quetiapine"
+      ],
+      [
+        "duloxetine",
+        "risperidone"
+      ],
+      [
+        "duloxetine",
+        "aripiprazole"
+      ],
+      [
+        "mirtazapine",
+        "olanzapine"
+      ],
+      [
+        "mirtazapine",
+        "quetiapine"
+      ],
+      [
+        "mirtazapine",
+        "risperidone"
+      ],
+      [
+        "mirtazapine",
+        "aripiprazole"
+      ]
+    ]
   },
   {
     "id": "ext_psychiatry_f769bd2f",
@@ -12696,7 +15815,43 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:13462）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:13462）",
+    "effectiveDrugIds": [
+      "escitalopram",
+      "fluoxetine",
+      "citalopram",
+      "paroxetine",
+      "fluvoxamine",
+      "venlafaxine",
+      "duloxetine",
+      "desvenlafaxine",
+      "mirtazapine",
+      "bupropion",
+      "vortioxetine",
+      "agomelatine",
+      "esketamine_nasal"
+    ],
+    "secondaryDrugIds": [
+      "milnacipran",
+      "levomilnacipran",
+      "toludesvenlafaxine",
+      "trazodone",
+      "vilazodone",
+      "mianserin",
+      "reboxetine",
+      "tianeptine",
+      "dextromethorphan_bupropion",
+      "flupentixol_melitracen",
+      "amitriptyline",
+      "nortriptyline",
+      "imipramine",
+      "desipramine",
+      "clomipramine",
+      "doxepin",
+      "trimipramine",
+      "maprotiline",
+      "moclobemide"
+    ]
   },
   {
     "id": "ext_psychiatry_f7959a73",
@@ -12822,7 +15977,26 @@
       "recordSignedBy": "精神科医师（系统）",
       "sourceNote": "公开数据集改编（medical_o1）"
     },
-    "sourceNote": "公开数据集改编（medical_o1，medical_o1:2808）"
+    "sourceNote": "公开数据集改编（medical_o1，medical_o1:2808）",
+    "effectiveDrugIds": [
+      "quetiapine",
+      "aripiprazole",
+      "paliperidone",
+      "lurasidone",
+      "brexpiprazole",
+      "risperidone",
+      "olanzapine"
+    ],
+    "secondaryDrugIds": [
+      "amisulpride",
+      "ziprasidone",
+      "blonanserin",
+      "perospirone",
+      "sulpiride",
+      "haloperidol",
+      "perphenazine",
+      "cariprazine"
+    ]
   },
   {
     "id": "ext_psychiatry_fb5ca0bf",
@@ -12946,7 +16120,31 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D008:gpt5:l010）。"
     },
-    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D008:gpt5:l010）。"
+    "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D008:gpt5:l010）。",
+    "effectiveDrugIds": [
+      "lurasidone",
+      "cariprazine",
+      "lumateperone",
+      "lithium",
+      "lamotrigine"
+    ],
+    "secondaryDrugIds": [
+      "valproate",
+      "divalproex",
+      "magnesium_valproate",
+      "olanzapine",
+      "carbamazepine"
+    ],
+    "effectiveRegimens": [
+      [
+        "lithium",
+        "lamotrigine"
+      ],
+      [
+        "quetiapine",
+        "lithium"
+      ]
+    ]
   },
   {
     "id": "ext_psychiatry_fe74eb2c",
@@ -13070,6 +16268,20 @@
       "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（CMB-Exam）"
     },
-    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:63776）"
+    "sourceNote": "公开数据集改编（CMB-Exam，CMB-Exam:63776）",
+    "effectiveDrugIds": [
+      "fluoxetine",
+      "fluvoxamine",
+      "paroxetine",
+      "escitalopram",
+      "citalopram",
+      "clomipramine"
+    ],
+    "secondaryDrugIds": [
+      "venlafaxine",
+      "duloxetine",
+      "mirtazapine",
+      "desvenlafaxine"
+    ]
   }
 ]

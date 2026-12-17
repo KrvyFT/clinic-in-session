@@ -7,6 +7,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value as V};
 mod clinical;
 mod options;
+mod regimens;
 mod shift;
 #[derive(Clone, Debug, Serialize, Deserialize, Default)]
 struct Stats {
@@ -30,6 +31,12 @@ struct Stats {
     redundant_surgeries: i32,
     finished: i32,
 }
+#[derive(Clone, Debug, Serialize, Deserialize)]
+struct PendingExam {
+    id: String,
+    due_at: i32,
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize, Default)]
 struct Patient {
     case: usize,
@@ -50,11 +57,23 @@ struct Patient {
     wait: i32,
     physical: bool,
     exams: Vec<V>,
+    #[serde(default)]
+    pending_exams: Vec<PendingExam>,
+    #[serde(default)]
+    exam_from_ward: bool,
+    #[serde(default)]
+    exam_returning: bool,
+    #[serde(default)]
+    exam_followthrough: bool,
     diagnosis: String,
     correct: Option<bool>,
     drugs: Vec<String>,
     devices: Vec<String>,
     outcome: String,
+    #[serde(default)]
+    treatment_tier: String,
+    #[serde(default)]
+    treated_wrong_dx: bool,
     harmful: i32,
     extras: i32,
     consulted: bool,
@@ -86,6 +105,10 @@ pub struct Game {
     now: i32,
     end: i32,
     overtime: bool,
+    #[serde(default)]
+    overtime_settled: bool,
+    #[serde(default)]
+    exam_overtime: bool,
     early: bool,
     patients: Vec<Patient>,
     stats: Stats,
@@ -116,6 +139,8 @@ impl Default for Game {
             now: Default::default(),
             end: Default::default(),
             overtime: Default::default(),
+            overtime_settled: false,
+            exam_overtime: false,
             early: Default::default(),
             patients: Default::default(),
             stats: Default::default(),
@@ -182,7 +207,15 @@ impl Game {
         // 旧版可能保存了强制双危重开局。保留患者、医嘱和进度，只撤销超出限制的危重状态。
         let mut available = !g.easy() && g.critical_enabled;
         for patient in &mut g.patients {
-            if patient.critical && matches!(patient.status.as_str(), "active" | "waiting") {
+            if patient.status == "examining" && patient.pending_exams.is_empty() {
+                patient.status = "waiting".into();
+                patient.slot.clear();
+                patient.exam_returning = true;
+                patient.wait = 0;
+            }
+            if patient.critical
+                && matches!(patient.status.as_str(), "active" | "waiting" | "examining")
+            {
                 if !available {
                     patient.critical = false;
                     patient.countdown = 0;
@@ -242,7 +275,7 @@ impl Game {
             "finish" => self.finish(true),
             "standby" => {
                 if self.overtime {
-                    return Err("加班期间不可待命".into());
+                    return Err("抢救加班期间不可待命".into());
                 }
                 match a["minutes"].as_i64() {
                     Some(n @ (15 | 30 | 60)) => self.advance(n as i32, true),
@@ -252,8 +285,14 @@ impl Game {
             _ => {
                 let i = a["i"].as_u64().ok_or("请选择患者")? as usize;
                 let p = self.patients.get(i).ok_or("患者不存在")?;
+                if p.status == "examining" {
+                    return Err("患者正在检查，回来后才能继续接诊".into());
+                }
                 if p.status != "active" || p.surgery_until > 0 {
                     return Err("患者不在床位或正在手术".into());
+                }
+                if kind == "exam" && self.exam_overtime && !p.exam_followthrough {
+                    return Err("延时接诊期间仅处理检查返诊患者的新增检查".into());
                 }
                 let choices = ids(a, "choices");
                 if matches!(kind, "diagnosis" | "drug" | "device" | "exam" | "surgery") {

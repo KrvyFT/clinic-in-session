@@ -23,4 +23,4 @@ Rust 在当前状态副本上执行，写入独立存档成功后才替换会话
 | exam、diagnosis、drug、device、consult、surgery | i、choices | 依次传入所选项目的字符串 ID |
 | expedite | i、choices | 门诊患者下标和待腾床患者下标，后者为字符串数组 |
 
-返回值由 src/options.rs 的 view 生成。phase 为 menu、game、handoff 或 fail。patients 数组下标在本班内稳定，作为操作参数 i。患者的 case 字段是 cases 中的下标，options[i] 包含可选诊疗项目。exams 保存已经完成的结果，原始候选不带其他患者的结果。页面只在已完成项目上显示结果。
+返回值由 src-tauri/src/options.rs 的 view 生成。phase 为 menu、game、handoff 或 fail。patients 数组下标在本班内稳定，作为操作参数 i。患者的 case 字段是 cases 中的下标，options[i] 包含可选诊疗项目。exams 保存已经完成的结果，原始候选不带其他患者的结果。页面只在已完成项目上显示结果。

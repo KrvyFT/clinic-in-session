@@ -11,6 +11,25 @@ impl Game {
         let mut diagnoses: Vec<_> = c["diagnosisOptions"].as_array().unwrap().iter().collect();
         diagnoses.sort_by_key(|o| o["correct"] != true);
         diagnoses.truncate(if self.easy() { 3 } else { 4 });
+        // 截取后再按患者稳定标识确定性打乱，避免正确答案总排第一，且反复打开顺序不变。
+        let seed = c["id"]
+            .as_str()
+            .unwrap_or("")
+            .bytes()
+            .chain(p.name.bytes())
+            .fold(
+                (p.case as u64).wrapping_mul(0x9e37_79b9_7f4a_7c15) ^ (p.variant as u64),
+                |acc, b| acc.wrapping_mul(0x100_0000_01b3) ^ u64::from(b),
+            );
+        diagnoses.sort_by_key(|o| {
+            o["id"]
+                .as_str()
+                .unwrap_or("")
+                .bytes()
+                .fold(seed ^ 0xcbf2_9ce4_8422_2325, |acc, b| {
+                    (acc ^ u64::from(b)).wrapping_mul(0x100_0000_01b3)
+                })
+        });
         let diagnosis:Vec<_>=diagnoses.iter().map(|o|{
  let dept=departments().iter().find(|d|d["id"]==o["primaryDept"]).map(|d|&d["name"]).unwrap_or(&o["primaryDept"]);
  json!({"id":o["id"],"displayName":o["label"],"description":dept,"primaryDept":o["primaryDept"],"hint":show&&o["correct"]==true})
@@ -21,26 +40,32 @@ impl Game {
             .iter()
             .find(|o| p.status == "active" && o["id"] == p.diagnosis)
         {
-            let correct = ids(c, "correctDrugIds");
+            let correct = regimens::primary_plans(p)
+                .into_iter()
+                .flatten()
+                .collect::<Vec<_>>();
+            // Current eligible alternatives may be highlighted, but never a draft plan.
+            let mut common_ids = Vec::new();
             for row in cases() {
-                if !row["diagnosisOptions"].as_array().unwrap().iter().any(|o| {
+                if row["diagnosisOptions"].as_array().unwrap().iter().any(|o| {
                     o["id"] == row["correctDiagnosisId"] && o["label"] == selected["label"]
                 }) {
-                    continue;
-                }
-                for id in ids(row, "correctDrugIds") {
-                    if drug.iter().any(|d: &V| d["id"] == id) {
-                        continue;
-                    }
-                    if let Some(d) = drugs().iter().find(|d| d["id"] == id) {
-                        drug.push(choice(
-                            d,
-                            show && p.correct == Some(true) && correct.contains(&id),
-                        ));
-                    }
+                    common_ids.extend(ids(row, "correctDrugIds"));
                 }
             }
-            // 同诊断可额外包含病历引用的补充药，其他组仅收录精神科药品库。
+            common_ids.extend(correct.iter().cloned());
+            for id in common_ids {
+                if drug.iter().any(|d: &V| d["id"] == id) {
+                    continue;
+                }
+                if let Some(d) = drugs().iter().find(|d| d["id"] == id) {
+                    drug.push(choice(
+                        d,
+                        show && p.correct == Some(true) && correct.contains(&id),
+                    ));
+                }
+            }
+            // 其他组保留新药库与兼容药，不因缺少评分规则而禁用。
             let common: std::collections::HashSet<_> = drug
                 .iter_mut()
                 .map(|row| {
@@ -48,7 +73,7 @@ impl Game {
                     row["id"].as_str().unwrap().to_owned()
                 })
                 .collect();
-            for row in primary() {
+            for row in drugs() {
                 if !common.contains(row["id"].as_str().unwrap()) {
                     let mut item = choice(row, false);
                     item["common"] = false.into();
@@ -87,7 +112,13 @@ impl Game {
                         && (!explicit || a["recommended"] == true)
                 }),
             );
-            e["minutes"] = self.minutes(e["timeCost"].as_i64().unwrap() as i32).into();
+            e["minutes"] = self
+                .minutes(e["timeCost"].as_i64().unwrap() as i32)
+                .max(5)
+                .into();
+            if let Some(pending) = p.pending_exams.iter().find(|pending| e["id"] == pending.id) {
+                e["dueAt"] = pending.due_at.into();
+            }
         }
         exam.sort_by_key(|v| v["hint"] != true);
         json!({ "diagnosis":diagnosis,"drug":drug,"device":device,"surgery":surgery,"exam":exam })

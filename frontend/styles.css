@@ -4824,3 +4824,27 @@ button.abbrev-tip {
     padding-inline: 10px;
 }
 #drugSelected:disabled { color: var(--muted); opacity: .65; }
+
+.exam-policy-note {
+    color: var(--muted);
+    margin: 0 0 8px;
+    font-size: 13px;
+}
+
+.examining-patient-list {
+    display: grid;
+    gap: 4px;
+    margin: 0 0 6px;
+    padding: 0;
+    list-style: none;
+}
+.examining-patient-list li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    padding: 6px 9px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 13px;
+}

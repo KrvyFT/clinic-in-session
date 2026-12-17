@@ -1,4 +1,3 @@
 {
-  "productName": "Doctor Simulator Demo",
   "bundle": { "linux": { "appimage": { "bundleMediaFramework": true } } }
 }

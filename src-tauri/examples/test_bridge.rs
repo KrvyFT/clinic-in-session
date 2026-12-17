@@ -1,5 +1,5 @@
 // Playwright runs the same Rust engine over stdin without exposing a TCP server.
-use doctor_demo::Game;
+use clinic_in_session::Game;
 use serde_json::{json, Value};
 use std::io::{self, BufRead};
 fn main() {

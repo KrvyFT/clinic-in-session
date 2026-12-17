@@ -1,11 +1,11 @@
 [package]
-name = "doctor-demo"
+name = "clinic-in-session"
 version = "0.1.2"
 description = "值班医生模拟器 · 精神科试玩版"
 authors = ["Doctor Simulator Contributors"]
 license = "MIT"
 edition = "2021"
-default-run = "doctor-demo"
+default-run = "clinic-in-session"
 
 [features]
 default = ["desktop"]
@@ -15,15 +15,15 @@ desktop = ["dep:tauri", "dep:tauri-build", "tauri/custom-protocol"]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 rand = "0.8"
-tauri = {version="2", optional=true, features = [] }
+tauri = { version = "2", optional = true, features = [] }
 
 [build-dependencies]
-tauri-build = {version="2", optional=true, features = [] }
+tauri-build = { version = "2", optional = true, features = [] }
 
 [[bin]]
-name="doctor-demo"
-path="src/main.rs"
-required-features= ["desktop"]
+name = "clinic-in-session"
+path = "src/main.rs"
+required-features = ["desktop"]
 
 [profile.release]
 opt-level = 2

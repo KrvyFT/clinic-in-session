@@ -12,11 +12,11 @@ jobs:
           - os: windows-latest
             script: release:windows
             artifact: windows-installer
-            path: target/release/bundle/nsis/*.exe
+            path: release/*-windows-*.exe
           - os: macos-latest
             script: release:mac
             artifact: macos-installer
-            path: target/universal-apple-darwin/release/bundle/dmg/*.dmg
+            path: release/*-macos-*.dmg
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4

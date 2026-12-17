@@ -1,0 +1,2334 @@
+{
+  "items": [
+    {
+      "id": "citalopram",
+      "displayName": "氢溴酸西酞普兰片（喜普妙）",
+      "indication": "抑郁障碍（SSRI）【审】",
+      "category": "精神",
+      "pinyin": "xitaipulan",
+      "pinyinInitials": "xtpl",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "paroxetine",
+      "displayName": "盐酸帕罗西汀片（赛乐特）",
+      "indication": "抑郁障碍、强迫症、惊恐障碍等【审】",
+      "category": "精神",
+      "pinyin": "paluoxiting",
+      "pinyinInitials": "plxt",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "fluvoxamine",
+      "displayName": "马来酸氟伏沙明片（兰释）",
+      "indication": "抑郁障碍、强迫症【审】",
+      "category": "精神",
+      "pinyin": "fufushaming",
+      "pinyinInitials": "ffsm",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "venlafaxine",
+      "displayName": "盐酸文拉法辛缓释胶囊（怡诺思）",
+      "indication": "抑郁障碍、广泛性焦虑障碍（SNRI）【审】",
+      "category": "精神",
+      "pinyin": "wenlafaxin",
+      "pinyinInitials": "wlfx",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "desvenlafaxine",
+      "displayName": "琥珀酸去甲文拉法辛缓释片",
+      "indication": "抑郁障碍（SNRI）【审】",
+      "category": "精神",
+      "pinyin": "qujiawenlafaxin",
+      "pinyinInitials": "qjwlfx",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "toludesvenlafaxine",
+      "displayName": "盐酸托鲁地文拉法辛缓释片（若欣林）",
+      "indication": "抑郁障碍（三重再摄取抑制剂 SNDRI）【审】",
+      "category": "精神",
+      "pinyin": "tuoludiwenlafaxin",
+      "pinyinInitials": "tldwlfx",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "duloxetine",
+      "displayName": "盐酸度洛西汀肠溶胶囊（欣百达）",
+      "indication": "抑郁障碍、广泛性焦虑、神经痛（SNRI）【审】",
+      "category": "精神",
+      "pinyin": "duluoxiting",
+      "pinyinInitials": "dlxt",
+      "tags": [
+        "精神",
+        "抗抑郁",
+        "镇痛"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "milnacipran",
+      "displayName": "盐酸米那普仑片（郁乐复）",
+      "indication": "抑郁障碍（SNRI）【审】",
+      "category": "精神",
+      "pinyin": "minapulun",
+      "pinyinInitials": "mnpl",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "levomilnacipran",
+      "displayName": "盐酸左米那普仑缓释胶囊",
+      "indication": "抑郁障碍（SNRI，偏重去甲肾上腺素能）【审】",
+      "category": "精神",
+      "pinyin": "zuominapulun",
+      "pinyinInitials": "zmnpl",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "mianserin",
+      "displayName": "盐酸米安色林片",
+      "indication": "抑郁障碍、伴发失眠的抑郁【审】",
+      "category": "精神",
+      "pinyin": "mianselin",
+      "pinyinInitials": "masl",
+      "tags": [
+        "精神",
+        "抗抑郁",
+        "助眠"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "bupropion",
+      "displayName": "盐酸安非他酮缓释片（悦亭）",
+      "indication": "抑郁障碍、辅助戒烟（NDRI）【审】",
+      "category": "精神",
+      "pinyin": "anfeitatong",
+      "pinyinInitials": "aftt",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "dextromethorphan_bupropion",
+      "displayName": "氢溴酸右美沙芬安非他酮缓释片",
+      "indication": "抑郁障碍（NMDA受体拮抗剂复方，起效快）【审】",
+      "category": "精神",
+      "pinyin": "youmeishafenanfeitatong",
+      "pinyinInitials": "ymsfaftt",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "trazodone",
+      "displayName": "盐酸曲唑酮片（美舒郁）",
+      "indication": "抑郁障碍、伴发失眠的抑郁【审】",
+      "category": "精神",
+      "pinyin": "quzuotong",
+      "pinyinInitials": "qzt",
+      "tags": [
+        "精神",
+        "抗抑郁",
+        "助眠"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "nefazodone",
+      "displayName": "盐酸奈法唑酮片",
+      "indication": "抑郁障碍（SARI，需注意肝毒性）【审】",
+      "category": "精神",
+      "pinyin": "naifazuotong",
+      "pinyinInitials": "nfzt",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "vortioxetine",
+      "displayName": "氢溴酸伏硫西汀片（心达悦）",
+      "indication": "抑郁障碍（多模式抗抑郁）【审】",
+      "category": "精神",
+      "pinyin": "fuliuxiting",
+      "pinyinInitials": "flxt",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "vilazodone",
+      "displayName": "盐酸维拉唑酮片",
+      "indication": "抑郁障碍（SSRI兼5-HT1A部分激动剂）【审】",
+      "category": "精神",
+      "pinyin": "weilazuotong",
+      "pinyinInitials": "wlzt",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "agomelatine",
+      "displayName": "阿戈美拉汀片（维度新）",
+      "indication": "抑郁障碍（褪黑素受体激动剂，需监测肝功）【审】",
+      "category": "精神",
+      "pinyin": "agemeilating",
+      "pinyinInitials": "agmlt",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "reboxetine",
+      "displayName": "甲磺酸瑞波西汀片",
+      "indication": "抑郁障碍（选择性去甲肾上腺素再摄取抑制剂 NRI）【审】",
+      "category": "精神",
+      "pinyin": "ruiboxiting",
+      "pinyinInitials": "rbxt",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "tianeptine",
+      "displayName": "噻奈普汀钠片（达体朗）",
+      "indication": "轻中度抑郁障碍【审】",
+      "category": "精神",
+      "pinyin": "sainaiputing",
+      "pinyinInitials": "snpt",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "flupentixol_melitracen",
+      "displayName": "氟哌噻吨美利曲辛片（黛力新）",
+      "indication": "轻中度抑郁和焦虑（复方制剂）【审】",
+      "category": "精神",
+      "pinyin": "fupaisaidunmeiliquxin",
+      "pinyinInitials": "fpsdmlqx",
+      "tags": [
+        "精神",
+        "抗抑郁",
+        "抗焦虑"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "esketamine_nasal",
+      "displayName": "盐酸艾司氯胺酮鼻喷雾剂（速开朗）",
+      "indication": "伴急性自杀意念或行为的抑郁症、难治性抑郁（精一）【审】",
+      "category": "精神",
+      "pinyin": "aisilvantong",
+      "pinyinInitials": "aslat",
+      "tags": [
+        "精神",
+        "抗抑郁",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "zuranolone",
+      "displayName": "祖拉诺酮胶囊",
+      "indication": "产后抑郁症（口服神经活性类固醇）【审】",
+      "category": "精神",
+      "pinyin": "zulanuotong",
+      "pinyinInitials": "zlnt",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "amitriptyline",
+      "displayName": "盐酸阿米替林片",
+      "indication": "抑郁障碍、神经病理性疼痛（三环类）【审】",
+      "category": "精神",
+      "pinyin": "amitilin",
+      "pinyinInitials": "amtl",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "nortriptyline",
+      "displayName": "盐酸去甲替林片",
+      "indication": "抑郁障碍、神经病理性疼痛（三环类）【审】",
+      "category": "精神",
+      "pinyin": "qujiatilin",
+      "pinyinInitials": "qjtl",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "clomipramine",
+      "displayName": "盐酸氯米帕明片",
+      "indication": "强迫症、抑郁障碍（三环类）【审】",
+      "category": "精神",
+      "pinyin": "lvmipaming",
+      "pinyinInitials": "lmpm",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "imipramine",
+      "displayName": "盐酸丙米嗪片",
+      "indication": "抑郁障碍、儿童遗尿症（三环类）【审】",
+      "category": "精神",
+      "pinyin": "bingmiqin",
+      "pinyinInitials": "bmq",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "desipramine",
+      "displayName": "盐酸地昔帕明片",
+      "indication": "抑郁障碍（三环类，偏重NE能）【审】",
+      "category": "精神",
+      "pinyin": "dixipaming",
+      "pinyinInitials": "dxpm",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "trimipramine",
+      "displayName": "马来酸曲米帕明片",
+      "indication": "抑郁障碍伴失眠（三环类）【审】",
+      "category": "精神",
+      "pinyin": "qumipaming",
+      "pinyinInitials": "qmpm",
+      "tags": [
+        "精神",
+        "抗抑郁",
+        "助眠"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "doxepin",
+      "displayName": "盐酸多塞平片",
+      "indication": "抑郁障碍、焦虑伴失眠（三环类）【审】",
+      "category": "精神",
+      "pinyin": "duosaiping",
+      "pinyinInitials": "dsp",
+      "tags": [
+        "精神",
+        "抗抑郁",
+        "助眠"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "maprotiline",
+      "displayName": "盐酸马普替林片",
+      "indication": "抑郁障碍（四环类）【审】",
+      "category": "精神",
+      "pinyin": "maputilin",
+      "pinyinInitials": "mptl",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "moclobemide",
+      "displayName": "吗氯贝胺片（朗天）",
+      "indication": "抑郁障碍、社交焦虑（可逆性MAOI）【审】",
+      "category": "精神",
+      "pinyin": "malvbeian",
+      "pinyinInitials": "mlba",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "phenelzine",
+      "displayName": "硫酸苯乙肼片",
+      "indication": "难治性抑郁、非典型抑郁（不可逆MAOI）【审】",
+      "category": "精神",
+      "pinyin": "benyijing",
+      "pinyinInitials": "byj",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "tranylcypromine",
+      "displayName": "硫酸反苯环丙胺片",
+      "indication": "难治性抑郁障碍（不可逆MAOI）【审】",
+      "category": "精神",
+      "pinyin": "fanbenhuanbingan",
+      "pinyinInitials": "fbhba",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "selegiline_patch",
+      "displayName": "司来吉兰透皮贴剂",
+      "indication": "抑郁障碍（MAOI透皮给药）【审】",
+      "category": "精神",
+      "pinyin": "silaijilan",
+      "pinyinInitials": "sljl",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "paliperidone",
+      "displayName": "帕利哌酮缓释片（芮达）",
+      "indication": "精神分裂症【审】",
+      "category": "精神",
+      "pinyin": "palipaitong",
+      "pinyinInitials": "plpt",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "aripiprazole",
+      "displayName": "阿立哌唑片（安律凡）",
+      "indication": "精神分裂症、双相躁狂、抑郁增效【审】",
+      "category": "精神",
+      "pinyin": "alipaizuo",
+      "pinyinInitials": "alpz",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "brexpiprazole",
+      "displayName": "布瑞哌唑片（锐思齐）",
+      "indication": "精神分裂症、抑郁症辅助治疗【审】",
+      "category": "精神",
+      "pinyin": "buruipaizuo",
+      "pinyinInitials": "brpz",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "cariprazine",
+      "displayName": "盐酸卡利拉嗪胶囊",
+      "indication": "精神分裂症、双相情感障碍（躁狂/抑郁）【审】",
+      "category": "精神",
+      "pinyin": "kalilaqin",
+      "pinyinInitials": "kllq",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "amisulpride",
+      "displayName": "氨磺必利片（帕可）",
+      "indication": "精神分裂症（对阴性症状有效）【审】",
+      "category": "精神",
+      "pinyin": "anhuangbili",
+      "pinyinInitials": "ahbl",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "clozapine",
+      "displayName": "氯氮平片",
+      "indication": "难治性精神分裂症（需严密监测粒细胞）【审】",
+      "category": "精神",
+      "pinyin": "lvdanping",
+      "pinyinInitials": "ldp",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "ziprasidone",
+      "displayName": "盐酸齐拉西酮胶囊（卓乐定）",
+      "indication": "精神分裂症（需随餐服）【审】",
+      "category": "精神",
+      "pinyin": "qilaxitong",
+      "pinyinInitials": "qlxt",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "lurasidone",
+      "displayName": "盐酸鲁拉西酮片（罗舒达）",
+      "indication": "精神分裂症、双相抑郁【审】",
+      "category": "精神",
+      "pinyin": "lulaxitong",
+      "pinyinInitials": "llxt",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "blonanserin",
+      "displayName": "布南色林片（洛珊）",
+      "indication": "精神分裂症【审】",
+      "category": "精神",
+      "pinyin": "bunanselin",
+      "pinyinInitials": "bnsl",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "perospirone",
+      "displayName": "盐酸哌罗匹隆片（康尔汀）",
+      "indication": "精神分裂症【审】",
+      "category": "精神",
+      "pinyin": "pailuopilong",
+      "pinyinInitials": "plpl",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "xanomeline_trospium",
+      "displayName": "呫诺美林曲司氯铵胶囊",
+      "indication": "精神分裂症（M1/M4毒蕈碱受体激动剂，非多巴胺机制）【审】",
+      "category": "精神",
+      "pinyin": "zhannuomeilin",
+      "pinyinInitials": "znmlqsln",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "lumateperone",
+      "displayName": "甲苯磺酸卢美哌隆胶囊",
+      "indication": "精神分裂症、双相情感障碍抑郁发作【审】",
+      "category": "精神",
+      "pinyin": "lumeipailong",
+      "pinyinInitials": "lmpl",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "pimavanserin",
+      "displayName": "酒石酸匹莫范色林片",
+      "indication": "帕金森病相关幻觉和妄想（5-HT2A反向激动剂）【审】",
+      "category": "精神",
+      "pinyin": "pimofanselin",
+      "pinyinInitials": "pmfsl",
+      "tags": [
+        "精神",
+        "神经",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "asenapine",
+      "displayName": "马来酸阿塞那平舌下片",
+      "indication": "精神分裂症、双相躁狂或混合发作【审】",
+      "category": "精神",
+      "pinyin": "asainaping",
+      "pinyinInitials": "asnp",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "iloperidone",
+      "displayName": "伊潘立酮片",
+      "indication": "精神分裂症、双相躁狂【审】",
+      "category": "精神",
+      "pinyin": "yipanlitong",
+      "pinyinInitials": "yplt",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "sertindole",
+      "displayName": "舍吲哚片",
+      "indication": "精神分裂症（需监测QT间期）【审】",
+      "category": "精神",
+      "pinyin": "sheyinduo",
+      "pinyinInitials": "syd",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "zotepine",
+      "displayName": "佐替平片",
+      "indication": "精神分裂症【审】",
+      "category": "精神",
+      "pinyin": "zuotiping",
+      "pinyinInitials": "ztp",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "loxapine",
+      "displayName": "琥珀酸洛沙平胶囊",
+      "indication": "精神分裂症、急性激越【审】",
+      "category": "精神",
+      "pinyin": "luoshaping",
+      "pinyinInitials": "lsp",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "chlorpromazine",
+      "displayName": "盐酸氯丙嗪片（冬眠灵）",
+      "indication": "精神分裂症、躁狂症、顽固性呃逆（一代抗精神病）【审】",
+      "category": "精神",
+      "pinyin": "lvbingqin",
+      "pinyinInitials": "lbq",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "levomepromazine",
+      "displayName": "左美丙嗪片",
+      "indication": "精神分裂症伴激越、严重失眠、姑息镇静（一代抗精神病）【审】",
+      "category": "精神",
+      "pinyin": "zuomeibingqin",
+      "pinyinInitials": "zmbq",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "perphenazine",
+      "displayName": "奋乃静片",
+      "indication": "精神分裂症、器质性精神病（一代抗精神病）【审】",
+      "category": "精神",
+      "pinyin": "fennaijing",
+      "pinyinInitials": "fnj",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "fluphenazine",
+      "displayName": "盐酸氟奋乃静片",
+      "indication": "精神分裂症（一代高效价抗精神病）【审】",
+      "category": "精神",
+      "pinyin": "fufennaijing",
+      "pinyinInitials": "ffnj",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "trifluoperazine",
+      "displayName": "盐酸三氟拉嗪片",
+      "indication": "精神分裂症（一代抗精神病）【审】",
+      "category": "精神",
+      "pinyin": "sanfulaqin",
+      "pinyinInitials": "sflq",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "chlorprothixene",
+      "displayName": "盐酸氯普噻吨片（泰尔登）",
+      "indication": "精神分裂症伴焦虑抑郁、躁动（一代抗精神病）【审】",
+      "category": "精神",
+      "pinyin": "lvpusaidun",
+      "pinyinInitials": "lpsd",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "flupentixol",
+      "displayName": "氟哌噻吨片",
+      "indication": "精神分裂症（一代抗精神病）【审】",
+      "category": "精神",
+      "pinyin": "fupaisaidun",
+      "pinyinInitials": "fpsd",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "zuclopenthixol",
+      "displayName": "珠氯噻醇片",
+      "indication": "急慢性精神分裂症、躁狂激越（一代抗精神病）【审】",
+      "category": "精神",
+      "pinyin": "zhulvsaichun",
+      "pinyinInitials": "zlsc",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "sulpiride",
+      "displayName": "舒必利片",
+      "indication": "精神分裂症（尤其阴性症状）、抑郁伴躯体化【审】",
+      "category": "精神",
+      "pinyin": "shubili",
+      "pinyinInitials": "sbl",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "tiapride",
+      "displayName": "盐酸硫必利片（泰必利）",
+      "indication": "抽动秽语综合征、老年精神运动性兴奋、酒精戒断【审】",
+      "category": "精神",
+      "pinyin": "liubili",
+      "pinyinInitials": "lbl",
+      "tags": [
+        "精神",
+        "神经",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "penfluridol",
+      "displayName": "五氟利多片",
+      "indication": "慢性精神分裂症维持治疗（长效口服）【审】",
+      "category": "精神",
+      "pinyin": "wufuliduo",
+      "pinyinInitials": "wfld",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "pimozide",
+      "displayName": "匹莫齐特片",
+      "indication": "难治性抽动秽语综合征、妄想障碍【审】",
+      "category": "精神",
+      "pinyin": "pimoqite",
+      "pinyinInitials": "pmqt",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "magnesium_valproate",
+      "displayName": "丙戊酸镁缓释片（神泰）",
+      "indication": "双相情感障碍躁狂发作、抗癫痫【审】",
+      "category": "精神",
+      "pinyin": "bingwusuanmei",
+      "pinyinInitials": "bwsm",
+      "tags": [
+        "精神",
+        "神经",
+        "心境稳定"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "divalproex",
+      "displayName": "双丙戊酸钠缓释片",
+      "indication": "双相情感障碍躁狂发作、抗癫痫、偏头痛预防【审】",
+      "category": "精神",
+      "pinyin": "shuangbingwusuanna",
+      "pinyinInitials": "sbwsn",
+      "tags": [
+        "精神",
+        "神经",
+        "心境稳定"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "lamotrigine",
+      "displayName": "拉莫三嗪片（利必通）",
+      "indication": "双相情感障碍（尤其双相抑郁）、抗癫痫【审】",
+      "category": "精神",
+      "pinyin": "lamosanqin",
+      "pinyinInitials": "lmsq",
+      "tags": [
+        "精神",
+        "神经",
+        "心境稳定"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "oxcarbazepine",
+      "displayName": "奥卡西平片（曲莱）",
+      "indication": "抗癫痫、双相情感障碍（心境稳定）【审】",
+      "category": "精神",
+      "pinyin": "aokaxiping",
+      "pinyinInitials": "akxp",
+      "tags": [
+        "精神",
+        "神经",
+        "心境稳定"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "topiramate",
+      "displayName": "托吡酯片（妥泰）",
+      "indication": "抗癫痫、偏头痛预防、暴食/酒精依赖辅助【审】",
+      "category": "精神",
+      "pinyin": "tuobizhi",
+      "pinyinInitials": "tbz",
+      "tags": [
+        "精神",
+        "神经"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "diazepam",
+      "displayName": "地西泮片（安定）",
+      "indication": "焦虑、失眠、酒精戒断、肌痉挛（精二）【审】",
+      "category": "精神",
+      "pinyin": "dixipan",
+      "pinyinInitials": "dxp",
+      "tags": [
+        "精神",
+        "抗焦虑",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "oxazepam",
+      "displayName": "奥沙西泮片",
+      "indication": "焦虑、失眠、酒精戒断（肝损相对安全，精二）【审】",
+      "category": "精神",
+      "pinyin": "aoshaxipan",
+      "pinyinInitials": "asxp",
+      "tags": [
+        "精神",
+        "抗焦虑",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "estazolam",
+      "displayName": "艾司唑仑片（舒乐安定）",
+      "indication": "失眠、焦虑（苯二氮䓬类，精二）【审】",
+      "category": "精神",
+      "pinyin": "aisizuolun",
+      "pinyinInitials": "aszl",
+      "tags": [
+        "精神",
+        "助眠",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "nitrazepam",
+      "displayName": "硝西泮片",
+      "indication": "失眠、部分癫痫（苯二氮䓬类，精二）【审】",
+      "category": "精神",
+      "pinyin": "xiaoxipan",
+      "pinyinInitials": "xxp",
+      "tags": [
+        "精神",
+        "助眠",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "flunitrazepam",
+      "displayName": "氟硝西泮片",
+      "indication": "重度失眠（强效苯二氮䓬类，严格管制）【审】",
+      "category": "精神",
+      "pinyin": "fuxiaoxipan",
+      "pinyinInitials": "fxxp",
+      "tags": [
+        "精神",
+        "助眠",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "triazolam",
+      "displayName": "三唑仑片",
+      "indication": "严重短期失眠（超短效苯二氮䓬类，精一严格管制）【审】",
+      "category": "精神",
+      "pinyin": "sanzuolun",
+      "pinyinInitials": "szl",
+      "tags": [
+        "精神",
+        "助眠",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "temazepam",
+      "displayName": "替马西泮胶囊",
+      "indication": "失眠障碍（精二）【审】",
+      "category": "精神",
+      "pinyin": "timaxipan",
+      "pinyinInitials": "tmxp",
+      "tags": [
+        "精神",
+        "助眠",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "flurazepam",
+      "displayName": "盐酸氟西泮胶囊",
+      "indication": "睡眠维持困难型失眠（长效苯二氮䓬类，精二）【审】",
+      "category": "精神",
+      "pinyin": "fuxipan",
+      "pinyinInitials": "fxp",
+      "tags": [
+        "精神",
+        "助眠",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "chlordiazepoxide",
+      "displayName": "氯氮䓬片（利眠宁）",
+      "indication": "急性酒精戒断、焦虑（精二）【审】",
+      "category": "精神",
+      "pinyin": "lvdanzao",
+      "pinyinInitials": "ldz",
+      "tags": [
+        "精神",
+        "抗焦虑",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "clorazepate",
+      "displayName": "氯拉卓酸二钾片",
+      "indication": "焦虑障碍、急性酒精戒断（精二）【审】",
+      "category": "精神",
+      "pinyin": "lvlazhuosuan",
+      "pinyinInitials": "llzs",
+      "tags": [
+        "精神",
+        "抗焦虑",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "bromazepam",
+      "displayName": "溴西泮片",
+      "indication": "焦虑障碍（精二）【审】",
+      "category": "精神",
+      "pinyin": "xiuxipan",
+      "pinyinInitials": "xxp",
+      "tags": [
+        "精神",
+        "抗焦虑",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "clobazam",
+      "displayName": "氯巴占片",
+      "indication": "难治性癫痫、严重焦虑（精二）【审】",
+      "category": "精神",
+      "pinyin": "lvbaozhan",
+      "pinyinInitials": "lbz",
+      "tags": [
+        "精神",
+        "神经",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "etizolam",
+      "displayName": "依替唑仑片",
+      "indication": "焦虑、失眠（噻吩并二氮䓬类）【审】",
+      "category": "精神",
+      "pinyin": "yitizuolun",
+      "pinyinInitials": "ytzl",
+      "tags": [
+        "精神",
+        "抗焦虑",
+        "助眠"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "tofisopam",
+      "displayName": "托非索泮片",
+      "indication": "自主神经功能紊乱、焦虑（非镇静型苯二氮䓬类）【审】",
+      "category": "精神",
+      "pinyin": "tuofeisuopan",
+      "pinyinInitials": "tfsp",
+      "tags": [
+        "精神",
+        "抗焦虑"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "zolpidem",
+      "displayName": "酒石酸唑吡坦片（思诺思）",
+      "indication": "短期治疗失眠（非苯二氮䓬类，精二）【审】",
+      "category": "精神",
+      "pinyin": "zuobitan",
+      "pinyinInitials": "zbt",
+      "tags": [
+        "精神",
+        "助眠",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "zopiclone",
+      "displayName": "佐匹克隆片（忆梦返）",
+      "indication": "失眠障碍（非苯二氮䓬类，精二）【审】",
+      "category": "精神",
+      "pinyin": "zuopikelong",
+      "pinyinInitials": "zpkl",
+      "tags": [
+        "精神",
+        "助眠",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "eszopiclone",
+      "displayName": "右佐匹克隆片（文飞）",
+      "indication": "失眠障碍（非苯二氮䓬类，精二）【审】",
+      "category": "精神",
+      "pinyin": "youzuopikelong",
+      "pinyinInitials": "yzpkl",
+      "tags": [
+        "精神",
+        "助眠",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "zaleplon",
+      "displayName": "扎来普隆胶囊",
+      "indication": "入睡困难型失眠（超短效，精二）【审】",
+      "category": "精神",
+      "pinyin": "zhalaipulong",
+      "pinyinInitials": "zlpl",
+      "tags": [
+        "精神",
+        "助眠",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "dimdazenil",
+      "displayName": "地达西尼胶囊（京诺宁）",
+      "indication": "失眠障碍短期治疗（GABA-A部分正向别构调节剂）【审】",
+      "category": "精神",
+      "pinyin": "didaxini",
+      "pinyinInitials": "ddxn",
+      "tags": [
+        "精神",
+        "助眠"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "lemborexant",
+      "displayName": "莱博雷生片（达卫眠）",
+      "indication": "成人失眠（双食欲素受体拮抗剂 DORA）【审】",
+      "category": "精神",
+      "pinyin": "laiboleisheng",
+      "pinyinInitials": "lbls",
+      "tags": [
+        "精神",
+        "助眠"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "daridorexant",
+      "displayName": "达利雷生片（科唯可）",
+      "indication": "成人失眠（双食欲素受体拮抗剂 DORA）【审】",
+      "category": "精神",
+      "pinyin": "dalileisheng",
+      "pinyinInitials": "dlls",
+      "tags": [
+        "精神",
+        "助眠"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "suvorexant",
+      "displayName": "苏沃雷生片",
+      "indication": "成人失眠（双食欲素受体拮抗剂 DORA）【审】",
+      "category": "精神",
+      "pinyin": "suwoleisheng",
+      "pinyinInitials": "swls",
+      "tags": [
+        "精神",
+        "助眠"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "ramelteon",
+      "displayName": "雷美替胺片",
+      "indication": "入睡困难型失眠（褪黑素受体激动剂，无依赖）【审】",
+      "category": "精神",
+      "pinyin": "leimeitian",
+      "pinyinInitials": "lmta",
+      "tags": [
+        "精神",
+        "助眠"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "tandospirone",
+      "displayName": "枸橼酸坦度螺酮胶囊（律康）",
+      "indication": "焦虑状态（5-HT1A部分激动剂，无依赖性）【审】",
+      "category": "精神",
+      "pinyin": "tanduluotong",
+      "pinyinInitials": "tdlt",
+      "tags": [
+        "精神",
+        "抗焦虑"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "buspirone",
+      "displayName": "盐酸丁螺环酮片（一舒）",
+      "indication": "广泛性焦虑障碍（无依赖性）【审】",
+      "category": "精神",
+      "pinyin": "dingluohuantong",
+      "pinyinInitials": "dlht",
+      "tags": [
+        "精神",
+        "抗焦虑"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "pregabalin",
+      "displayName": "普瑞巴林胶囊（乐瑞卡）",
+      "indication": "广泛性焦虑障碍、神经病理性疼痛【审】",
+      "category": "精神",
+      "pinyin": "puruibalin",
+      "pinyinInitials": "prbl",
+      "tags": [
+        "精神",
+        "神经",
+        "抗焦虑"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "hydroxyzine",
+      "displayName": "盐酸羟嗪片（安泰乐）",
+      "indication": "轻中度焦虑、瘙痒（无成瘾性抗组胺药）【审】",
+      "category": "精神",
+      "pinyin": "qiangqin",
+      "pinyinInitials": "qq",
+      "tags": [
+        "精神",
+        "抗焦虑"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "methylphenidate",
+      "displayName": "盐酸哌甲酯缓释片（专注达）",
+      "indication": "注意缺陷多动障碍（ADHD，精一）【审】",
+      "category": "精神",
+      "pinyin": "paijiazhi",
+      "pinyinInitials": "pjz",
+      "tags": [
+        "精神",
+        "ADHD",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "dexmethylphenidate",
+      "displayName": "盐酸右哌甲酯缓释胶囊",
+      "indication": "注意缺陷多动障碍（ADHD，哌甲酯右旋体）【审】",
+      "category": "精神",
+      "pinyin": "youpaijiazhi",
+      "pinyinInitials": "ypjz",
+      "tags": [
+        "精神",
+        "ADHD",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "amphetamine_salts",
+      "displayName": "混合苯丙胺盐缓释胶囊",
+      "indication": "注意缺陷多动障碍（ADHD）、发作性睡病【审】",
+      "category": "精神",
+      "pinyin": "hunhebenbinganyan",
+      "pinyinInitials": "hhbbay",
+      "tags": [
+        "精神",
+        "ADHD",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "lisdexamfetamine",
+      "displayName": "甲磺酸利右苯丙胺胶囊",
+      "indication": "注意缺陷多动障碍（ADHD）、暴食障碍（前体兴奋剂）【审】",
+      "category": "精神",
+      "pinyin": "liyoubenbingan",
+      "pinyinInitials": "lybba",
+      "tags": [
+        "精神",
+        "ADHD",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "atomoxetine",
+      "displayName": "盐酸托莫西汀胶囊（择思达）",
+      "indication": "注意缺陷多动障碍（ADHD，非中枢兴奋剂）【审】",
+      "category": "精神",
+      "pinyin": "tuomoxiting",
+      "pinyinInitials": "tmxt",
+      "tags": [
+        "精神",
+        "ADHD"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "viloxazine",
+      "displayName": "盐酸维洛沙嗪缓释胶囊",
+      "indication": "注意缺陷多动障碍（ADHD，新型非中枢兴奋剂）【审】",
+      "category": "精神",
+      "pinyin": "weiluoshaqin",
+      "pinyinInitials": "wlsq",
+      "tags": [
+        "精神",
+        "ADHD"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "clonidine",
+      "displayName": "盐酸可乐定透皮贴片",
+      "indication": "儿童抽动障碍、ADHD、阿片戒断辅助【审】",
+      "category": "精神",
+      "pinyin": "keleding",
+      "pinyinInitials": "kld",
+      "tags": [
+        "精神",
+        "ADHD",
+        "儿科"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "guanfacine",
+      "displayName": "盐酸胍法辛缓释片",
+      "indication": "注意缺陷多动障碍（ADHD，非中枢兴奋剂）【审】",
+      "category": "精神",
+      "pinyin": "guafaxin",
+      "pinyinInitials": "gfx",
+      "tags": [
+        "精神",
+        "ADHD"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "modafinil",
+      "displayName": "莫达非尼片",
+      "indication": "发作性睡病、日间过度嗜睡（精一）【审】",
+      "category": "精神",
+      "pinyin": "modafeini",
+      "pinyinInitials": "mdfn",
+      "tags": [
+        "精神",
+        "神经",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "armodafinil",
+      "displayName": "阿莫达非尼片",
+      "indication": "发作性睡病、日间过度嗜睡（莫达非尼右旋体）【审】",
+      "category": "精神",
+      "pinyin": "amodafeini",
+      "pinyinInitials": "amdfn",
+      "tags": [
+        "精神",
+        "神经",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "pitolisant",
+      "displayName": "盐酸匹托利生片",
+      "indication": "发作性睡病伴或不伴猝倒（H3受体反向激动剂）【审】",
+      "category": "精神",
+      "pinyin": "pituolisheng",
+      "pinyinInitials": "ptls",
+      "tags": [
+        "精神",
+        "神经"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "solriamfetol",
+      "displayName": "盐酸索安非托片",
+      "indication": "发作性睡病或阻塞性睡眠呼吸暂停相关日间过度嗜睡【审】",
+      "category": "精神",
+      "pinyin": "suoanfeituo",
+      "pinyinInitials": "saft",
+      "tags": [
+        "精神",
+        "神经"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "sodium_oxybate",
+      "displayName": "羟丁酸钠口服溶液",
+      "indication": "发作性睡病伴猝倒（严格管制）【审】",
+      "category": "精神",
+      "pinyin": "qiangdingsuanna",
+      "pinyinInitials": "qdsn",
+      "tags": [
+        "精神",
+        "神经",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "donepezil",
+      "displayName": "盐酸多奈哌齐片（安理申）",
+      "indication": "轻中重度阿尔茨海默病痴呆【审】",
+      "category": "精神",
+      "pinyin": "duonaipaiqi",
+      "pinyinInitials": "dnpq",
+      "tags": [
+        "精神",
+        "神经",
+        "抗痴呆"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "memantine",
+      "displayName": "盐酸美金刚片（易倍申）",
+      "indication": "中重度阿尔茨海默病痴呆【审】",
+      "category": "精神",
+      "pinyin": "meijingang",
+      "pinyinInitials": "mjg",
+      "tags": [
+        "精神",
+        "神经",
+        "抗痴呆"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "rivastigmine",
+      "displayName": "重酒石酸卡巴拉汀胶囊（艾斯能）",
+      "indication": "阿尔茨海默病、帕金森病痴呆【审】",
+      "category": "精神",
+      "pinyin": "kabalating",
+      "pinyinInitials": "kblt",
+      "tags": [
+        "精神",
+        "神经",
+        "抗痴呆"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "galantamine",
+      "displayName": "氢溴酸加兰他敏片",
+      "indication": "轻中度阿尔茨海默病痴呆【审】",
+      "category": "精神",
+      "pinyin": "jialantamin",
+      "pinyinInitials": "jltm",
+      "tags": [
+        "精神",
+        "神经",
+        "抗痴呆"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "lecanemab",
+      "displayName": "仑卡奈单抗注射液（乐意保）",
+      "indication": "早期阿尔茨海默病（抗Aβ单抗）【审】",
+      "category": "精神",
+      "pinyin": "lunkanaidankang",
+      "pinyinInitials": "lkndk",
+      "tags": [
+        "精神",
+        "神经",
+        "抗痴呆"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "naltrexone",
+      "displayName": "盐酸纳曲酮片",
+      "indication": "酒精依赖、阿片类依赖防复吸【审】",
+      "category": "精神",
+      "pinyin": "naqutong",
+      "pinyinInitials": "nqt",
+      "tags": [
+        "精神",
+        "成瘾"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "nalmefene",
+      "displayName": "盐酸纳美芬片",
+      "indication": "酒精依赖减少饮酒量【审】",
+      "category": "精神",
+      "pinyin": "nameifen",
+      "pinyinInitials": "nmf",
+      "tags": [
+        "精神",
+        "成瘾"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "acamprosate",
+      "displayName": "阿坎酸钙肠溶片",
+      "indication": "酒精依赖戒断后维持戒酒【审】",
+      "category": "精神",
+      "pinyin": "akansuan",
+      "pinyinInitials": "aks",
+      "tags": [
+        "精神",
+        "成瘾"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "disulfiram",
+      "displayName": "双硫仑片",
+      "indication": "慢性酒精依赖厌恶治疗【审】",
+      "category": "精神",
+      "pinyin": "shuangliulun",
+      "pinyinInitials": "sll",
+      "tags": [
+        "精神",
+        "成瘾"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "methadone",
+      "displayName": "盐酸美沙酮口服溶液",
+      "indication": "阿片类依赖替代维持治疗（麻醉药品）【审】",
+      "category": "精神",
+      "pinyin": "meishatong",
+      "pinyinInitials": "mst",
+      "tags": [
+        "精神",
+        "成瘾",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "buprenorphine_naloxone",
+      "displayName": "丁丙诺啡纳洛酮舌下片",
+      "indication": "阿片类物质依赖替代与戒断治疗【审】",
+      "category": "精神",
+      "pinyin": "dingbingnuofeinaluotong",
+      "pinyinInitials": "dbnfnlt",
+      "tags": [
+        "精神",
+        "成瘾",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "varenicline",
+      "displayName": "酒石酸伐尼克兰片（畅沛）",
+      "indication": "成人戒烟【审】",
+      "category": "精神",
+      "pinyin": "fanikelan",
+      "pinyinInitials": "fnkl",
+      "tags": [
+        "精神",
+        "成瘾"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "trihexyphenidyl",
+      "displayName": "盐酸苯海索片（安坦）",
+      "indication": "抗精神病药引起的锥体外系反应（EPS）、帕金森病【审】",
+      "category": "精神",
+      "pinyin": "benhaisuo",
+      "pinyinInitials": "bhs",
+      "tags": [
+        "精神",
+        "神经"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "benztropine",
+      "displayName": "甲磺酸苯扎托品片",
+      "indication": "抗精神病药引起的锥体外系反应（EPS）【审】",
+      "category": "精神",
+      "pinyin": "benzhatuopin",
+      "pinyinInitials": "bztp",
+      "tags": [
+        "精神",
+        "神经"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "biperiden",
+      "displayName": "盐酸比哌立登片",
+      "indication": "药物引起的锥体外系反应（EPS）【审】",
+      "category": "精神",
+      "pinyin": "bipailideng",
+      "pinyinInitials": "bpld",
+      "tags": [
+        "精神",
+        "神经"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "amantadine",
+      "displayName": "盐酸金刚烷胺片",
+      "indication": "药物所致锥体外系反应（EPS）、帕金森病【审】",
+      "category": "精神",
+      "pinyin": "jingangwanan",
+      "pinyinInitials": "jgwa",
+      "tags": [
+        "精神",
+        "神经"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "propranolol",
+      "displayName": "盐酸普萘洛尔片（心得安）",
+      "indication": "抗精神病药所致静坐不能、锂盐震颤、表演焦虑【审】",
+      "category": "精神",
+      "pinyin": "punailuoer",
+      "pinyinInitials": "pnle",
+      "tags": [
+        "精神",
+        "心内"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "valbenazine",
+      "displayName": "甲苯磺酸缬苯那嗪胶囊",
+      "indication": "迟发性运动障碍（TD）【审】",
+      "category": "精神",
+      "pinyin": "xiebennaqin",
+      "pinyinInitials": "xbnq",
+      "tags": [
+        "精神",
+        "神经"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "deutetrabenazine",
+      "displayName": "氘丁苯那嗪片（安泰坦）",
+      "indication": "迟发性运动障碍（TD）、亨廷顿病相关舞蹈病【审】",
+      "category": "精神",
+      "pinyin": "daodingbennaqin",
+      "pinyinInitials": "ddbnq",
+      "tags": [
+        "精神",
+        "神经"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "tetrabenazine",
+      "displayName": "丁苯那嗪片",
+      "indication": "迟发性运动障碍、严重抽动障碍、舞蹈病【审】",
+      "category": "精神",
+      "pinyin": "dingbennaqin",
+      "pinyinInitials": "dbnq",
+      "tags": [
+        "精神",
+        "神经"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "bromocriptine",
+      "displayName": "甲磺酸溴隐亭片",
+      "indication": "抗精神病药恶性综合征（NMS）、药源性高泌乳素血症【审】",
+      "category": "精神",
+      "pinyin": "xiuyinting",
+      "pinyinInitials": "xyt",
+      "tags": [
+        "精神",
+        "内分泌"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "dantrolene",
+      "displayName": "注射用丹曲林钠",
+      "indication": "抗精神病药恶性综合征（NMS）、恶性高热急救【审】",
+      "category": "精神",
+      "pinyin": "danqulinna",
+      "pinyinInitials": "dqln",
+      "tags": [
+        "精神",
+        "急诊",
+        "ICU"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "cyproheptadine",
+      "displayName": "盐酸赛庚啶片",
+      "indication": "5-羟色胺综合征解救、抗过敏【审】",
+      "category": "精神",
+      "pinyin": "saigengding",
+      "pinyinInitials": "sgd",
+      "tags": [
+        "精神",
+        "急诊"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "prazosin",
+      "displayName": "盐酸哌唑嗪片",
+      "indication": "创伤后应激障碍（PTSD）相关噩梦、高血压【审】",
+      "category": "精神",
+      "pinyin": "paizuoqin",
+      "pinyinInitials": "pzq",
+      "tags": [
+        "精神",
+        "降压"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "ns_iv",
+      "displayName": "0.9%氯化钠注射液",
+      "indication": "体液补充；静脉用药溶媒",
+      "category": "补液电解质",
+      "pinyin": "luhuana",
+      "pinyinInitials": "lhnzsy",
+      "tags": [
+        "补液",
+        "肾内"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "furosemide_tab",
+      "displayName": "呋塞米片（速尿）",
+      "indication": "水肿、心衰、部分高血压的利尿",
+      "category": "利尿",
+      "pinyin": "fusaimi",
+      "pinyinInitials": "fsm",
+      "tags": [
+        "利尿",
+        "心内",
+        "肾内"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "hydrochlorothiazide",
+      "displayName": "氢氯噻嗪片",
+      "indication": "轻中度高血压与水肿利尿【审】",
+      "category": "利尿",
+      "pinyin": "qinglvsaiqin",
+      "pinyinInitials": "qlsq",
+      "tags": [
+        "利尿",
+        "心内"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "nifedipine",
+      "displayName": "硝苯地平片（心痛定）",
+      "indication": "高血压、心绞痛【审】",
+      "category": "降压",
+      "pinyin": "xiaobendiping",
+      "pinyinInitials": "xbdp",
+      "tags": [
+        "降压",
+        "心内"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "metoprolol",
+      "displayName": "酒石酸美托洛尔片（倍他乐克）",
+      "indication": "心率血压控制【审】",
+      "category": "降压",
+      "pinyin": "meituoluoer",
+      "pinyinInitials": "mteer",
+      "tags": [
+        "降压",
+        "心内"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "nitroglycerin",
+      "displayName": "硝酸甘油片",
+      "indication": "心绞痛急救【审】",
+      "category": "心血管",
+      "pinyin": "xiaosuangan",
+      "pinyinInitials": "xsgy",
+      "tags": [
+        "心绞痛",
+        "心内"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "digoxin",
+      "displayName": "地高辛片",
+      "indication": "慢性心衰、部分心律失常【审】",
+      "category": "心血管",
+      "pinyin": "digaoxin",
+      "pinyinInitials": "dgx",
+      "tags": [
+        "心血管",
+        "心内"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "amiodarone",
+      "displayName": "盐酸胺碘酮片（可达龙）",
+      "indication": "心律失常【审】",
+      "category": "心血管",
+      "pinyin": "andiantong",
+      "pinyinInitials": "adt",
+      "tags": [
+        "抗心律失常",
+        "心内"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "morphine_inj",
+      "displayName": "盐酸吗啡注射液",
+      "indication": "急性左心衰/剧痛【精麻，审】",
+      "category": "镇痛",
+      "pinyin": "mafei",
+      "pinyinInitials": "mf",
+      "tags": [
+        "镇痛",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "metformin",
+      "displayName": "盐酸二甲双胍片（格华止）",
+      "indication": "2型糖尿病口服降糖【审】",
+      "category": "降糖",
+      "pinyin": "erjiashuanggua",
+      "pinyinInitials": "ejsg",
+      "tags": [
+        "降糖",
+        "内分泌"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "pred_tab",
+      "displayName": "醋酸泼尼松片",
+      "indication": "口服糖皮质激素【审】",
+      "category": "激素免疫抑制",
+      "pinyin": "posong",
+      "pinyinInitials": "pns",
+      "tags": [
+        "激素",
+        "全科"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "ceftriaxone",
+      "displayName": "注射用头孢曲松钠（罗氏芬）",
+      "indication": "抗感染【审】",
+      "category": "抗感染",
+      "pinyin": "toubaoqusong",
+      "pinyinInitials": "tbqs",
+      "tags": [
+        "抗感染",
+        "全科"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "acyclovir",
+      "displayName": "阿昔洛韦片",
+      "indication": "带状疱疹等疱疹病毒感染【审】",
+      "category": "抗感染",
+      "pinyin": "axiluowei",
+      "pinyinInitials": "axlw",
+      "tags": [
+        "抗病毒",
+        "皮肤"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "omeprazole",
+      "displayName": "奥美拉唑肠溶胶囊（洛赛克）",
+      "indication": "抑酸、溃疡、上消化道出血辅助【审】",
+      "category": "消化肝病",
+      "pinyin": "aomeilazuo",
+      "pinyinInitials": "amlz",
+      "tags": [
+        "抑酸",
+        "消化"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "albuterol",
+      "displayName": "硫酸沙丁胺醇吸入气雾剂（万托林）",
+      "indication": "支气管痉挛缓解【审】",
+      "category": "呼吸",
+      "pinyin": "shadinganchun",
+      "pinyinInitials": "sdac",
+      "tags": [
+        "呼吸"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "aminophylline",
+      "displayName": "氨茶碱注射液",
+      "indication": "支气管舒张（教学慎用）【审】",
+      "category": "呼吸",
+      "pinyin": "anchajian",
+      "pinyinInitials": "acj",
+      "tags": [
+        "呼吸"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "diazepam_iv",
+      "displayName": "地西泮注射液（安定）",
+      "indication": "癫痫持续状态等【审】",
+      "category": "神经抗癫痫",
+      "pinyin": "dixipan",
+      "pinyinInitials": "dxp",
+      "tags": [
+        "神经",
+        "急诊"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "levetiracetam",
+      "displayName": "左乙拉西坦片（开浦兰）",
+      "indication": "抗癫痫【审】",
+      "category": "神经抗癫痫",
+      "pinyin": "zuoyilaxitan",
+      "pinyinInitials": "zylxt",
+      "tags": [
+        "神经"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "carbamazepine",
+      "displayName": "卡马西平片（得理多）",
+      "indication": "抗癫痫、三叉神经痛等【审】",
+      "category": "神经抗癫痫",
+      "pinyin": "kamaxiping",
+      "pinyinInitials": "kmxp",
+      "tags": [
+        "神经"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "levothyroxine",
+      "displayName": "左甲状腺素钠片（优甲乐）",
+      "indication": "甲状腺功能减退替代【审】",
+      "category": "内分泌甲状腺",
+      "pinyin": "zuojiazhuang",
+      "pinyinInitials": "zjzx",
+      "tags": [
+        "内分泌"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "methimazole",
+      "displayName": "甲巯咪唑片（赛治）",
+      "indication": "抗甲状腺【审】",
+      "category": "内分泌甲状腺",
+      "pinyin": "jiaqiumizuo",
+      "pinyinInitials": "jqmz",
+      "tags": [
+        "内分泌"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "desmopressin",
+      "displayName": "醋酸去氨加压素片（弥凝）",
+      "indication": "中枢性尿崩等【审】",
+      "category": "内分泌甲状腺",
+      "pinyin": "quanjia",
+      "pinyinInitials": "qajys",
+      "tags": [
+        "内分泌"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "metoclopramide",
+      "displayName": "甲氧氯普胺片（胃复安）",
+      "indication": "恶心呕吐、胃动力【审】",
+      "category": "消化肝病",
+      "pinyin": "jiayang",
+      "pinyinInitials": "jylpa",
+      "tags": [
+        "消化"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "mecobalamin",
+      "displayName": "甲钴胺片（弥可保）",
+      "indication": "周围神经病变辅助【审】",
+      "category": "神经抗癫痫",
+      "pinyin": "jiaguan",
+      "pinyinInitials": "jga",
+      "tags": [
+        "神经",
+        "内分泌"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "vitamin_b1",
+      "displayName": "维生素B1片",
+      "indication": "维生素B1缺乏【审】",
+      "category": "补液电解质",
+      "pinyin": "weishengsuB1",
+      "pinyinInitials": "wssb1",
+      "tags": [
+        "补液"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "sertraline",
+      "displayName": "盐酸舍曲林片（左洛复）",
+      "indication": "抑郁障碍、强迫症等【审】",
+      "category": "精神",
+      "pinyin": "shequlin",
+      "pinyinInitials": "sql",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "escitalopram",
+      "displayName": "草酸艾司西酞普兰片（来士普）",
+      "indication": "抑郁、焦虑障碍【审】",
+      "category": "精神",
+      "pinyin": "aisixitaipulan",
+      "pinyinInitials": "asxtpl",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "fluoxetine",
+      "displayName": "盐酸氟西汀胶囊（百优解）",
+      "indication": "抑郁障碍、强迫症、神经性贪食【审】",
+      "category": "精神",
+      "pinyin": "fuxiting",
+      "pinyinInitials": "fxt",
+      "tags": [
+        "精神",
+        "抗抑郁"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "mirtazapine",
+      "displayName": "米氮平片（瑞美隆）",
+      "indication": "抑郁障碍、伴失眠及食欲减退者【审】",
+      "category": "精神",
+      "pinyin": "midanping",
+      "pinyinInitials": "mdp",
+      "tags": [
+        "精神",
+        "抗抑郁",
+        "助眠"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "olanzapine",
+      "displayName": "奥氮平片（再普乐）",
+      "indication": "精神分裂症、双相躁狂【审】",
+      "category": "精神",
+      "pinyin": "aodanping",
+      "pinyinInitials": "adp",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "quetiapine",
+      "displayName": "富马酸喹硫平片（思瑞康）",
+      "indication": "精神分裂症、双相情感障碍、抑郁增效【审】",
+      "category": "精神",
+      "pinyin": "kuiliuping",
+      "pinyinInitials": "klp",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "risperidone",
+      "displayName": "利培酮片（维思通）",
+      "indication": "精神分裂症、双相躁狂【审】",
+      "category": "精神",
+      "pinyin": "lipeitong",
+      "pinyinInitials": "lpt",
+      "tags": [
+        "精神",
+        "抗精神病"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "haloperidol",
+      "displayName": "氟哌啶醇注射液/片",
+      "indication": "急性躁动、精神分裂症、抽动秽语综合征【审】",
+      "category": "精神",
+      "pinyin": "fupaidingchun",
+      "pinyinInitials": "fpdc",
+      "tags": [
+        "精神",
+        "抗精神病",
+        "急诊"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "lithium",
+      "displayName": "碳酸锂片",
+      "indication": "双相情感障碍（经典心境稳定剂）【审】",
+      "category": "精神",
+      "pinyin": "tansuanli",
+      "pinyinInitials": "tsl",
+      "tags": [
+        "精神",
+        "心境稳定"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "valproate",
+      "displayName": "丙戊酸钠缓释片（德巴金）",
+      "indication": "抗癫痫、心境稳定【审】",
+      "category": "神经抗癫痫",
+      "pinyin": "bingwusuanna",
+      "pinyinInitials": "bwsn",
+      "tags": [
+        "神经",
+        "精神",
+        "心境稳定"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "lorazepam",
+      "displayName": "劳拉西泮片（罗拉）",
+      "indication": "焦虑、失眠、癫痫、紧张症（精二）【审】",
+      "category": "精神",
+      "pinyin": "laolaxipan",
+      "pinyinInitials": "llxp",
+      "tags": [
+        "精神",
+        "抗焦虑",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "alprazolam",
+      "displayName": "阿普唑仑片（佳静安定）",
+      "indication": "焦虑障碍、惊恐发作（精二）【审】",
+      "category": "精神",
+      "pinyin": "apuzuolun",
+      "pinyinInitials": "apzl",
+      "tags": [
+        "精神",
+        "抗焦虑",
+        "精麻"
+      ],
+      "harmful": false
+    },
+    {
+      "id": "clonazepam",
+      "displayName": "氯硝西泮片（氯硝安定）",
+      "indication": "癫痫、惊恐障碍、失眠（精二）【审】",
+      "category": "神经抗癫痫",
+      "pinyin": "lvxiaoxipan",
+      "pinyinInitials": "lxxp",
+      "tags": [
+        "神经",
+        "精神",
+        "精麻"
+      ],
+      "harmful": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "r_quetiapine",
+      "caseId": "ext_psychiatry_9694f079",
+      "diagnosisId": "schizophrenia",
+      "label": "换药：喹硫平",
+      "drugIds": [
+        "quetiapine"
+      ],
+      "line": 2,
+      "reviewedForGame": true,
+      "replaceLegacy": true,
+      "requiresPhysical": true,
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11666347/",
+      "trials": [
+        {
+          "drugId": "chlorpromazine",
+          "outcome": "intolerance",
+          "evidence": [
+            {
+              "field": "presentIllness",
+              "excerpt": "长期服用氯丙嗪"
+            },
+            {
+              "field": "specialtyExam",
+              "excerpt": "锥体外系查体见手指震颤"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_olanzapine",
+      "caseId": "ext_psychiatry_9694f079",
+      "diagnosisId": "schizophrenia",
+      "label": "换药：奥氮平",
+      "drugIds": [
+        "olanzapine"
+      ],
+      "line": 2,
+      "reviewedForGame": true,
+      "replaceLegacy": true,
+      "requiresPhysical": true,
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11666347/",
+      "trials": [
+        {
+          "drugId": "chlorpromazine",
+          "outcome": "intolerance",
+          "evidence": [
+            {
+              "field": "presentIllness",
+              "excerpt": "长期服用氯丙嗪"
+            },
+            {
+              "field": "specialtyExam",
+              "excerpt": "锥体外系查体见手指震颤"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,562 @@
+{
+  "devices": [
+    {
+      "id": "monitor_multi",
+      "displayName": "多参数监护仪（心电监护）",
+      "purpose": "连续监测心电、血氧、血压、呼吸",
+      "category": "监护",
+      "pinyinInitials": "dcsjhy",
+      "timeCost": 5,
+      "harmful": false
+    },
+    {
+      "id": "ecg_machine",
+      "displayName": "心电图机（ECG）",
+      "purpose": "记录体表心电图，筛查心律失常/缺血/高钾改变",
+      "category": "监护",
+      "pinyinInitials": "xdtj",
+      "timeCost": 10,
+      "harmful": false
+    },
+    {
+      "id": "defib",
+      "displayName": "体外除颤仪（除颤仪）",
+      "purpose": "心室颤动等电除颤与抢救",
+      "category": "急救",
+      "pinyinInitials": "ccwy",
+      "timeCost": 15,
+      "harmful": false
+    },
+    {
+      "id": "ventilator_invasive",
+      "displayName": "有创呼吸机（呼吸机）",
+      "purpose": "建立人工气道后机械通气",
+      "category": "呼吸",
+      "pinyinInitials": "hxj",
+      "timeCost": 30,
+      "harmful": false
+    },
+    {
+      "id": "ventilator_niv",
+      "displayName": "无创呼吸机（无创通气）",
+      "purpose": "经鼻面罩辅助通气【审】",
+      "category": "呼吸",
+      "pinyinInitials": "wchxj",
+      "timeCost": 20,
+      "harmful": false
+    },
+    {
+      "id": "oxygen_therapy",
+      "displayName": "氧气吸入装置（吸氧）",
+      "purpose": "鼻导管或面罩给氧",
+      "category": "呼吸",
+      "pinyinInitials": "xy",
+      "timeCost": 5,
+      "harmful": false
+    },
+    {
+      "id": "suction",
+      "displayName": "负压吸引器（吸痰器）",
+      "purpose": "清除气道分泌物",
+      "category": "呼吸",
+      "pinyinInitials": "fyxyq",
+      "timeCost": 10,
+      "harmful": false
+    },
+    {
+      "id": "infusion_pump",
+      "displayName": "输液泵",
+      "purpose": "精确控制静脉输液速度",
+      "category": "输液",
+      "pinyinInitials": "syb",
+      "timeCost": 5,
+      "harmful": false
+    },
+    {
+      "id": "syringe_pump",
+      "displayName": "微量注射泵（微量泵）",
+      "purpose": "精确输注血管活性药等",
+      "category": "输液",
+      "pinyinInitials": "wlb",
+      "timeCost": 5,
+      "harmful": false
+    },
+    {
+      "id": "glucometer",
+      "displayName": "快速血糖仪（指尖血糖）",
+      "purpose": "床旁测毛细血管血糖",
+      "category": "检查",
+      "pinyinInitials": "ksxty",
+      "timeCost": 5,
+      "harmful": false
+    },
+    {
+      "id": "hd_machine",
+      "displayName": "血液透析机（血透机）",
+      "purpose": "血液透析治疗急慢性肾衰竭、高钾等【审】",
+      "category": "透析",
+      "pinyinInitials": "xytxj",
+      "timeCost": 30,
+      "harmful": false
+    },
+    {
+      "id": "pd_system",
+      "displayName": "腹膜透析装置（腹透）",
+      "purpose": "腹膜透析相关操作与评估【审】",
+      "category": "透析",
+      "pinyinInitials": "fmtxzz",
+      "timeCost": 25,
+      "harmful": false
+    },
+    {
+      "id": "catheter_kit",
+      "displayName": "导尿包（留置导尿）",
+      "purpose": "解除急性尿潴留、监测尿量",
+      "category": "操作",
+      "pinyinInitials": "dnb",
+      "timeCost": 15,
+      "harmful": false
+    },
+    {
+      "id": "urine_monitor",
+      "displayName": "尿量监测装置（尿量监测）",
+      "purpose": "危重/横纹肌溶解等精确记尿量",
+      "category": "监护",
+      "pinyinInitials": "nljc",
+      "timeCost": 5,
+      "harmful": false
+    },
+    {
+      "id": "nebulizer",
+      "displayName": "雾化器",
+      "purpose": "雾化吸入支气管舒张剂等",
+      "category": "呼吸",
+      "pinyinInitials": "whq",
+      "timeCost": 10,
+      "harmful": false
+    },
+    {
+      "id": "ent_pack",
+      "displayName": "前鼻孔填塞包（鼻腔填塞）",
+      "purpose": "鼻出血止血【审】",
+      "category": "操作",
+      "pinyinInitials": "qbktsb",
+      "timeCost": 15,
+      "harmful": false
+    },
+    {
+      "id": "laryngoscope",
+      "displayName": "喉镜与气管插管器械（插管器械）",
+      "purpose": "困难气道/喉梗阻时建立气道【审】",
+      "category": "急救",
+      "pinyinInitials": "qgcg",
+      "timeCost": 20,
+      "harmful": false
+    },
+    {
+      "id": "surgical_tray",
+      "displayName": "急诊清创缝合包",
+      "purpose": "清创、简单缝合",
+      "category": "操作",
+      "pinyinInitials": "qcfh",
+      "timeCost": 20,
+      "harmful": false
+    },
+    {
+      "id": "portable_us",
+      "displayName": "床旁超声仪（床旁超声）",
+      "purpose": "床旁评估积液、心脏、血管等【审】",
+      "category": "检查",
+      "pinyinInitials": "cpcshy",
+      "timeCost": 15,
+      "harmful": false
+    },
+    {
+      "id": "endoscope_gastroscope",
+      "displayName": "电子胃镜（胃镜）",
+      "purpose": "上消化道出血诊治（需内镜团队）【审】",
+      "category": "内镜",
+      "pinyinInitials": "wj",
+      "timeCost": 30,
+      "harmful": false
+    },
+    {
+      "id": "endoscope_broncho",
+      "displayName": "支气管镜（支纤镜）",
+      "purpose": "气道评估与灌洗等【审】",
+      "category": "内镜",
+      "pinyinInitials": "zqg",
+      "timeCost": 30,
+      "harmful": false
+    },
+    {
+      "id": "crash_cart",
+      "displayName": "抢救车",
+      "purpose": "集中存放抢救药品与器械",
+      "category": "急救",
+      "pinyinInitials": "qjc",
+      "timeCost": 5,
+      "harmful": false
+    },
+    {
+      "id": "bp_monitor",
+      "displayName": "电子血压计",
+      "purpose": "测量血压",
+      "category": "检查",
+      "pinyinInitials": "xyji",
+      "timeCost": 5,
+      "harmful": false
+    },
+    {
+      "id": "pulse_oximeter",
+      "displayName": "指脉氧仪（血氧仪）",
+      "purpose": "无创血氧饱和度",
+      "category": "检查",
+      "pinyinInitials": "xyy",
+      "timeCost": 5,
+      "harmful": false
+    },
+    {
+      "id": "temporary_pacer",
+      "displayName": "临时起搏器（体外起搏）",
+      "purpose": "严重缓慢性心律失常过渡【审】",
+      "category": "急救",
+      "pinyinInitials": "lsqbq",
+      "timeCost": 25,
+      "harmful": false
+    },
+    {
+      "id": "blood_warmer",
+      "displayName": "血液加温输液装置",
+      "purpose": "大量输血/补液时加温",
+      "category": "输液",
+      "pinyinInitials": "jzwz",
+      "timeCost": 10,
+      "harmful": false
+    },
+    {
+      "id": "isolation_kit",
+      "displayName": "保护性隔离用物",
+      "purpose": "粒缺患者保护性隔离【审】",
+      "category": "操作",
+      "pinyinInitials": "bhxgl",
+      "timeCost": 10,
+      "harmful": false
+    }
+  ],
+  "surgeries": [
+    {
+      "id": "burr_hole_drainage",
+      "displayName": "颅骨钻孔引流/脑室穿刺外引流术",
+      "description": "微创钻孔引流降颅压或清除硬膜下血肿",
+      "durationMin": 35,
+      "category": "神外"
+    },
+    {
+      "id": "craniotomy_hematoma",
+      "displayName": "开颅血肿清除及去骨瓣减压术",
+      "description": "急诊清除颅内血肿、解除脑疝与高颅压",
+      "durationMin": 50,
+      "category": "神外"
+    },
+    {
+      "id": "emergency_tracheotomy",
+      "displayName": "急诊气管切开/困难气道建立术",
+      "description": "迅速解除急性上气道梗阻挽救窒息风险",
+      "durationMin": 30,
+      "category": "耳鼻喉"
+    }
+  ],
+  "departments": [
+    {
+      "id": "nephrology",
+      "name": "肾内科",
+      "shortName": "肾内"
+    },
+    {
+      "id": "cardiology",
+      "name": "心内科",
+      "shortName": "心内"
+    },
+    {
+      "id": "neurology",
+      "name": "神经内科",
+      "shortName": "神内"
+    },
+    {
+      "id": "neurosurgery",
+      "name": "神经外科",
+      "shortName": "神外"
+    },
+    {
+      "id": "endocrinology",
+      "name": "内分泌科",
+      "shortName": "内分泌"
+    },
+    {
+      "id": "gastroenterology",
+      "name": "消化内科",
+      "shortName": "消化"
+    },
+    {
+      "id": "oncology",
+      "name": "肿瘤科",
+      "shortName": "肿瘤"
+    },
+    {
+      "id": "immunology",
+      "name": "免疫科（风湿）",
+      "shortName": "免疫"
+    },
+    {
+      "id": "pulmonology",
+      "name": "呼吸内科",
+      "shortName": "呼吸"
+    },
+    {
+      "id": "ent",
+      "name": "耳鼻喉科",
+      "shortName": "耳鼻喉"
+    },
+    {
+      "id": "dermatology",
+      "name": "皮肤科",
+      "shortName": "皮肤"
+    },
+    {
+      "id": "general_internal",
+      "name": "普内科",
+      "shortName": "普内"
+    },
+    {
+      "id": "general_surgery",
+      "name": "普外科",
+      "shortName": "普外"
+    },
+    {
+      "id": "hematology",
+      "name": "血液科",
+      "shortName": "血液"
+    },
+    {
+      "id": "psychiatry",
+      "name": "精神科",
+      "shortName": "精神"
+    },
+    {
+      "id": "hepatobiliary",
+      "name": "肝胆内科",
+      "shortName": "肝胆"
+    }
+  ],
+  "abbreviations": [
+    {
+      "id": "ct",
+      "abbreviation": "CT",
+      "zhFull": "计算机断层扫描",
+      "enFull": "Computed Tomography",
+      "meaning": "用 X 线断层重建人体截面影像的检查。",
+      "usage": "用于头颅、胸腹等结构评估【审】。"
+    },
+    {
+      "id": "mri",
+      "abbreviation": "MRI",
+      "zhFull": "磁共振成像",
+      "enFull": "Magnetic Resonance Imaging",
+      "meaning": "利用磁场与射频信号成像，无电离辐射。",
+      "usage": "用于神经系统、软组织等精细评估【审】。"
+    },
+    {
+      "id": "us",
+      "abbreviation": "US",
+      "zhFull": "超声检查",
+      "enFull": "Ultrasonography",
+      "meaning": "用超声波观察脏器形态与血流的检查。",
+      "usage": "常用于腹部、泌尿系、血管等筛查【审】。"
+    },
+    {
+      "id": "ecg",
+      "abbreviation": "ECG",
+      "zhFull": "心电图",
+      "enFull": "Electrocardiogram",
+      "meaning": "记录心脏电活动的体表检查。",
+      "usage": "筛查心律失常、缺血、电解质相关改变等【审】。"
+    },
+    {
+      "id": "egfr",
+      "abbreviation": "eGFR",
+      "zhFull": "估算肾小球滤过率",
+      "enFull": "estimated Glomerular Filtration Rate",
+      "meaning": "由肌酐等估算的肾脏滤过功能指标。",
+      "usage": "评估慢性/急性肾损伤程度【审】。"
+    },
+    {
+      "id": "abg",
+      "abbreviation": "ABG",
+      "zhFull": "动脉血气分析",
+      "enFull": "Arterial Blood Gas",
+      "meaning": "动脉血酸碱与气体分压分析。",
+      "usage": "评估呼吸衰竭、代谢性酸中毒等【审】。"
+    },
+    {
+      "id": "bun",
+      "abbreviation": "BUN",
+      "zhFull": "血尿素氮",
+      "enFull": "Blood Urea Nitrogen",
+      "meaning": "反映蛋白质代谢与肾功能的血生化项。",
+      "usage": "常与肌酐一起评估肾功能【审】。"
+    },
+    {
+      "id": "cr",
+      "abbreviation": "Cr",
+      "zhFull": "血肌酐",
+      "enFull": "Creatinine",
+      "meaning": "肌肉代谢产物，经肾排泄的血指标。",
+      "usage": "评估肾功能的常用项目【审】。"
+    },
+    {
+      "id": "ck",
+      "abbreviation": "CK",
+      "zhFull": "肌酸激酶",
+      "enFull": "Creatine Kinase",
+      "meaning": "一种主要存在于骨骼肌与心肌的酶。",
+      "usage": "血中升高常见于横纹肌损伤、心肌梗死等，需结合临床判断【审】。"
+    },
+    {
+      "id": "ua",
+      "abbreviation": "UA",
+      "zhFull": "尿常规",
+      "enFull": "Urinalysis",
+      "meaning": "尿液物理、化学与镜检的基础检查。",
+      "usage": "筛查血尿、蛋白尿、感染等【审】。"
+    },
+    {
+      "id": "cbc",
+      "abbreviation": "CBC",
+      "zhFull": "血常规",
+      "enFull": "Complete Blood Count",
+      "meaning": "血液细胞成分的基础化验组合。",
+      "usage": "了解贫血、感染、血小板等情况【审】。"
+    },
+    {
+      "id": "bnp",
+      "abbreviation": "BNP",
+      "zhFull": "脑钠肽",
+      "enFull": "B-type Natriuretic Peptide",
+      "meaning": "心室负荷相关的肽类标志物。",
+      "usage": "辅助心衰等判断【审】。"
+    },
+    {
+      "id": "ctn",
+      "abbreviation": "cTn",
+      "zhFull": "肌钙蛋白",
+      "enFull": "Cardiac Troponin",
+      "meaning": "心肌损伤高特异标志物。",
+      "usage": "急性冠脉综合征等评估【审】。"
+    },
+    {
+      "id": "ddimer",
+      "abbreviation": "D-dimer",
+      "zhFull": "D-二聚体",
+      "enFull": "D-dimer",
+      "meaning": "纤溶过程产生的降解产物。",
+      "usage": "辅助血栓栓塞等排查【审】。"
+    },
+    {
+      "id": "ctpa",
+      "abbreviation": "CTPA",
+      "zhFull": "计算机断层肺动脉造影",
+      "enFull": "CT Pulmonary Angiography",
+      "meaning": "增强 CT 观察肺动脉的检查。",
+      "usage": "疑肺栓塞时常用【审】。"
+    },
+    {
+      "id": "tsh",
+      "abbreviation": "TSH",
+      "zhFull": "促甲状腺激素",
+      "enFull": "Thyroid-Stimulating Hormone",
+      "meaning": "垂体调节甲状腺的激素水平。",
+      "usage": "甲亢/甲减筛查【审】。"
+    },
+    {
+      "id": "ft4",
+      "abbreviation": "FT4",
+      "zhFull": "游离甲状腺素",
+      "enFull": "Free Thyroxine",
+      "meaning": "有生物活性的甲状腺素游离部分。",
+      "usage": "与 TSH 一起评估甲功【审】。"
+    },
+    {
+      "id": "anca",
+      "abbreviation": "ANCA",
+      "zhFull": "抗中性粒细胞胞质抗体",
+      "enFull": "Anti-Neutrophil Cytoplasmic Antibody",
+      "meaning": "一类自身抗体。",
+      "usage": "辅助某些血管炎诊断【审】。"
+    },
+    {
+      "id": "antigbm",
+      "abbreviation": "抗 GBM",
+      "zhFull": "抗肾小球基底膜抗体",
+      "enFull": "Anti-Glomerular Basement Membrane Antibody",
+      "meaning": "针对肾小球基底膜的自身抗体。",
+      "usage": "辅助抗 GBM 病等诊断【审】。"
+    },
+    {
+      "id": "copd",
+      "abbreviation": "COPD",
+      "zhFull": "慢性阻塞性肺疾病",
+      "enFull": "Chronic Obstructive Pulmonary Disease",
+      "meaning": "气流受限为特征的慢性呼吸道疾病。",
+      "usage": "呼吸困难鉴别背景【审】。"
+    },
+    {
+      "id": "pe",
+      "abbreviation": "PE",
+      "zhFull": "肺栓塞",
+      "enFull": "Pulmonary Embolism",
+      "meaning": "肺动脉被栓子堵塞。",
+      "usage": "胸痛气促鉴别【审】。"
+    },
+    {
+      "id": "acs",
+      "abbreviation": "ACS",
+      "zhFull": "急性冠脉综合征",
+      "enFull": "Acute Coronary Syndrome",
+      "meaning": "心肌缺血相关急性综合征统称。",
+      "usage": "胸痛急症鉴别【审】。"
+    },
+    {
+      "id": "sle",
+      "abbreviation": "SLE",
+      "zhFull": "系统性红斑狼疮",
+      "enFull": "Systemic Lupus Erythematosus",
+      "meaning": "系统性自身免疫病。",
+      "usage": "多系统受累背景【审】。"
+    },
+    {
+      "id": "tls",
+      "abbreviation": "TLS",
+      "zhFull": "肿瘤溶解综合征",
+      "enFull": "Tumor Lysis Syndrome",
+      "meaning": "肿瘤细胞快速破坏致代谢紊乱。",
+      "usage": "肿瘤急症识别【审】。"
+    },
+    {
+      "id": "dka",
+      "abbreviation": "DKA",
+      "zhFull": "糖尿病酮症酸中毒",
+      "enFull": "Diabetic Ketoacidosis",
+      "meaning": "胰岛素不足导致的酮症酸中毒急症。",
+      "usage": "糖尿病急症识别与处理教学【审】。"
+    },
+    {
+      "id": "inr",
+      "abbreviation": "INR",
+      "zhFull": "国际标准化比值",
+      "enFull": "International Normalized Ratio",
+      "meaning": "抗凝监测的标准化凝血指标。",
+      "usage": "华法林等监测【审】。"
+    }
+  ]
+}

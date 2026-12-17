@@ -1,4 +1,6 @@
 /target/
 /gen/
+/src-tauri/target/
+/src-tauri/gen/
 /node_modules/
 /release/

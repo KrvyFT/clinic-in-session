@@ -4,6 +4,8 @@
 
 > 本项目仅用于游戏和教学演示，不是诊疗或处方工具。游戏的检查结果与判分不能作为现实中的医疗依据。
 
+项目内由 Dot 完成的改动见 [Dot 变更日志](docs/dot-changelog.md)。
+
 ## 上游与致谢
 
 本项目改编自 [tianxiao123456/Doctor_Simulator（值班医生模拟器）](https://github.com/tianxiao123456/Doctor_Simulator)。桌面版沿用上游的诊疗玩法，将游戏逻辑移植到 Rust，通过 Tauri 接入桌面界面。感谢 TianxiaOMO 和上游贡献者。原有 MIT 许可与版权声明见 [LICENSE](LICENSE)。
@@ -12,10 +14,10 @@
 
 ## Linux 试玩
 
-在本目录执行 `./run-linux.sh`。它优先使用 release 中的 x86_64 AppImage，开启解压运行，避免依赖 FUSE 挂载权限。也可单独复制 AppImage，给它执行权限，用下面的命令运行。
+在本目录执行 `./run-linux.sh`。它优先运行当前源码构建出的 `src-tauri/target/release/clinic-in-session`；没有本地编译产物时才使用 AppImage。要明确运行 AppImage，可执行 `./run-linux.sh --appimage`。也可单独复制 AppImage，给它执行权限，用下面的命令运行。
 
 ```bash
-APPIMAGE_EXTRACT_AND_RUN=1 ./doctor-demo-0.1.2-x86_64.AppImage
+APPIMAGE_EXTRACT_AND_RUN=1 "./Clinic in Session_0.1.2_amd64.AppImage"
 ```
 
 本地构建产物放在 release，仓库不包含安装包。校验命令为 `cd release && sha256sum -c SHA256SUMS`。发行文件、构建缓存和测试截图不随 Git 提交。当前包在 Arch Linux 上构建，较老的发行版可能需要以本机系统库重新构建。Deb 依赖 GTK 3 和 WebKitGTK 4.1。
@@ -30,19 +32,27 @@ APPIMAGE_EXTRACT_AND_RUN=1 ./doctor-demo-0.1.2-x86_64.AppImage
 
 简单难度不生成危重病例，患者也不会转为危重。普通难度在开班时有 15% 的概率允许危重事件，具体是否出现取决于抽到的病例和后续诊疗。同一时间最多一名在场危重患者，包括候诊、术中和稳定后未离院者。第八班不再强制生成危重患者。旧版进行中的存档载入后，本班不再触发危重，下一班开始正常抽取。
 
-诊断后打开用药弹窗。当前诊断常用药来自病历中同一诊断的药品合集，其他精神科用药显示 146 种精神科药品中其余的药物。补充药品只有在属于该诊断常用药时才列出。支持药名、商品名、拼音和首字母搜索，切换搜索词会保留勾选，可点“只看已选”复核。评分仍按患者本人的用药和仪器需求判定。
+诊断后，用药弹窗同时显示「当前诊断常用药」与可搜索的其他药品。主药库使用新版的 133 条药物，兼容药库保留不在新文件里的 38 条旧药。共 171 条，药物 ID 去重，不改动已存档的病例顺序。支持药名、商品名、拼音及首字母；切换搜索词会保留勾选。
 
-病例、药品和检查快照在 [database/](database/)，构建时嵌入，运行时无需外部数据文件。107 例中有 381 条检查结果。19 项检查加上病例独有的 8 项，共 27 项。检查 ID 只在当前病例 exams 中匹配，未命中显示“未见异常”，命中保留原文。精神状态评估也适用。146 种药品之外，从原项目目录补入病例引用的 25 种药物，单独列在补充药品.json。仪器、术式、科室和缩写取自原项目 js/data/catalogs.js。
+游戏不会把能开立的药物自动视为正确。每份病历只按一套完整方案计分，并继续核对该病例需要的仪器。超出命中方案的药物不叠加给分；**未命中任何可用方案时，统一按「治疗有误/病情加重」扣分**。
 
-Rust 引擎由 src/lib.rs 统一处理命令和状态，catalog.rs 读取数据，options.rs 生成候选，clinical.rs 管理诊疗、手术和离院，shift.rs 推进时间、分床和计分。frontend 复用网页的页面模板、CSS、音效和交互，通过 Tauri 调用 Rust。发行包不加载原网页引擎。游戏在应用数据目录 com.krvy.doctor-demo 下写入 demo-v1.json，独立于网页存档。更换病例顺序会改变存档中的病例索引，因此更换病例库前应备份旧存档。
+[cases.json](database/psychiatry/cases.json) 已为除 1 例单纯智力障碍（`ext_psychiatry_e0985421`，无特异性治本精神科药物）外的 **106/107 例**全部启用了非一线/次选可用药物：明确可治疗当前状态的药物/联合方案（`effectiveDrugIds` / `effectiveRegimens`）与一线**同分**（45/45），其他可用非一线/次选药物（`secondaryDrugIds`）**低 10 分**（35/45）。[drugs.json](database/psychiatry/drugs.json) 中的 `rules` 字段额外保留「精神分裂症阴性症状伴手抖」（`ext_psychiatry_9694f079`）的特殊门控规则（须先完成查体再换药，且喹硫平与奥氮平互斥替代原双药答案）。三线方案规则路径仅用于合成测试。规则是游戏评分设定，不是临床处方建议；详见[药物判分说明](docs/medication-scoring.md)。
+
+病例、药品和检查快照按科室存放在 [database/](database/)（共享 `catalogs.json`，精神科 `psychiatry/cases.json`、`psychiatry/drugs.json`、`psychiatry/exams.json`），构建时嵌入，运行时无需外部数据文件。107 例的原始 `exams` 保留 381 条推荐检查结果；[exams.json](database/psychiatry/exams.json) 的 `resultsByCase` 另存 6,681 条，同一病例合计可开 66 项检查。门诊完成任意一项原推荐检查即得检查满分，一项未做则检查计 0/20。额外排查前两项免扣，第三项起每项扣 2 分、每位患者累计最多扣 10 分；住院离院同样结算过度排查。优先显示当前病例原结果，未命中的项目只按同一病例的排查数据回报。
+
+开检查不会直接快进：患者先离开诊室腾出位置，各项检查按游戏时间并行。可以继续处理其他患者，或通过「待命」推进时间。检查完成会发通知，全部回报后患者优先分配可用诊室续诊；门诊或病房没有可用位置时先候诊。到交班点若还有患者在检查，本班延时、不接收新患者，直到这些患者接诊结束。
+
+主库与兼容药（133 + 38 = 171）及替代规则均合并在 `database/psychiatry/drugs.json`；仪器、术式、科室和缩写合并在共享的 `database/catalogs.json`（取自原项目 `js/data/catalogs.js`）。
+
+Rust 引擎位于 `src-tauri/`（标准 Tauri 布局），由 `src-tauri/src/lib.rs` 统一处理命令和状态，catalog.rs 读取数据，options.rs 生成候选，clinical.rs 管理诊疗、手术和离院，shift.rs 推进时间、分床和计分。frontend 复用网页的页面模板、CSS、音效和交互，通过 Tauri 调用 Rust。发行包不加载原网页引擎。游戏在应用数据目录 com.antares.clinic-in-session 下写入 demo-v1.json，独立于网页存档。更换病例顺序会改变存档中的病例索引，因此更换病例库前应备份旧存档。
 
 移植中保留现有玩法，并处理了几个边界情况。病历开头写明年龄时沿用该年龄，其余按区间随机。重名患者追加序号以区分通知。加班时若分床后仍没有可操作的在诊患者，按正常交班结算剩余手术，避免无法推进时钟。
 
 ## 源码运行与打包
 
-使用稳定版 Rust 和系统 WebView。从本目录运行 `cargo run --locked --release`。Linux 需要 GTK 3、WebKitGTK 4.1 和对应开发文件，播放音频需要 GStreamer 的音频插件。Arch Linux 的包包括 gtk3、webkit2gtk-4.1、gst-plugins-good。打包 AppImage 还需要 patchelf，Arch 可将 GSTREAMER_HELPERS_DIR 指向包含 gst-plugin-scanner 的目录。Windows 10 和更新版本使用 MSVC、Windows SDK 和 WebView2，macOS 使用 Xcode 命令行工具与系统 WebKit。
+使用稳定版 Rust 和系统 WebView。从本目录运行 `cargo run --manifest-path src-tauri/Cargo.toml --locked --release`。Linux 需要 GTK 3、WebKitGTK 4.1 和对应开发文件，播放音频需要 GStreamer 的音频插件。Arch Linux 的包包括 gtk3、webkit2gtk-4.1、gst-plugins-good。打包 AppImage 还需要 patchelf，Arch 可将 GSTREAMER_HELPERS_DIR 指向包含 gst-plugin-scanner 的目录。Windows 10 和更新版本使用 MSVC、Windows SDK 和 WebView2，macOS 使用 Xcode 命令行工具与系统 WebKit。
 
-发行工具使用 Node.js 22 和 npm，先执行 `npm ci`，再在对应系统运行下表命令。生成物在 target 的 release/bundle 下，macOS 通用版位于 target/universal-apple-darwin/release/bundle。仅配置本地构建，不会上传或发布。
+发行工具使用 Node.js 22 和 npm，先执行 `npm ci`，再在对应系统运行下表命令（本地仅编译原生可执行文件可运行 `npm run build`）。所有构建产物会自动统一收集到项目根目录的 `release/`，按 `clinic-in-session-<版本>-<平台>-<架构>.<扩展名>` 命名（Linux/macOS 原生二进制自动补 `.bin`，Windows 为 `.exe`，安装包保留 `.AppImage` / `.deb` / `-setup.exe` / `.dmg`），并自动刷新 `release/SHA256SUMS`。仅配置本地构建，不会上传或发布。
 
 | 系统 | 构建命令 | 格式 |
 | --- | --- | --- |
@@ -55,12 +65,12 @@ Rust 引擎由 src/lib.rs 统一处理命令和状态，catalog.rs 读取数据�
 ## 测试
 
 ```bash
-cargo test --locked --no-default-features
-cargo fmt --check
-cargo clippy --locked --no-default-features --all-targets -- -D warnings
+cargo test --manifest-path src-tauri/Cargo.toml --locked --no-default-features
+cargo fmt --manifest-path src-tauri/Cargo.toml --check
+cargo clippy --manifest-path src-tauri/Cargo.toml --locked --no-default-features --all-targets -- -D warnings
 npm ci
 npx playwright install chromium
 npm run test:ui
 ```
 
-UI 测试用 examples/test_bridge.rs 通过标准输入输出连接相同 Rust 游戏引擎，无需 HTTP 服务。可设置 CHROMIUM 指向已有的 Chromium 可执行文件，SHOTS 指向测试截图目录。桌面 IPC 和文件存档还需在原生环境中验证。
+UI 测试用 `src-tauri/examples/test_bridge.rs` 通过标准输入输出连接相同 Rust 游戏引擎，无需 HTTP 服务。可设置 CHROMIUM 指向已有的 Chromium 可执行文件，SHOTS 指向测试截图目录。桌面 IPC 和文件存档还需在原生环境中验证。

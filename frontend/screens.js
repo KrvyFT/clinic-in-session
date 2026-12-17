@@ -56,7 +56,7 @@ const TUTORIAL_STEPS = [
         bodyHtml: `
             <ul class="tutorial-bullet-list">
                 <li><strong>时钟与班次</strong>：白班 <code>08:00–17:00</code>、夜班 <code>17:00–次日 08:00</code>。到点仍有未稳定危重患者会自动进入加班。</li>
-                <li><strong>时间推进</strong>：查体、检查、诊断、治疗、手术准备和待命都会消耗对应时间，合理安排先后顺序很关键。</li>
+                <li><strong>时间推进</strong>：查体、诊断、治疗、手术准备和待命都会推进游戏时间。开检查不会跳时间，结果到点回报。</li>
                 <li><strong>随时重看</strong>：点击顶栏右侧 <code>?</code> 图标，或在「设置」中随时可再次打开本教程。</li>
             </ul>`
     },
@@ -193,7 +193,7 @@ const TUTORIAL_STEPS = [
         bodyHtml: `
             <ul class="tutorial-bullet-list">
                 <li><strong>当班评分条（+100 至 -100）</strong>：实时反映在院患者负荷、误诊误治、危重稳定与完整接诊表现，指针越靠左越稳健。</li>
-                <li><strong>待命与离岗</strong>：等待新患者或术后回床时可用「待命 15 / 30 分钟」推进时间。点击「离开」可以保存进度或提前离岗。</li>
+                <li><strong>待命与离岗</strong>：等待新患者、检查结果或术后回床时可用「待命 15 / 30 分钟」推进时间；等检查返诊而延时接诊时不再接收新患者。点击「离开」可以保存进度或提前离岗。</li>
                 <li><strong>窄屏操作</strong>：窗口较窄时，待命和离开按钮收在右下角 <code>⋯</code> 按钮中，展开患者详情时底栏自动隐去不遮挡离院键。</li>
             </ul>`
     },
@@ -1620,9 +1620,10 @@ function renderGameHUD() {
     <div class="narrative-quote">${escapeHtml(p.caseData.patientStatement || p.caseData.chiefComplaint)}</div>
     <div class="info-block"><h4>病历</h4><p>${escapeHtml(p.caseData.medicalRecord)}</p></div>
     ${p.hasSeenPhysicalExam?'<div class="info-block"><h4>查体</h4><p>'+escapeHtml(p.caseData.physicalExam)+'</p></div>':`<button class="btn-ghost btn-physical-exam${pendingClassFor('btnPhysicalExam')}" id="btnPhysicalExam" style="font-size:12px;" ${lockAttr}>${pointerTagFor('btnPhysicalExam')}查体（10分钟）</button>`}
+    ${p.options.exam.some(e => Number.isFinite(e.dueAt)) ? '<div class="info-block"><h4>待回报检查</h4>' + p.options.exam.filter(e => Number.isFinite(e.dueAt)).sort((a,b) => a.dueAt - b.dueAt).map(e => '<p>· ' + escapeHtml(e.displayName) + ' · 预计 ' + formatTime(e.dueAt) + '</p>').join('') + '</div>' : ''}
     ${p.examsDone.length>0?'<div class="info-block"><h4>检查结果</h4>' + p.examsDone.map(e=>'<p>· '+escapeHtml(e.displayName)+'：'+escapeHtml(e.result)+(e.observation?'（'+escapeHtml(String(e.observation.value)+' '+(e.observation.unit || ''))+'）':'')+'</p>').join('') + '</div>':''}
     ${p.diagnosisId?'<div class="info-block"><h4>诊断</h4><p>' + escapeHtml(p.caseData.diagnosisOptions.find(d=>d.id===p.diagnosisId)?.label||p.diagnosisId) + (p.diagnosisCorrect===true?'（已确认）':'（有误）') + '</p></div>':''}
-    ${p.outcome ? '<div class="info-block"><h4>治疗反馈</h4><p>' + (p.outcome === 'improved' ? '好转' : '恶化') + '</p></div>' : ''}
+    ${p.outcome ? '<div class="info-block"><h4>治疗反馈</h4><p>' + (p.outcome === 'improved' ? (p.treatedWrongDx ? '好转（诊断未确认/有误，奖励折减）' : (p.treatmentTier === 'secondary' ? '好转（非一线/次选方案，治疗分 -10）' : '好转')) : (p.outcome === 'partial' ? '治疗不完整' : '恶化')) + '</p></div>' : ''}
     ${surgeryHistoryHtml}
     <div class="complexity-display">复杂度 ${p.complexity}</div>
     ${criticalCountdownHtml}
@@ -1656,6 +1657,7 @@ function renderGameHUD() {
         ? (isFreshOpen ? 'drawer-entering' : 'drawer-open')
         : '';
     const backdropStateClass = drawerActive && !isFreshOpen ? 'open' : '';
+    const examining = gameState.patients.filter(patient => patient.status === 'examining');
     const dockHiddenInitial = compact && drawerActive && !isFreshOpen;
     if (compact && drawerActive) {
         mobileUIState.moreMenuOpen = false;
@@ -1666,12 +1668,12 @@ function renderGameHUD() {
   <div class="game-header"><div class="shift-timeline" aria-hidden="true"><i style="width:${elapsed}%"></i></div>
     <div>
       <div class="dept-title">${pixel(gameState.shiftType==="night"?"moon":"sun")} ${deptName} · ${shiftLabel}</div>
-      <div class="dept-sub">第${snapshot.level}班 · 候诊 ${gameState.waitingQueue.length} 人</div>
+      <div class="dept-sub">第${snapshot.level}班 · 候诊 ${gameState.waitingQueue.length} 人 ${examining.length ? `· 检查中 ${examining.length} 人` : ''}</div>
     </div>
     <div class="game-header-right">
       <div>
         <div class="clock">${formatTime(gameState.gameMinutes)}</div>
-        <div class="shift-info">${gameState.shiftType==='day'?'08:00–17:00':'17:00–次日 08:00'}${gameState.overtimeActive?' · 加班中':''}</div>
+        <div class="shift-info">${gameState.shiftType==='day'?'08:00–17:00':'17:00–次日 08:00'}${gameState.examOvertime ? ' · 延时接诊（不再接收新患者）' : gameState.overtimeActive ? ' · 加班中' : ''}</div>
       </div>
       <button class="hud-help-btn hud-music-btn ${gameState.settings.music ? '' : 'is-muted'}" id="btnHudMusic" type="button" title="${gameState.settings.music ? '静音背景音乐' : '开启 8-bit 背景音乐'}" aria-label="${gameState.settings.music ? '静音背景音乐' : '开启背景音乐'}" aria-pressed="${gameState.settings.music ? 'true' : 'false'}">
         ${gameState.settings.music
@@ -1687,6 +1689,13 @@ function renderGameHUD() {
     <div class="drawer-backdrop ${backdropStateClass}" id="drawerBackdrop" aria-hidden="true"></div>
     <div class="left-narrative ${drawerStateClass}" id="leftNarrative" role="${compact ? 'dialog' : 'region'}" aria-label="患者诊疗详情">${narrativeHtml}</div>
     <div class="right-slots">
+      ${examining.length ? `<div class="slot-section" id="examiningPatients">
+        <h3>检查中 <small>${examining.length} 人</small></h3>
+        <ul class="examining-patient-list">${examining.map(patient => {
+            const due = Math.max(...patient.pending_exams.map(exam => exam.due_at));
+            return `<li data-examining-patient="${escapeHtml(patient.uid)}"><span>${escapeHtml(patient.name)}</span><span>预计 ${formatTime(due)} 完成</span></li>`;
+        }).join('')}</ul>
+      </div>` : ''}
       <div class="slot-section"><h3>${pixel('cross')}${gameState.shiftType === 'night' ? '急诊留观' : '门诊'}<small>${occupied('op-')} / ${opIndices.length}</small></h3><div class="slot-grid ${gameState.shiftType === 'night' ? 'night-op-grid' : ''}">${opIndices.map(i=>renderSlotCell('op-'+String(i).padStart(2,'0'), getPatientBySlot('op-'+String(i).padStart(2,'0')), i)).join('')}</div></div>
       <div class="slot-section"><h3>${pixel('bed')}病房<small>${occupied('wd-')} / 6</small></h3><div class="slot-grid">${[1,2,3,4,5,6].map(i=>renderSlotCell('wd-'+String(i).padStart(2,'0'), getPatientBySlot('wd-'+String(i).padStart(2,'0')), i)).join('')}</div></div>
     </div>
@@ -1708,8 +1717,8 @@ function renderGameHUD() {
     </div>
     <div class="hud-more-control" id="hudMoreControl">
       <div class="hud-more-menu ${mobileUIState.moreMenuOpen ? 'open' : ''}" id="hudMoreMenu" role="menu">
-        <button class="btn-secondary hud-menu-item" id="btnStandby15" role="menuitem" ${gameState.overtimeActive ? 'disabled' : ''}>待命15分钟</button>
-        <button class="btn-secondary hud-menu-item" id="btnStandby30" role="menuitem" ${gameState.overtimeActive ? 'disabled' : ''}>待命30分钟</button>
+        <button class="btn-secondary hud-menu-item" id="btnStandby15" role="menuitem" ${gameState.rescueOvertime ? 'disabled' : ''}>待命15分钟</button>
+        <button class="btn-secondary hud-menu-item" id="btnStandby30" role="menuitem" ${gameState.rescueOvertime ? 'disabled' : ''}>待命30分钟</button>
         <button class="btn-ghost hud-menu-item hud-menu-leave" id="btnMenuLeave" role="menuitem">离开</button>
       </div>
       <button class="mobile-more-trigger ${mobileUIState.moreMenuOpen ? 'open' : ''}" id="btnMobileMore" type="button" aria-label="更多操作（待命与离开）" aria-haspopup="menu" aria-expanded="${mobileUIState.moreMenuOpen ? 'true' : 'false'}">

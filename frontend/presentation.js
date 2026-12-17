@@ -309,7 +309,14 @@ function renderVisitSupplement(p) {
     if (p.drugsUsed.length) addNote('用药', displayOrders(p.drugsUsed, DRUGS));
     if (p.devicesUsed.length) addNote('仪器', displayOrders(p.devicesUsed, DEVICES));
     if (p.consultCompleted) addNote('会诊', '已完成');
-    if (p.outcome) addNote('治疗反馈', p.outcome === 'improved' ? '好转' : '恶化');
+    if (p.outcome) {
+        const feedback = p.outcome === 'improved'
+            ? (p.treatedWrongDx
+                ? '好转（诊断未确认/有误，奖励折减）'
+                : (p.treatmentTier === 'secondary' ? '好转（非一线/次选方案，治疗分 -10）' : '好转'))
+            : (p.outcome === 'partial' ? '治疗不完整' : '恶化');
+        addNote('治疗反馈', feedback);
+    }
     if (p.inSurgery && p.surgeryState) {
         addNote('手术中', `${p.surgeryState.displayName}（预计 ${formatTime(p.surgeryState.completeAt)} 回床）`);
     }
