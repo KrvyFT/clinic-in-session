@@ -302,7 +302,7 @@ impl Game {
     }
 
     fn evaluate_orders(&mut self, i: usize) {
-        let countdown = if self.easy() { 90 } else { 70 };
+        let countdown = self.death_limit();
         let p = &mut self.patients[i];
         let c = p.data();
         let plans = regimens::scored_plans(p);
@@ -367,6 +367,12 @@ impl Game {
             p.severity = (p.severity - 1).max(0);
             let extra_drugs =
                 p.extras + p.drugs.iter().filter(|d| decoys.contains(d)).count() as i32;
+            if !p.drugs.is_empty() || !p.devices.is_empty() {
+                p.settled_drugs = p.drugs.clone();
+                p.settled_devices = p.devices.clone();
+            }
+            let (tx_pts, _) = treatment_score(p);
+            p.settled_score = tx_pts;
             let score = number(&assessment(p, false)["totalScore"]);
             self.doctor.success(
                 &mut self.coins,
@@ -376,11 +382,14 @@ impl Game {
                 extra_drugs + extra_devices,
             );
             if wrong_dx {
-                "治疗后好转（诊断未确认/有误，奖励折减）".into()
+                format!("对症改善（非病因治疗：诊断未确认/有误，治疗分折减 15，计 {tx_pts}/45）")
             } else if plan.penalty > 0 {
-                format!("治疗后好转（非一线/次选方案，治疗分 -{}）", plan.penalty)
+                format!(
+                    "病因治疗好转（次选方案 {tx_pts}/45，较一线 -{}）",
+                    plan.penalty
+                )
             } else {
-                "治疗后好转".into()
+                format!("病因治疗好转（{tx_pts}/45）")
             }
         } else {
             let is_partial = harmful(p) == 0
@@ -418,6 +427,10 @@ impl Game {
                 "治疗后病情加重".into()
             }
         };
+        if !p.drugs.is_empty() || !p.devices.is_empty() {
+            p.settled_drugs = p.drugs.clone();
+            p.settled_devices = p.devices.clone();
+        }
         p.devices.clear();
         p.drugs.clear();
         p.devices_confirmed = false;
@@ -426,7 +439,7 @@ impl Game {
     }
 
     pub(crate) fn settle_surgery(&mut self, i: usize) {
-        let countdown = if self.easy() { 90 } else { 70 };
+        let countdown = self.death_limit();
         let p = &mut self.patients[i];
         if p.surgery_until == 0 {
             return;
@@ -490,15 +503,15 @@ fn treatment_score(p: &Patient) -> (i32, &'static str) {
             20
         };
         let label = if p.treated_wrong_dx {
-            "治疗有效（诊断未确认/有误，奖励折减）"
+            "对症改善（非病因治疗：诊断未确认/有误，基础分折减 -15，不计入病因治疗正确）"
         } else {
             match (tier_penalty > 0, deduction > 0, helpful_bonus > 0) {
-                (false, false, false) => "治疗完整正确",
-                (false, false, true) => "治疗完整正确（含有效协同用药）",
-                (false, true, _) => "治疗有效（含多余用药/仪器）",
-                (true, false, false) => "非一线/次选方案有效（-10）",
-                (true, false, true) => "非一线/次选方案有效（含有效辅助加分）",
-                (true, true, _) => "非一线/次选方案有效（-10，含多余用药/仪器）",
+                (false, false, false) => "病因治疗 · 治疗完整正确",
+                (false, false, true) => "病因治疗 · 治疗完整正确（含有效协同用药）",
+                (false, true, _) => "病因治疗 · 治疗有效（含多余用药/仪器）",
+                (true, false, false) => "病因治疗 · 非一线/次选方案有效（-10）",
+                (true, false, true) => "病因治疗 · 非一线/次选方案有效（含有效辅助加分）",
+                (true, true, _) => "病因治疗 · 非一线/次选方案有效（-10，含多余用药/仪器）",
             }
         };
         let base = (45 - tier_penalty - dx_penalty + helpful_bonus).min(45);
@@ -679,8 +692,31 @@ impl Game {
         let first_finish = p.report["patientId"].is_null();
         self.stats.completeness_score += previous_ward_exam_penalty;
         p.report = assessment(p, op);
+        let correct_label = p.data()["diagnosisOptions"].as_array().and_then(|options| {
+            options
+                .iter()
+                .find(|option| option["id"] == p.data()["correctDiagnosisId"])
+                .and_then(|option| option["label"].as_str())
+        });
+        p.report["diagnosisReview"] = json!({
+            "selected": (!p.diagnosis.is_empty()).then(|| {
+                diagnosis(p).and_then(|option| option["label"].as_str()).unwrap_or(&p.diagnosis)
+            }),
+            "correct": correct_label,
+            "isCorrect": p.correct
+        });
         p.report["patientId"] = json!(i);
         p.report["repeatFinish"] = json!(!first_finish);
+        p.report["finalDrugs"] = json!(if p.settled_drugs.is_empty() {
+            &p.drugs
+        } else {
+            &p.settled_drugs
+        });
+        p.report["finalDevices"] = json!(if p.settled_devices.is_empty() {
+            &p.devices
+        } else {
+            &p.settled_devices
+        });
         let adjustment = number(&p.report["ratingDelta"]) - previous_rating;
         let mut base_delta = number(&p.report["scoreDelta"]) - previous_score;
         self.stats.completeness_rating += adjustment;

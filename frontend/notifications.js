@@ -560,11 +560,11 @@ function handleNotifClick(notifId) {
         return;
     }
     if (notif.type === 'finish_diag') {
-        const report = notif.meta?.report ||
-            gameState.patients.find(p => p.uid === notif.patientId)?.lastCompletenessReport;
+        const patient = gameState.patients.find(p => p.uid === notif.patientId);
+        const report = notif.meta?.report || patient?.lastCompletenessReport;
         dismissNotification(notifId, false);
         if (report) {
-            openCompletenessDetailModal(report);
+            openCompletenessDetailModal(report, patient);
         }
         return;
     }

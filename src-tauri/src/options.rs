@@ -10,7 +10,11 @@ impl Game {
         let show = self.settings["hintsEnabled"] == true || self.tutorial;
         let mut diagnoses: Vec<_> = c["diagnosisOptions"].as_array().unwrap().iter().collect();
         diagnoses.sort_by_key(|o| o["correct"] != true);
-        diagnoses.truncate(if self.easy() { 3 } else { 4 });
+        diagnoses.truncate(match self.difficulty.as_str() {
+            "easy" => 3,
+            "hard" | "hell" => 5,
+            _ => 4,
+        });
         // 截取后再按患者稳定标识确定性打乱，避免正确答案总排第一，且反复打开顺序不变。
         let seed = c["id"]
             .as_str()

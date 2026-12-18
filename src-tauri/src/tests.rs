@@ -36,8 +36,7 @@ fn locked_requests_and_saves() {
     let mut g = Game::default();
     for (key, bad) in [
         ("mode", "sandbox"),
-        ("difficulty", "hard"),
-        ("difficulty", "hell"),
+        ("difficulty", "invalid"),
         ("department", "cardiology"),
     ] {
         let mut a = json!({"kind":"start","mode":"campaign","department":"psychiatry","difficulty":"easy","level":1});
@@ -48,6 +47,97 @@ fn locked_requests_and_saves() {
         assert!(Game::load(&save.to_string()).is_err());
     }
 }
+#[test]
+fn hard_and_hell_support_new_shifts_timing_and_save_reload() {
+    let critical_case = cases().iter().position(|c| c["critical"] == true).unwrap();
+    for (difficulty, cap, countdown, exam_minutes, factor) in
+        [("hard", 2, 55, 22, 1.1), ("hell", 5, 40, 25, 1.25)]
+    {
+        let mut g = Game::default();
+        for mode in ["campaign", "endless"] {
+            g.apply(&json!({"kind":"start","department":"psychiatry","mode":mode,"difficulty":difficulty,"level":1})).unwrap();
+            assert_eq!(g.patients.len(), 3);
+            assert_eq!(
+                g.options(&g.patients[0])["diagnosis"]
+                    .as_array()
+                    .unwrap()
+                    .len(),
+                5
+            );
+            assert_eq!(g.minutes(5), 10);
+            assert_eq!(g.minutes(20), 25);
+            assert_eq!(g.minutes(30), if difficulty == "hard" { 35 } else { 40 });
+            assert_eq!(g.exam_minutes(25), exam_minutes);
+            assert_eq!(g.multiplier(), factor);
+            g.used_hints = true;
+            assert_eq!(g.multiplier(), factor * 0.55);
+            g.critical_enabled = true;
+            g.patients.clear();
+            for _ in 0..5 {
+                g.spawn(critical_case);
+            }
+            assert_eq!(g.patients.iter().filter(|p| p.critical).count(), cap);
+            assert!(g
+                .patients
+                .iter()
+                .filter(|p| p.critical)
+                .all(|p| p.countdown == countdown));
+            g = Game::load(&serde_json::to_string(&g).unwrap()).unwrap();
+            assert_eq!(g.difficulty, difficulty);
+            assert_eq!(g.patients.iter().filter(|p| p.critical).count(), cap);
+            // A new deterioration cycle is measured in baseline units, not scaled a second time.
+            g.patients[0].deterioration = 1.;
+            g.advance(5, false);
+            assert_eq!(g.patients[0].deterioration, 35.);
+            g.advance(5, false);
+            let rate = if difficulty == "hard" { 1.5 } else { 2. };
+            assert_eq!(g.patients[0].deterioration, 35. - 10. * rate);
+        }
+    }
+}
+
+#[test]
+fn settled_prescription_snapshot_survives_order_clear_and_discharge() {
+    let mut g = Game {
+        phase: "game".into(),
+        now: 480,
+        end: 1020,
+        ..Game::default()
+    };
+    g.spawn(0);
+    g.apply(&json!({"kind":"diagnosis","i":0,"choices":["anxiety"]}))
+        .unwrap();
+    g.apply(&json!({"kind":"drug","i":0,"choices":["buspirone"]}))
+        .unwrap();
+    g.apply(&json!({"kind":"device","i":0,"choices":["bp_monitor"]}))
+        .unwrap();
+    assert_eq!(g.patients[0].outcome, "improved");
+    assert!(g.patients[0].drugs.is_empty());
+    assert_eq!(g.patients[0].settled_drugs, vec!["buspirone"]);
+    assert_eq!(g.patients[0].settled_devices, vec!["bp_monitor"]);
+    assert_eq!(g.patients[0].settled_score, 35);
+    g.apply(&json!({"kind":"discharge","i":0})).unwrap();
+    assert_eq!(g.patients[0].report["finalDrugs"], json!(["buspirone"]));
+    assert_eq!(g.patients[0].report["finalDevices"], json!(["bp_monitor"]));
+}
+
+#[test]
+fn recent_cases_deduplicate_across_shifts() {
+    let mut g = Game::default();
+    g.start_shift();
+    let first_shift_cases: Vec<usize> = g.patients.iter().map(|p| p.case).collect();
+    assert_eq!(g.recent_cases.len(), first_shift_cases.len());
+    g.level = 2;
+    g.start_shift();
+    for p in &g.patients {
+        assert!(
+            !first_shift_cases.contains(&p.case),
+            "case {} repeated immediately across shift",
+            p.case
+        );
+    }
+}
+
 #[test]
 fn endless_mode_advances_past_eight_shifts_without_touching_campaign_progress() {
     let mut g = Game::default();

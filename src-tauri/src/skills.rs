@@ -65,9 +65,9 @@ impl Game {
 
     pub(super) fn exam_minutes(&self, base: i32) -> i32 {
         // 所有倍率相乘后只取整一次，短检查也能得到精力和熟练加成。
-        let difficulty = if self.easy() { 8 } else { 10 };
+        let difficulty = self.difficulty_percent();
         let proficiency = 100 - 3 * i32::from(self.skills.proficiency);
-        ((base * difficulty * self.doctor.time_tenths() * proficiency + 5000) / 10000).max(1)
+        ((base * difficulty * self.doctor.time_tenths() * proficiency + 50_000) / 100_000).max(1)
     }
 }
 

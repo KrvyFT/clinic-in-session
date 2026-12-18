@@ -20,11 +20,12 @@ impl Game {
     fn night(&self) -> bool {
         self.level % 2 == 0
     }
-    fn death_limit(&self) -> i32 {
-        if self.easy() {
-            90
-        } else {
-            70
+    pub(super) fn death_limit(&self) -> i32 {
+        match self.difficulty.as_str() {
+            "easy" => 90,
+            "hard" => 55,
+            "hell" => 40,
+            _ => 70,
         }
     }
 
@@ -54,9 +55,14 @@ impl Game {
         self.notice_log.clear();
         self.next_notice_id = 0;
         self.patients.clear();
-        // 每班只抽一次，读档或频繁操作不会提高危重概率。
-        self.critical_enabled = !self.easy() && rand::thread_rng().gen_bool(0.15);
-        let count = if self.night() { 3 } else { 2 };
+        // 每班只抽一次，读档或频繁操作不会提高危重概率；夜班危重概率高于白班。
+        let critical_chance = if self.night() { 0.55 } else { 0.35 };
+        self.critical_enabled = !self.easy() && rand::thread_rng().gen_bool(critical_chance);
+        let count = if self.night() || self.difficulty_percent() > 100 {
+            3
+        } else {
+            2
+        };
         for _ in self.patients.len()..count {
             self.arrival();
         }
@@ -74,11 +80,16 @@ impl Game {
     }
 
     fn critical_slot_free(&self) -> bool {
-        !self.easy()
-            && self.critical_enabled
-            && !self.patients.iter().any(|p| {
+        let Some(capacity) = self.critical_capacity() else {
+            return true;
+        };
+        self.patients
+            .iter()
+            .filter(|p| {
                 p.critical && matches!(p.status.as_str(), "active" | "waiting" | "examining")
             })
+            .count()
+            < capacity
     }
 
     fn arrival(&mut self) {
@@ -92,7 +103,46 @@ impl Game {
             })
             .map(|(i, _)| i)
             .collect();
-        if let Some(&index) = pool.choose(&mut rand::thread_rng()) {
+        // 跨班优先避开近期已出现过的病例模板，防止连续两班抽到高度重复的病例。
+        let fresh: Vec<_> = pool
+            .iter()
+            .copied()
+            .filter(|i| !self.recent_cases.contains(i))
+            .collect();
+        let candidates = if fresh.is_empty() { &pool } else { &fresh };
+        let night = self.night();
+        let easy = self.easy();
+        let mut rng = rand::thread_rng();
+        let picked = candidates
+            .choose_weighted(&mut rng, |&i| {
+                let c = &cases()[i];
+                let complexity = c["initialComplexity"].as_i64().unwrap_or(0);
+                if c["critical"] == true {
+                    if night {
+                        8
+                    } else {
+                        6
+                    }
+                } else if !easy && c["canBecomeCritical"] == true {
+                    if night {
+                        5
+                    } else {
+                        4
+                    }
+                } else if complexity <= -60 || c["needsAdmission"] == true {
+                    if night {
+                        4
+                    } else {
+                        3
+                    }
+                } else {
+                    1
+                }
+            })
+            .ok()
+            .copied()
+            .or_else(|| candidates.choose(&mut rng).copied());
+        if let Some(index) = picked {
             self.spawn(index);
         }
     }
@@ -118,7 +168,7 @@ impl Game {
             age: c["medicalRecord"]
                 .as_str()
                 .and_then(|s| s.trim_start_matches("患者").split_once('岁'))
-                .and_then(|(age, _)| age.parse().ok())
+                .and_then(|(age, _)| age.trim().parse().ok())
                 .unwrap_or_else(|| rand::thread_rng().gen_range(lo..=hi)),
             visit: self.now,
             spawn: self.now,
@@ -162,8 +212,17 @@ impl Game {
             if p.variant > 0 { "（变体）" } else { "" },
             if waiting { "（候诊）" } else { "" }
         );
+        let case_idx = p.case;
         self.patients.push(p);
         let idx = self.patients.len() - 1;
+        if !is_followup {
+            self.recent_cases.retain(|&c| c != case_idx);
+            self.recent_cases.push(case_idx);
+            if self.recent_cases.len() > 28 {
+                let drop = self.recent_cases.len() - 28;
+                self.recent_cases.drain(0..drop);
+            }
+        }
         self.emit(
             if is_followup { "followup" } else { "admit" },
             Some(idx),
@@ -412,7 +471,12 @@ impl Game {
     }
 
     fn tick_patients(&mut self, delta: i32) {
-        let rate = if self.easy() { 0.5 } else { 1.0 };
+        let rate = match self.difficulty.as_str() {
+            "easy" => 0.5,
+            "hard" => 1.5,
+            "hell" => 2.0,
+            _ => 1.0,
+        };
         let limit = self.death_limit();
         let mut messages = Vec::new();
         let mut deferred = Vec::new();
@@ -646,7 +710,7 @@ impl Game {
     }
 
     pub(crate) fn multiplier(&self) -> f64 {
-        let difficulty = if self.easy() { 0.8 } else { 1. };
+        let difficulty = f64::from(self.difficulty_percent()) / 100.;
         if self.used_hints {
             difficulty * 0.55
         } else {
@@ -758,7 +822,9 @@ impl Patient {
         if self.critical || self.unstable {
             self.deterioration -= elapsed;
             if self.deterioration <= 0. {
-                self.deterioration = if self.critical { 35. } else { 50. } / rate;
+                // Preserve easy's legacy grace period, without applying the higher
+                // difficulty rates twice (elapsed is already scaled above).
+                self.deterioration = if self.critical { 35. } else { 50. } / rate.min(1.);
                 if self.severity < 5 {
                     self.severity += 1;
                     self.complexity = (self.complexity

@@ -238,7 +238,22 @@ function renderDischargeReceipt(r, report) {
     </section>`;
 }
 
-function openCompletenessDetailModal(report) {
+// Only used by the discharge receipt and end-of-shift review, never the diagnosis picker.
+function renderDiagnosisReview(report, patient) {
+    const stored = report?.diagnosisReview;
+    const c = patient?.caseData;
+    const options = c?.diagnosisOptions || [];
+    const selected = stored ? stored.selected : options.find(item => item.id === patient?.diagnosisId)?.label || patient?.diagnosisId;
+    const correct = stored?.correct || options.find(item => item.id === c?.correctDiagnosisId)?.label;
+    const verdict = stored ? stored.isCorrect : patient?.diagnosisCorrect;
+    const result = verdict === true ? '（正确）' : verdict === false ? '（有误）' : '';
+    return `
+        <div class="review-kv"><strong>你的诊断</strong>${escapeHtml(selected ? selected + result : '未开具诊断')}</div>
+        <div class="review-kv"><strong>正确诊断</strong>${escapeHtml(correct || '暂无记录')}</div>
+    `;
+}
+
+function openCompletenessDetailModal(report, patient) {
     if (!report) return;
     const ratingSign = report.ratingDelta > 0 ? '+' : '';
     const scoreSign = report.scoreDelta > 0 ? '+' : '';
@@ -273,6 +288,7 @@ function openCompletenessDetailModal(report) {
                 </div>
             </div>
             ${report.repeatFinish ? '<p class="doctor-note" style="margin:6px 0 8px;">返院重结：仅更新评分，经济与压力不重复计入。</p>' : ''}
+            <div class="review-grid completeness-list">${renderDiagnosisReview(report, patient)}</div>
             ${renderDischargeReceipt(report.receipt, report)}
             <div class="completeness-list">${breakdownHtml}</div>
             ${penaltiesHtml}
@@ -283,6 +299,66 @@ function openCompletenessDetailModal(report) {
     `);
     document.getElementById('modalClose')?.addEventListener('click', closeModal);
     document.getElementById('completenessDetailClose')?.addEventListener('click', closeModal);
+}
+
+function syncDemographicsAge(text, age) {
+    if (!text || !Number.isFinite(Number(age))) return text;
+    return String(text)
+        .replace(/(年龄\s*)\d+(\s*岁)/g, `$1${age}$2`)
+        .replace(/(^|[，,；;：:\s]|患者|男性?|女性?)(\d{1,3})(\s*岁)/g, `$1${age}$3`);
+}
+
+function syncLeadingAge(text, age) {
+    if (!text || !Number.isFinite(Number(age))) return text;
+    return String(text).replace(/^((?:患者)?(?:男性?|女性?)?[，,\s]*)\d{1,3}(\s*岁)/, `$1${age}$2`);
+}
+
+function effectivePatientOrders(p) {
+    const rep = p.lastCompletenessReport;
+    const drugs = (Array.isArray(rep?.finalDrugs) && rep.finalDrugs.length)
+        ? rep.finalDrugs
+        : (p.settledDrugs?.length ? p.settledDrugs : (p.drugsUsed || []));
+    const devices = (Array.isArray(rep?.finalDevices) && rep.finalDevices.length)
+        ? rep.finalDevices
+        : (p.settledDevices?.length ? p.settledDevices : (p.devicesUsed || []));
+    return { drugs, devices };
+}
+
+function formatPendingOrderNote(p) {
+    if (p.outcome === 'improved') return '';
+    const needDrugs = (p.caseData?.correctDrugIds || []).length > 0;
+    const needDevs = (p.caseData?.correctDeviceIds || []).filter(Boolean);
+    const devNames = needDevs.map(id => (DEVICES || []).find(d => d.id === id)?.displayName || id).join('、');
+    if (p.drugsConfirmed && needDevs.length > 0 && !p.devicesConfirmed) {
+        const drugNames = displayOrders(p.drugsUsed || [], DRUGS);
+        return `已开方（${drugNames}），尚未结算：等待${devNames}`;
+    }
+    if (p.devicesConfirmed && needDrugs && !p.drugsConfirmed) {
+        return `已启用仪器（${displayOrders(p.devicesUsed || [], DEVICES)}），尚未结算：等待开具药物`;
+    }
+    return '';
+}
+
+function formatTreatmentFeedback(p) {
+    if (p.outcome === 'improved') {
+        const { drugs, devices } = effectivePatientOrders(p);
+        const noDrugCase = drugs.every(id => id === 'no_drug')
+            && devices.length === 0
+            && (p.caseData?.correctDrugIds || []).includes('no_drug');
+        if (noDrugCase) return '已完成（无需药物治疗）';
+        const txPts = p.lastCompletenessReport?.breakdown?.[0]?.score ?? p.settledScore;
+        const scoreTag = txPts > 0 ? ` ${txPts}/45` : '';
+        if (p.treatedWrongDx) {
+            return `对症改善（非病因治疗：诊断未确认/有误，折减 -15，不计入病因治疗${scoreTag}）`;
+        }
+        if (p.treatmentTier === 'secondary') {
+            return `病因治疗好转（次选方案${scoreTag}）`;
+        }
+        return `病因治疗好转（一线/等效方案${scoreTag}）`;
+    }
+    if (p.outcome === 'partial') return '治疗不完整：已包含部分有效药物/仪器，但未构成完整方案';
+    if (p.outcome === 'worsened') return '治疗后病情加重';
+    return '';
 }
 
 function renderVisitSupplement(p) {
@@ -307,17 +383,14 @@ function renderVisitSupplement(p) {
         const diagnosis = p.caseData.diagnosisOptions.find(d => d.id === p.diagnosisId);
         addNote('值班医师诊断', diagnosis?.label || p.diagnosisId);
     }
-    if (p.drugsUsed.length) addNote('用药', displayOrders(p.drugsUsed, DRUGS));
-    if (p.devicesUsed.length) addNote('仪器', displayOrders(p.devicesUsed, DEVICES));
+    const { drugs: shownDrugs, devices: shownDevices } = effectivePatientOrders(p);
+    if (shownDrugs.length) addNote('用药', displayOrders(shownDrugs, DRUGS));
+    if (shownDevices.length) addNote('仪器', displayOrders(shownDevices, DEVICES));
     if (p.consultCompleted) addNote('会诊', '已完成');
-    if (p.outcome) {
-        const feedback = p.outcome === 'improved'
-            ? (p.treatedWrongDx
-                ? '好转（诊断未确认/有误，奖励折减）'
-                : (p.treatmentTier === 'secondary' ? '好转（非一线/次选方案，治疗分 -10）' : '好转'))
-            : (p.outcome === 'partial' ? '治疗不完整' : '恶化');
-        addNote('治疗反馈', feedback);
-    }
+    const pendingNote = formatPendingOrderNote(p);
+    if (pendingNote) addNote('待结算医嘱', pendingNote);
+    const feedback = formatTreatmentFeedback(p);
+    if (feedback) addNote('治疗反馈', feedback);
     if (p.inSurgery && p.surgeryState) {
         addNote('手术中', `${p.surgeryState.displayName}（预计 ${formatTime(p.surgeryState.completeAt)} 回床）`);
     }
@@ -374,6 +447,8 @@ function renderPatientChart(p, body, type = p.slotKey?.startsWith('wd-') ? 'admi
             value = `${p.sex === 'female' ? '女' : '男'}，年龄 ${p.age} 岁；病史由本人或家属陈述。`;
         }
         if (!value) return;
+        if (key === 'demographics') value = syncDemographicsAge(value, p.age);
+        else if (key === 'presentIllness' || key === 'chiefComplaintFormal') value = syncLeadingAge(value, p.age);
         if (!['__visitTime','__deptLabel','demographics','recordSignedBy'].includes(key)) value=chartText(p,value);
         html += `<section class="chart-section"><h3>${label}</h3><p>${escapeHtml(value)}</p></section>`;
     });

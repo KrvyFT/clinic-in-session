@@ -14,7 +14,7 @@ const HOME_DUTY_TIPS = [
     '离院通知可以查看当班评分和总分变化。结束门诊诊断后还可查看诊断完整性明细。',
     '病历和检查报告中带虚线下划线的医学缩写（如 ECG、CT、BNP）均可点击查看中文释义。',
     '诊断出超出本科诊疗范围的疾病后，「会诊」按钮会自动点亮，请对口科室协助可稳妥得分。',
-    '简单难度无危重患者。普通难度偶尔出现危重患者，同一时间最多一名。',
+    '简单无危重；普通最多同时一名，困难最多两名，地狱不限。',
     '开具检查时，可输入拼音首字母快速检索，也可按名称或英文缩写查找。',
     '预约手术前先确认患者是否有手术指征。无指征手术会扣分。',
     '交班时刻仍有手术进行中的患者会在交班时自动提前结算，无需担心卡住班次。',
@@ -600,7 +600,7 @@ function buildTutorialScoringHtml() {
                 <div class="tutorial-score-row"><span>恶化返院 / 不稳定出院</span><span class="tutorial-score-val"><span class="score-neg">-50</span> / <span class="score-neg">-30</span></span></div>
                 <div class="tutorial-score-row"><span>危重死亡（基础扣分）</span><span class="tutorial-score-val"><span class="score-neg">-200</span></span></div>
                 <div class="tutorial-score-row"><span>失败红线</span><span class="tutorial-score-val">闯关单班死 ≥ 2</span></div>
-                <div class="tutorial-score-note">难度倍率：简单×0.8 · 普通×1.0；星级：简单 400/700/900 · 其余 500/700/900。</div>
+                <div class="tutorial-score-note">难度倍率：简单×0.8 · 普通×1.0 · 困难×1.1 · 地狱×1.25；星级：简单 400/700/900 · 其余 500/700/900。</div>
             </div>
         </div>
         <div class="tutorial-hints-callout">
@@ -1339,8 +1339,8 @@ function renderScreen() {
     <div class="difficulty-grid">
       <button class="difficulty-btn ${gameState.difficulty==='easy'?'selected':''}" data-diff="easy">${pixel('sun')}简单<span class="diff-desc">无危重 · 时间×0.8</span></button>
       <button class="difficulty-btn ${gameState.difficulty==='normal'?'selected':''}" data-diff="normal">${pixel('moon')}普通<span class="diff-desc">偶有危重 · 时间×1.0</span></button>
-      <button class="difficulty-btn ${gameState.difficulty==='hard'?'selected':''}" data-diff="hard" disabled title="试玩版暂未开放">${pixel('lock')}困难<span class="diff-desc">检索压力 · 时间×1.1</span></button>
-      <button class="difficulty-btn ${gameState.difficulty==='hell'?'selected':''}" data-diff="hell" disabled title="试玩版暂未开放">${pixel('lock')}地狱<span class="diff-desc">双危重 · 时间×1.25</span></button>
+      <button class="difficulty-btn ${gameState.difficulty==='hard'?'selected':''}" data-diff="hard">${pixel('sun')}困难<span class="diff-desc">最多双危重 · 时间×1.1</span></button>
+      <button class="difficulty-btn ${gameState.difficulty==='hell'?'selected':''}" data-diff="hell">${pixel('moon')}地狱<span class="diff-desc">危重人数不限 · 时间×1.25</span></button>
     </div>
     <div class="screen-footer-actions">
       <button class="btn-primary" id="btnDiffNext">下一步</button>
@@ -1603,23 +1603,19 @@ function renderShiftReviewScreen(container) {
         const rep = p.lastCompletenessReport;
         const pEntries = entriesFor(p);
         const pNet = netFor(p);
-        const dxOpts = c.diagnosisOptions || [];
-        const dxLabel = (id) => dxOpts.find(d => d.id === id)?.label || id;
-        const myDx = p.diagnosisId
-            ? `${dxLabel(p.diagnosisId)}（${p.diagnosisCorrect === true ? '正确' : '有误'}）`
-            : '未诊断';
-        const stdDx = (c.correctDiagnosisIds || [c.correctDiagnosisId]).filter(Boolean).map(dxLabel).join(' / ') || c.title || '—';
-        const noDrugCase = (p.drugsUsed || []).every(id => id === 'no_drug')
-            && (p.devicesUsed || []).length === 0
-            && (c.correctDrugIds || []).includes('no_drug');
-        const outcomeText = p.outcome === 'improved'
-            ? (noDrugCase ? '已完成（无需药物治疗）' : p.treatedWrongDx ? '好转（诊断有误折减）' : p.treatmentTier === 'secondary' ? '好转（次选方案）' : '好转（一线/等效方案）')
-            : p.outcome === 'partial' ? '治疗不完整'
-            : p.outcome === 'worsened' ? '恶化' : '未结算治疗';
-        const drugsList = (p.drugsUsed || []).map(id => nameOf(DRUGS, id)).join('、') || '无';
-        const devicesList = (p.devicesUsed || []).map(id => nameOf(DEVICES, id)).join('、') || '无';
+        const { drugs: finalDrugs, devices: finalDevices } = typeof effectivePatientOrders === 'function'
+            ? effectivePatientOrders(p)
+            : { drugs: p.drugsUsed || [], devices: p.devicesUsed || [] };
+        const outcomeText = (typeof formatTreatmentFeedback === 'function' && formatTreatmentFeedback(p)) || '未结算治疗';
+        const drugsList = finalDrugs.filter(id => id !== 'no_drug').map(id => nameOf(DRUGS, id)).join('、') || (finalDrugs.includes('no_drug') ? '无需用药' : '无');
+        const devicesList = finalDevices.map(id => nameOf(DEVICES, id)).join('、') || '无';
+        const recExamIds = new Set((c.exams || []).map(e => e.id));
+        const extraExamCount = (p.examsDone || []).filter(e => !recExamIds.has(e.id)).length;
         const examsList = (p.examsDone || []).length
-            ? (p.examsDone || []).map(e => `${e.displayName}（${e.result}）`).join('；')
+            ? (p.examsDone || []).map(e => {
+                const tag = recExamIds.has(e.id) ? '推荐 · 计入检查分' : '额外排查 · 仅供鉴别不单独计分';
+                return `${e.displayName}（${e.result}）[${tag}]`;
+            }).join('；') + (extraExamCount > 2 ? `（注：额外排查 ${extraExamCount} 项，超出 2 项免扣额度已扣分）` : '')
             : '无';
         const surgeryList = (p.surgeryHistory || []).length
             ? (p.surgeryHistory || []).map(s => `${s.displayName || nameOf(SURGERIES, s.id)}（${s.outcome || s.summary || '已记录'}）`).join('；')
@@ -1659,7 +1655,7 @@ function renderShiftReviewScreen(container) {
                 ${portrait(p)}
                 <div>
                     <h3>${escapeHtml(p.name)} · ${p.age}岁${p.sex === 'female' ? '女' : '男'}</h3>
-                    <p>参考诊断：${escapeHtml(stdDx)} · 病例：${escapeHtml(c.title || '—')}</p>
+                    <p>病例：${escapeHtml(c.title || '—')}</p>
                 </div>
                 <div class="review-score-pill">
                     ${rep?.totalScore != null ? `${rep.totalScore} 分 · ${escapeHtml(rep.grade)}` : '未结算'}
@@ -1668,7 +1664,7 @@ function renderShiftReviewScreen(container) {
             <section class="review-section">
                 <h4>诊疗操作与用药监测</h4>
                 <div class="review-grid">
-                    <div class="review-kv"><strong>临床诊断</strong>${escapeHtml(myDx)}</div>
+                    ${renderDiagnosisReview(rep, p)}
                     <div class="review-kv"><strong>治疗转归</strong>${escapeHtml(outcomeText)}</div>
                     <div class="review-kv"><strong>体格检查</strong>${p.hasSeenPhysicalExam ? '已完成' : '未做'}${p.consultCompleted ? ' · 已完成会诊' : ''}</div>
                     <div class="review-kv"><strong>治疗用药</strong>${escapeHtml(drugsList)}</div>
@@ -1819,7 +1815,12 @@ function renderGameHUD() {
     ${p.options.exam.some(e => Number.isFinite(e.dueAt)) ? '<div class="info-block"><h4>待回报检查</h4>' + p.options.exam.filter(e => Number.isFinite(e.dueAt)).sort((a,b) => a.dueAt - b.dueAt).map(e => '<p>· ' + escapeHtml(e.displayName) + ' · 预计 ' + formatTime(e.dueAt) + '</p>').join('') + '</div>' : ''}
     ${p.examsDone.length>0?'<div class="info-block" id="patientExamResults"><h4>检查结果</h4>' + p.examsDone.map(e=>'<p>· '+escapeHtml(e.displayName)+'：'+escapeHtml(e.result)+(e.observation?'（'+escapeHtml(String(e.observation.value)+' '+(e.observation.unit || ''))+'）':'')+'</p>').join('') + '</div>':''}
     ${p.diagnosisId?'<div class="info-block"><h4>诊断</h4><p>' + escapeHtml(p.caseData.diagnosisOptions.find(d=>d.id===p.diagnosisId)?.label||p.diagnosisId) + (p.diagnosisCorrect===true?'（已确认）':'（有误）') + '</p></div>':''}
-    ${p.outcome ? '<div class="info-block"><h4>治疗反馈</h4><p>' + (p.outcome === 'improved' ? (p.treatedWrongDx ? '好转（诊断未确认/有误，奖励折减）' : (p.treatmentTier === 'secondary' ? '好转（非一线/次选方案，治疗分 -10）' : '好转')) : (p.outcome === 'partial' ? '治疗不完整' : '恶化')) + '</p></div>' : ''}
+    ${(() => {
+        const pending = typeof formatPendingOrderNote === 'function' ? formatPendingOrderNote(p) : '';
+        const fb = typeof formatTreatmentFeedback === 'function' ? formatTreatmentFeedback(p) : '';
+        return (pending ? '<div class="info-block" style="border-left:3px solid var(--warn,#d97706);padding-left:8px;"><h4>待结算医嘱</h4><p>' + escapeHtml(pending) + '</p></div>' : '')
+            + (fb ? '<div class="info-block"><h4>治疗反馈</h4><p>' + escapeHtml(fb) + '</p></div>' : '');
+    })()}
     ${surgeryHistoryHtml}
     <div class="complexity-display">复杂度 ${p.complexity}</div>
     ${criticalCountdownHtml}

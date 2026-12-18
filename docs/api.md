@@ -3,7 +3,7 @@
 页面统一调用 `window.__TAURI__.core.invoke('action', {a})`，例如开始普通精神科闯关。
 
 ```js
-const a = {kind:'start',mode:'campaign',department:'psychiatry',difficulty:'normal',level:1}
+const a = {kind:'start',mode:'campaign',department:'psychiatry',difficulty:'normal',level:1} // easy | normal | hard | hell
 const state = await window.__TAURI__.core.invoke('action', {a})
 ```
 

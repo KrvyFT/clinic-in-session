@@ -25,7 +25,7 @@ function insightBlock(p) {
         ${pixel('lamp')} ${active ? '使用洞察' : '已洞察'} · Lv.${level}</button>` : '';
     return `<div class="info-block patient-record">
         <div class="record-heading"><h4>病历</h4>${action}</div>
-        <p class="record-text">${escapeHtml(chartText(p,p.caseData.medicalRecord))}</p>
+        <p class="record-text">${escapeHtml(chartText(p, typeof syncLeadingAge === 'function' ? syncLeadingAge(p.caseData.medicalRecord, p.age) : p.caseData.medicalRecord))}</p>
         ${p.insight ? `<div class="insight-notes">
           <strong>洞察 · 原病历摘录</strong>
           ${clues.map(item => `<p>${escapeHtml(item.displayName)} · ${escapeHtml(item.result)}</p>`).join('') ||

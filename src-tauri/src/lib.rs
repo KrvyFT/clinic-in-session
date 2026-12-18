@@ -92,6 +92,12 @@ struct Patient {
     correct: Option<bool>,
     drugs: Vec<String>,
     devices: Vec<String>,
+    #[serde(default)]
+    settled_drugs: Vec<String>,
+    #[serde(default)]
+    settled_devices: Vec<String>,
+    #[serde(default)]
+    settled_score: i32,
     outcome: String,
     #[serde(default)]
     treatment_tier: String,
@@ -152,6 +158,8 @@ pub struct Game {
     unlocked: i32,
     #[serde(default)]
     endless_best: i32,
+    #[serde(default)]
+    recent_cases: Vec<usize>,
     collection: Vec<usize>,
     #[serde(default)]
     variants: std::collections::BTreeMap<usize, Vec<String>>,
@@ -193,6 +201,7 @@ impl Default for Game {
             progress: Default::default(),
             unlocked: 1,
             endless_best: 0,
+            recent_cases: Default::default(),
             collection: Default::default(),
             variants: Default::default(),
             settings: json!({"hintsEnabled":false,"abbrevTipsEnabled":true,"sfx":true,"sfxVolume":80,"music":true,"musicVolume":70,"lastMusicVolume":70,"masterVolume":100,"windowMode":"windowed","resolution":"1280x850","language":"zh-CN","reduceMotion":false,"notifAutoDismissSec":8,"fontScale":100,"keepUnreadInStack":false,"tutorialPromptSeen":false}),
@@ -253,9 +262,28 @@ impl Game {
     fn easy(&self) -> bool {
         self.difficulty == "easy"
     }
+    fn difficulty_percent(&self) -> i32 {
+        match self.difficulty.as_str() {
+            "easy" => 80,
+            "hard" => 110,
+            "hell" => 125,
+            _ => 100,
+        }
+    }
+    // None means the shift admits critical cases without a concurrent count limit.
+    fn critical_capacity(&self) -> Option<usize> {
+        if !self.critical_enabled || self.easy() {
+            return Some(0);
+        }
+        match self.difficulty.as_str() {
+            "hell" => None,
+            "hard" => Some(2),
+            _ => Some(1),
+        }
+    }
     fn minutes(&self, base: i32) -> i32 {
-        // 整数上取整到 5 分钟，避免浮点边界产生额外耗时
-        (base * if self.easy() { 4 } else { 5 } + 24) / 25 * 5
+        // 整数上取整到 5 分钟，避免浮点边界产生额外耗时。
+        (base * self.difficulty_percent() + 499) / 500 * 5
     }
 }
 impl Game {
@@ -267,7 +295,10 @@ impl Game {
         };
         valid_level
             && self.department == "psychiatry"
-            && matches!(self.difficulty.as_str(), "easy" | "normal")
+            && matches!(
+                self.difficulty.as_str(),
+                "easy" | "normal" | "hard" | "hell"
+            )
             && (1..=8).contains(&self.unlocked)
     }
     pub fn settings(&self) -> &V {
@@ -296,7 +327,7 @@ impl Game {
             }
         }
         // 旧版可能保存了强制双危重开局。保留患者、医嘱和进度，只撤销超出限制的危重状态。
-        let mut available = !g.easy() && g.critical_enabled;
+        let mut available = g.critical_capacity();
         for patient in &mut g.patients {
             if patient.status == "examining" && patient.pending_exams.is_empty() {
                 patient.status = "waiting".into();
@@ -307,11 +338,14 @@ impl Game {
             if patient.critical
                 && matches!(patient.status.as_str(), "active" | "waiting" | "examining")
             {
-                if !available {
-                    patient.critical = false;
-                    patient.countdown = 0;
+                if let Some(remaining) = &mut available {
+                    if *remaining == 0 {
+                        patient.critical = false;
+                        patient.countdown = 0;
+                    } else {
+                        *remaining -= 1;
+                    }
                 }
-                available = false;
             }
         }
         g.check_stress();
@@ -372,9 +406,12 @@ impl Game {
                 };
                 if !valid_level
                     || a["department"] != "psychiatry"
-                    || !matches!(a["difficulty"].as_str(), Some("normal" | "easy"))
+                    || !matches!(
+                        a["difficulty"].as_str(),
+                        Some("easy" | "normal" | "hard" | "hell")
+                    )
                 {
-                    return Err("试玩版仅开放精神科的简单和普通难度".into());
+                    return Err("试玩版仅开放精神科，且需要有效的难度、模式和班次".into());
                 }
                 self.mode = mode.into();
                 self.difficulty = a["difficulty"].as_str().unwrap().into();

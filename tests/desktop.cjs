@@ -35,7 +35,12 @@ const workup=require('../database/psychiatry/exams.json').resultsByCase;
  await page.keyboard.press('ArrowUp');
  await page.keyboard.press('Enter');
  await page.waitForSelector('[data-diff]');
- assert.equal(await page.locator('[data-diff]:disabled').count(),2);
+ assert.equal(await page.locator('[data-diff]:enabled').count(),4);
+ for (const difficulty of ['hard','hell']) {
+   const option=page.locator('[data-diff="'+difficulty+'"]');
+   await option.click();
+   assert(await option.evaluate(button=>button.classList.contains('selected')));
+ }
  await shot('difficulty');
  await click('[data-diff=easy]');
  await click('#btnDiffNext');
@@ -230,6 +235,60 @@ const workup=require('../database/psychiatry/exams.json').resultsByCase;
  await page.waitForSelector('#btnRetry');
  assert.match(await page.textContent('.game-over-panel'),/压力达到 100/);
  await shot('stress-failure');
+ // A wrong diagnosis shows the actual answer in the discharge notice and handoff review.
+ await page.evaluate(async ()=>{
+   const state=await window.rust({kind:'start',department:'psychiatry',difficulty:'normal',mode:'campaign',level:1});
+   const {cases,options,checks,departments,drugs,devices,surgeries,abbreviations,...save}=state;
+   resetPanels();
+   save.notices=[];
+   save.patients=[{...save.patients[0],case:0,slot:'op-01',critical:false,status:'active'}];
+   await dispatch({kind:'test_restore',save});
+   selectPatient('0');
+ });
+ const [wrongId,wrongLabel,answer]=await page.evaluate(()=>{
+   const c=getSelectedPatient().caseData;
+   const wrong=c.diagnosisOptions.find(d=>d.id==='hyperthyroid');
+   return [wrong.id,wrong.label,c.diagnosisOptions.find(d=>d.id===c.correctDiagnosisId).label];
+ });
+ await click('#btnDiag');
+ await click('[data-diag-id="'+wrongId+'"]');
+ await click('#diagConfirm');
+ await page.waitForFunction(()=>getSelectedPatient()?.diagnosisCorrect===false);
+ assert.equal(await page.getByText('正确诊断',{exact:true}).count(),0);
+ await click('#btnFinishDiagnosis');
+ await click('[data-notif-type=finish_diag]');
+ const checkDxAnswer=async selector=>{
+   const panel=page.locator(selector);
+   assert.match(await panel.getByText('你的诊断',{exact:true}).locator('..').textContent(),new RegExp(wrongLabel));
+   assert.equal(await panel.getByText('正确诊断',{exact:true}).locator('..').textContent(),'正确诊断'+answer);
+ };
+ await checkDxAnswer('.modal-body');
+ await click('#completenessDetailClose');
+ await click('#btnMenuLeave');
+ await page.getByText('提前离岗',{exact:true}).click();
+ await click('#btnShiftReview');
+ await checkDxAnswer('.review-detail');
+ await click('#btnReviewBack');
+ for (const difficulty of ['hard','hell']) {
+   await click('#btnSettleMenu');
+   await click('#btnEndless');
+   await click('[data-diff="'+difficulty+'"]');
+   await click('#btnDiffNext');
+   await click('[data-dept=psychiatry]');
+   await click('#btnDeptNext');
+   if(await page.locator('#btnTutorialDecline').isVisible()) await click('#btnTutorialDecline');
+   await click('#btnStartShift');
+   await page.waitForSelector('#loadingOverlay',{state:'hidden'});
+   await page.waitForFunction(level=>snapshot.phase==='game' && snapshot.difficulty===level,difficulty);
+   assert.equal(await page.locator('.slot-cell:not(.empty-slot)').count(),3);
+   await click('.slot-cell:not(.empty-slot)');
+   await click('#btnDiag');
+   assert.equal(await page.locator('.diag-option').count(),5);
+   await page.keyboard.press('Escape');
+   await click('#btnMenuLeave');
+   await page.getByText('提前离岗',{exact:true}).click();
+   await page.waitForSelector('#btnSettleMenu');
+ }
  assert.deepEqual(errors,[]);
  console.log('PASS desktop UI + Rust engine');
  }catch(e){console.error((await page.locator('body').innerText()).slice(-600));await shot('failure');throw e}
