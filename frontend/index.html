@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#E8F7F9">
     <title>接诊中 · 精神科试玩版</title>
+    <link rel="preload" as="image" href="loading-corridor.png">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="game-ui.css">
 </head>
@@ -14,6 +15,22 @@
     </div>
     <div id="modalContainer"></div>
     <div id="abbrevPopoverContainer"></div>
+    <div class="loading-overlay is-active" id="loadingOverlay" role="status" aria-live="polite" aria-label="正在加载">
+        <div class="loading-brand">
+            <span class="loading-brand-title" id="loadingBrandTitle">接诊中</span>
+            <span class="loading-brand-sub">Clinic in Session</span>
+        </div>
+        <div class="loading-footer">
+            <div class="loading-meta">
+                <span class="loading-text" id="loadingText">正在进入医院…</span>
+                <span class="loading-pct" id="loadingPct">20%</span>
+            </div>
+            <div class="loading-track" aria-hidden="true">
+                <div class="loading-fill" id="loadingFill"></div>
+            </div>
+        </div>
+    </div>
+    <script src="i18n.js"></script>
     <script src="presentation.js"></script>
     <script src="audio.js"></script>
     <script src="notifications.js"></script>

@@ -3007,7 +3007,7 @@
     "initialComplexity": -45,
     "initialFace": "F2",
     "chiefComplaint": "「一到人多的地方就心慌、胸闷、紧张，还出汗，严重时觉得快要死了。」",
-    "medicalRecord": "32岁女性，进入人群或开阔场所即出现心慌、胸闷、紧张、多汗及濒死感，拟诊广场恐惧症。",
+    "medicalRecord": "32岁女性，进入人群或开阔场所即出现心慌、胸闷、紧张、多汗及濒死感。",
     "patientStatement": "「我一到人多的地方就心慌、胸闷、紧张，浑身出汗、烦躁，严重的时候觉得自己要死了，都不敢出门。」",
     "physicalExam": "神志清，生命体征平稳；双肺呼吸音清，心率 92 次/分，律齐，未见明显阳性体征。",
     "faceProgression": [
@@ -3160,7 +3160,7 @@
     "initialComplexity": -35,
     "initialFace": "F2",
     "chiefComplaint": "「在公交车上突然胸闷、喘不上气，感觉自己要死了，害怕得控制不住。」",
-    "medicalRecord": "中年女性，公交车上突发心前区发闷、呼吸困难、出汗、濒死感及强烈恐惧，约半小时自行缓解，查体正常，考虑惊恐发作。",
+    "medicalRecord": "中年女性，公交车上突发心前区发闷、呼吸困难、出汗、濒死感及强烈恐惧，约半小时自行缓解，查体正常。",
     "patientStatement": "「在公交车上突然胸闷、喘不上气，感觉自己要死了，害怕得控制不住。」",
     "physicalExam": "T 36.4℃，P 98次/分，R 22次/分，BP 128/78 mmHg。神清，双肺呼吸音清，心率98次/分，律齐，未闻及杂音；腹软，神经系统查体未见定位体征。",
     "faceProgression": [
@@ -3475,7 +3475,7 @@
     "initialComplexity": -55,
     "initialFace": "F4",
     "chiefComplaint": "「同学们都在议论我、看不起我，我总觉得有人要害我，不敢出门。」",
-    "medicalRecord": "19岁男学生，渐渐变得孤僻、成绩下降，出现关系妄想、被害妄想和社交退缩，拟诊精神分裂症。",
+    "medicalRecord": "19岁男学生，渐渐变得孤僻、成绩下降，出现关系妄想、被害妄想和社交退缩。",
     "patientStatement": "「同学们都在议论我、看不起我，我总觉得有人要害我，不敢出门。」",
     "physicalExam": "T 36.6℃ P 78 次/分 R 18 次/分 BP 118/74 mmHg。神清，营养可，心肺腹查体未见明显异常，神经系统查体未见局灶体征。",
     "faceProgression": [
@@ -6769,7 +6769,7 @@
     "initialComplexity": -55,
     "initialFace": "F3",
     "chiefComplaint": "「做完手术以后总担心得了不治之症，心慌、喘不上气，晚上也睡不着。」",
-    "medicalRecord": "40岁女性，不孕且术后阴道流血后出现持续紧张、心悸、气促、失眠，伴濒死感及自杀企图，考虑广泛性焦虑障碍。",
+    "medicalRecord": "40岁女性，不孕且术后阴道流血后出现持续紧张、心悸、气促、失眠，伴濒死感及自杀企图。",
     "patientStatement": "「做完手术以后总担心得了不治之症，心慌、喘不上气，晚上也睡不着。」",
     "physicalExam": "神清，语速快，焦虑面容；P 96 次/分 R 22 次/分 BP 130/80 mmHg；心肺听诊未见明显异常，双手轻度震颤。",
     "faceProgression": [
@@ -6923,7 +6923,7 @@
     "initialComplexity": -35,
     "initialFace": "F2",
     "chiefComplaint": "「孩子总是一个人重复做同样的动作，不太跟小朋友交流。」",
-    "medicalRecord": "7岁男童，行为刻板重复、社交交流障碍、智力评估低下，语言发育基本正常；脑电图、甲功及头颅MRI未见明显异常，考虑阿斯伯格综合征。",
+    "medicalRecord": "7岁男童，行为刻板重复、社交交流障碍、智力评估低下，语言发育基本正常。",
     "patientStatement": "「孩子总是一个人重复做同样的动作，不太跟小朋友交流。」",
     "physicalExam": "T 36.6℃，P 90 次/分，R 20 次/分，BP 100/65 mmHg；神志清，营养发育可，心、肺、腹未见异常，四肢活动正常，神经系统查体未见定位体征。",
     "faceProgression": [
@@ -7049,7 +7049,7 @@
     "initialComplexity": -32,
     "initialFace": "F2",
     "chiefComplaint": "「心慌、睡不着好多年了，脾气也越来越急。」",
-    "medicalRecord": "42岁女性，心悸、失眠多年伴脾气急躁，无突眼及甲状腺肿大，甲状腺摄碘率3h 20%、24h 45%，考虑神经官能症。",
+    "medicalRecord": "42岁女性，心悸、失眠多年伴脾气急躁，无突眼及甲状腺肿大。",
     "patientStatement": "「心慌、睡不着好多年了，脾气也越来越急。」",
     "physicalExam": "BP 118/76 mmHg，HR 92 次/分；无突眼，甲状腺不大，未闻血管杂音；双肺清，心音有力，未闻杂音。",
     "faceProgression": [
@@ -7748,7 +7748,7 @@
     "initialComplexity": -75,
     "initialFace": "F3",
     "chiefComplaint": "「近两个月高兴不起来，总觉得自己对不起家里人，不想活了。」",
-    "medicalRecord": "36 岁女性，持续情绪低落、自责自罪 2 月，伴食欲减退、体重下降 3kg、早醒及自杀未遂史，并有疑病观念，考虑重度抑郁发作伴精神病性症状。",
+    "medicalRecord": "36岁女性，持续情绪低落、自责自罪2月，伴食欲减退、体重下降3kg、早醒及自杀未遂史，并有疑病观念。",
     "patientStatement": "「近两个月什么都高兴不起来，心里难受，觉得自己犯了大错该受罚，对不起家里人，不想活了，晚上也睡不着。」",
     "physicalExam": "T 36.5℃ P 78 次/分 R 18 次/分 BP 118/72 mmHg。神志清楚，形体消瘦，心肺腹查体未见异常。",
     "faceProgression": [
@@ -8962,7 +8962,7 @@
     "initialComplexity": -45,
     "initialFace": "F3",
     "chiefComplaint": "「离婚后情绪低落，最近一周突然话多、精力特别旺盛。」",
-    "medicalRecord": "26岁女性，离婚后情绪低落、疑心同事议论、失眠，近1周转为话多、自我感觉良好、精力充沛，考虑双相障碍躁狂发作。",
+    "medicalRecord": "26岁女性，离婚后情绪低落、疑心同事议论、失眠，近1周转为话多、自我感觉良好、精力充沛。",
     "patientStatement": "「离婚后我一直情绪低落，还老觉得同事在议论我，最近一周突然话特别多、自我感觉特别好，精力也用不完。」",
     "physicalExam": "神志清，查体合作，生命体征平稳；接触主动，语速增快，情感高涨，言语增多，存在关系观念。",
     "faceProgression": [
@@ -9112,7 +9112,7 @@
     "initialComplexity": -48,
     "initialFace": "F3",
     "chiefComplaint": "「我肚子里总有个男的声音说话，我做什么他都说我懒、说我做得烂。」",
-    "medicalRecord": "19岁女性，分裂样精神病，自诉腹中常闻一男子评价性言语，声音似来自体内而非外界，考虑假性幻觉。",
+    "medicalRecord": "19岁女性，自诉腹中常闻一男子评价性言语，声音似来自体内而非外界。",
     "patientStatement": "「我肚子里总有个男的声音说话，我做什么他都说我懒、说我做得烂。」",
     "physicalExam": "神志清，接触被动，心肺腹查体未见明显异常，神经系统查体未见定位体征。",
     "faceProgression": [
@@ -10104,7 +10104,7 @@
     "initialComplexity": -40,
     "initialFace": "F3",
     "chiefComplaint": "「最近不爱说话、不出门，手还一直抖。」",
-    "medicalRecord": "24岁男性精神分裂症，服氯丙嗪后阳性症状消失，现出现行为退缩、寡言少语、情感淡漠及手指震颤。",
+    "medicalRecord": "24岁男性，既往有精神病性发作史，服氯丙嗪后幻觉妄想等阳性症状消失，现出现行为退缩、寡言少语、情感淡漠及手指震颤。",
     "patientStatement": "「最近不爱说话、不出门，手还一直抖。」",
     "physicalExam": "神清，接触被动，言语减少，情感淡漠；双手可见细震颤，四肢肌张力稍增高。",
     "faceProgression": [
@@ -11207,7 +11207,7 @@
     "initialComplexity": -60,
     "initialFace": "F3",
     "chiefComplaint": "「我情绪低落，对不起领导，占了公家便宜，还想过自杀。」",
-    "medicalRecord": "42岁男性，情绪低落、自责自罪，自称对不起领导、占公家便宜并要求受法律处分，伴自杀未遂，精神检查见罪恶妄想。",
+    "medicalRecord": "42岁男性，情绪低落、自责自罪，自称对不起领导、占公家便宜并要求受法律处分，伴自杀未遂。",
     "patientStatement": "「我情绪很低落，觉得自己对不起领导，占了公家的便宜，应该受法律处分，不想活了。」",
     "physicalExam": "T 36.5℃ P 80次/分 R 18次/分 BP 120/80 mmHg；神志清楚，查体未见明显异常。",
     "faceProgression": [
@@ -11605,7 +11605,7 @@
     "initialComplexity": -35,
     "initialFace": "F2",
     "chiefComplaint": "「我老是紧张不安、胡思乱想，晚上睡不着，还一阵阵心慌、胸闷、头晕。」",
-    "medicalRecord": "患者48岁，女性；紧张不安、多虑、失眠、头晕、心悸胸闷、注意力不集中，头颅MRI未见异常，考虑广泛性焦虑障碍。",
+    "medicalRecord": "患者48岁，女性；紧张不安、多虑、失眠、头晕、心悸胸闷、注意力不集中。",
     "patientStatement": "「我老是紧张不安、胡思乱想，晚上睡不着，还一阵阵心慌、胸闷、头晕。」",
     "physicalExam": "神清，情绪紧张，生命体征平稳，心肺腹查体未见明显异常，四肢肌力正常。",
     "faceProgression": [
@@ -11903,7 +11903,7 @@
     "initialComplexity": -42,
     "initialFace": "F2",
     "chiefComplaint": "「这两年总觉得口渴，一天要喝好多水。」",
-    "medicalRecord": "30岁女性，烦渴多饮2年，日饮水1.5~15 L，夜间较少；禁水试验后尿比重达1.018，垂体CT未见异常，考虑心理性多饮。",
+    "medicalRecord": "30岁女性，烦渴多饮2年，日饮水1.5~15 L，夜间较少。",
     "patientStatement": "「这两年总觉得口渴，一天要喝好多水。」",
     "physicalExam": "生命体征平稳，神志清，无脱水貌，心肺腹未见异常，神经系统查体阴性。",
     "faceProgression": [
@@ -12045,7 +12045,7 @@
     "initialComplexity": -30,
     "initialFace": "F3",
     "chiefComplaint": "「刚才吃饭吵了一架，突然就喘不上气，越喘越急。」",
-    "medicalRecord": "32岁女性，争吵后突发呼吸困难，呼吸浅表达80次/分，双肺无啰音；血气示呼吸性碱中毒，器质性检查阴性，考虑转换障碍（癔症）。",
+    "medicalRecord": "32岁女性，争吵后突发呼吸困难，呼吸浅快80次/分，双肺无啰音。",
     "patientStatement": "「刚才吃饭吵了一架，突然就喘不上气，越喘越急。」",
     "physicalExam": "神志清，紧张焦虑；呼吸浅表频速，双肺呼吸音清、无啰音，心律齐，SpO2 99%。",
     "faceProgression": [
@@ -12336,7 +12336,7 @@
     "initialComplexity": -70,
     "initialFace": "F4",
     "chiefComplaint": "「我听得到这些声音，觉得我的想法被别人知道了。」",
-    "medicalRecord": "既诊断分裂情感性障碍，5年内住院3次，各次同时出现躁狂及精神病性症状；思维奔逸、夸大及被控制妄想、有思维被广播体验；持续听幻觉，内容与情绪无关；活动增多、睡眠需要下降；入院后攻击旁人并有自伤行为；明显易激怒。",
+    "medicalRecord": "5年内住院3次，各次同时出现躁狂及精神病性症状；思维奔逸、夸大及被控制妄想、有思维被广播体验；持续听幻觉，内容与情绪无关；活动增多、睡眠需要下降；入院后攻击旁人并有自伤行为；明显易激怒。",
     "patientStatement": "「我听得到这些声音，觉得我的想法被别人知道了。」",
     "physicalExam": "躯体查体未提供。",
     "faceProgression": [
@@ -12435,7 +12435,7 @@
     "formalChart": {
       "demographics": "男性，35岁",
       "chiefComplaintFormal": "活动显著增多伴持续幻听",
-      "presentIllness": "既诊断分裂情感性障碍，5年内住院3次，各次同时出现躁狂及精神病性症状；思维奔逸、夸大及被控制妄想、有思维被广播体验；持续听幻觉，内容与情绪无关；活动增多、睡眠需要下降；入院后攻击旁人并有自伤行为；明显易激怒。",
+      "presentIllness": "5年内住院3次，各次同时出现躁狂及精神病性症状；思维奔逸、夸大及被控制妄想、有思维被广播体验；持续听幻觉，内容与情绪无关；活动增多、睡眠需要下降；入院后攻击旁人并有自伤行为；明显易激怒。",
       "pastHistory": "既诊断分裂情感性障碍，5年内住院3次，各次同时出现躁狂及精神病性症状",
       "allergyHistory": "未提供",
       "personalHistory": "未提供",
@@ -12749,7 +12749,7 @@
     "initialComplexity": -30,
     "initialFace": "F1",
     "chiefComplaint": "「做数学题总忍不住反复核对答案，明知没必要却停不下来。」",
-    "medicalRecord": "19岁女性学生，近1年反复思考、核对答案，明知不对但无法控制，符合强迫检查。",
+    "medicalRecord": "19岁女性学生，近1年反复思考、核对答案，明知不对但无法控制。",
     "patientStatement": "「做数学题总忍不住反复核对答案，明知没必要却停不下来。」",
     "physicalExam": "神志清楚，一般情况可，心肺腹查体未见明显异常。",
     "faceProgression": [
@@ -13017,7 +13017,7 @@
     "initialComplexity": -30,
     "initialFace": "F2",
     "chiefComplaint": "「最近老觉得没力气、头晕，胸口发闷，心慌，晚上也睡不好。」",
-    "medicalRecord": "45岁女性，G4P2，绝育术后1年，自觉乏力、头晕、胸闷、心悸、失眠；血压130/90mmHg，心率88次/分，律齐，血常规未见异常，考虑神经官能症。",
+    "medicalRecord": "45岁女性，G4P2，绝育术后1年，自觉乏力、头晕、胸闷、心悸、失眠；血压130/90mmHg，心率88次/分，律齐。",
     "patientStatement": "「最近老觉得没力气、头晕，胸口发闷，心慌，晚上也睡不好。」",
     "physicalExam": "血压 130/90mmHg，心率 88 次/分，律齐，各瓣膜听诊区未闻及杂音；双肺呼吸音清，腹软，无压痛。",
     "faceProgression": [
@@ -13775,7 +13775,7 @@
     "initialComplexity": -35,
     "initialFace": "F3",
     "chiefComplaint": "「总觉得胸口和肚子里有股气在游走，难受了三年。」",
-    "medicalRecord": "45岁女性，3年来反复胸腹部不适、自觉体内有“气”游走，疑冠心病及胃癌，心电图及胃镜检查均正常，考虑内感不适/躯体形式障碍。",
+    "medicalRecord": "45岁女性，3年来反复胸腹部不适、自觉体内有“气”游走，疑冠心病及胃癌。",
     "patientStatement": "「总觉得胸口和肚子里有股气在游走，难受了三年，心电图胃镜都查了没事。」",
     "physicalExam": "神清，心肺听诊未见明显异常，腹软，无压痛及反跳痛，神经系统查体未见定位体征。",
     "faceProgression": [
@@ -15319,7 +15319,7 @@
     "initialComplexity": -40,
     "initialFace": "F2",
     "chiefComplaint": "「从小就想当女孩，讨厌自己是男的，喜欢男生，想变性后结婚。」",
-    "medicalRecord": "21岁男性，自幼衣着言行女性化，爱恋男性，厌恶自身生理性别并有强烈变性愿望，伴明显痛苦，无幻觉妄想，符合性别不安。",
+    "medicalRecord": "21岁男性，自幼衣着言行女性化，爱恋男性，厌恶自身生理性别并有强烈变性愿望，伴明显痛苦，无幻觉妄想。",
     "patientStatement": "「从小就想当女孩，讨厌自己是男的，喜欢男生，想变性后结婚。」",
     "physicalExam": "神清，接触合作，衣着女性化，情绪痛苦，言语切题，未引出幻觉、妄想；生命体征平稳，躯体检查未见异常。",
     "faceProgression": [

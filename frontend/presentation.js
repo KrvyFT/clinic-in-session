@@ -272,6 +272,7 @@ function openCompletenessDetailModal(report) {
                     <div class="completeness-impact">完整性奖惩 · 当班 ${ratingSign}${report.ratingDelta} / 基础分 ${scoreSign}${report.scoreDelta}</div>
                 </div>
             </div>
+            ${report.repeatFinish ? '<p class="doctor-note" style="margin:6px 0 8px;">返院重结：仅更新评分，经济与压力不重复计入。</p>' : ''}
             ${renderDischargeReceipt(report.receipt, report)}
             <div class="completeness-list">${breakdownHtml}</div>
             ${penaltiesHtml}
@@ -348,7 +349,6 @@ function renderPatientChart(p, body, type = p.slotKey?.startsWith('wd-') ? 'admi
     ];
     const admissionExam = [['specialtyExam', '专科情况']];
     const ending = [
-        ['auxExamsOnArrival', '辅助检查'],
         ['preArrivalImpression', '初步诊断（接诊前印象）'],
         ['arrivalPlanNote', '处理意见'],
         ['recordSignedBy', '医师签名']

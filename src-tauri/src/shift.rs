@@ -36,8 +36,14 @@ impl Game {
             (480, 1020)
         };
         self.stats = Stats::default();
-        self.doctor = doctor::Doctor::default();
+        // 按 1 周 = 7 班（第 1、8 班开始）重置医生四项数值；过劳失败后重试也重置以避免死循环。
+        if self.level <= 1 || (self.level - 1) % 7 == 0 || self.doctor.exhausted() {
+            self.doctor = doctor::Doctor::default();
+        } else {
+            self.doctor.clear_ledger();
+        }
         self.rating = 100;
+        self.rating_clamp_offset = 0;
         self.score = 0;
         self.stars = 0;
         self.overtime = false;
@@ -45,6 +51,8 @@ impl Game {
         self.exam_overtime = false;
         self.early = false;
         self.notices.clear();
+        self.notice_log.clear();
+        self.next_notice_id = 0;
         self.patients.clear();
         // 每班只抽一次，读档或频繁操作不会提高危重概率。
         self.critical_enabled = !self.easy() && rand::thread_rng().gen_bool(0.15);
@@ -128,22 +136,39 @@ impl Game {
             },
             ..Patient::default()
         };
-        self.place(p, self.night() || critical || needs_admission, self.night());
+        self.place(p, false, false);
     }
 
     fn place(&mut self, mut p: Patient, ward: bool, fallback: bool) {
         p.slot = self.free_slot(ward, fallback).unwrap_or_default();
         let waiting = p.slot.is_empty();
         p.status = if waiting { "waiting" } else { "active" }.into();
-        let title = p.data()["title"].as_str().unwrap_or_default();
-        self.notify(format!(
-            "{} · {}{}{}",
-            p.name,
-            title,
+        let chief = p.data()["chiefComplaint"]
+            .as_str()
+            .unwrap_or("")
+            .trim()
+            .trim_matches(&['「', '」'][..]);
+        let preview: String = if chief.chars().count() > 20 {
+            format!("{}…", chief.chars().take(20).collect::<String>())
+        } else if !chief.is_empty() {
+            chief.to_owned()
+        } else {
+            "待接诊".into()
+        };
+        let is_followup = p.name.contains("（复诊）");
+        let text = format!(
+            "{}{}{}",
+            preview,
             if p.variant > 0 { "（变体）" } else { "" },
             if waiting { "（候诊）" } else { "" }
-        ));
+        );
         self.patients.push(p);
+        let idx = self.patients.len() - 1;
+        self.emit(
+            if is_followup { "followup" } else { "admit" },
+            Some(idx),
+            text,
+        );
     }
 
     pub(crate) fn free_slot(&self, prefer_ward: bool, fallback: bool) -> Option<String> {
@@ -155,12 +180,12 @@ impl Game {
                     .any(|p| p.status == "active" && p.slot == *key)
             })
         };
-        let op = || available("op", if self.night() { 2 } else { 6 });
+        let op = || available("op", if self.night() { 4 } else { 9 });
         let wd = || available("wd", 6);
         if prefer_ward {
             wd().or_else(|| if fallback { op() } else { None })
         } else {
-            op().or_else(wd)
+            op()
         }
     }
 
@@ -172,29 +197,54 @@ impl Game {
             .enumerate()
             .filter(|(_, p)| p.status == "waiting" && (!self.exam_overtime || p.exam_followthrough))
             .map(|(i, p)| {
-                let ward = p.critical
-                    || if p.exam_returning {
-                        p.exam_from_ward
-                    } else {
-                        p.needs_admission
-                    };
+                let ward = if p.exam_returning {
+                    p.exam_from_ward || p.critical || p.needs_admission
+                } else {
+                    false
+                };
                 (!p.exam_returning, p.spawn, i, ward)
             })
             .collect();
         queue.sort_unstable();
         for (_, _, i, ward) in queue {
-            if let Some(slot) = self.free_slot(ward, false) {
+            let from_op_exam = self.patients[i].exam_returning && !self.patients[i].exam_from_ward;
+            if let Some(slot) = self.free_slot(ward, from_op_exam) {
                 let p = &mut self.patients[i];
+                let to_ward = slot.starts_with("wd-");
+                let escalated = from_op_exam && to_ward;
                 p.slot = slot;
                 p.status = "active".into();
-                let event = if p.exam_returning {
-                    "检查完成，已返回续诊"
+                if escalated {
+                    p.admitted = true;
+                }
+                let boosted = escalated && p.critical && !p.stabilized && p.countdown > 0;
+                if boosted {
+                    p.countdown += 120;
+                }
+                let done = std::mem::take(&mut p.exam_batch_done);
+                let prefix = if done.is_empty() {
+                    String::new()
                 } else {
-                    "已入格"
+                    format!("检查结果已回报：{}，", done.join("、"))
+                };
+                let notice = if escalated {
+                    Some((
+                        "admit",
+                        if boosted {
+                            format!("{prefix}已转入病房续诊（存活倒计时 +2 小时）")
+                        } else {
+                            format!("{prefix}已转入病房续诊")
+                        },
+                    ))
+                } else if p.exam_returning {
+                    (!done.is_empty()).then(|| ("lab", format!("{prefix}已返回续诊")))
+                } else {
+                    Some(("admit", "已入格".into()))
                 };
                 p.exam_returning = false;
-                let message = format!("{} {event}", p.name);
-                self.notify(message);
+                if let Some((kind, event)) = notice {
+                    self.emit(kind, Some(i), event);
+                }
             }
         }
     }
@@ -302,7 +352,7 @@ impl Game {
             countdown: if critical { self.death_limit() } else { 0 },
             ..Patient::default()
         };
-        self.place(visit, ward, false);
+        self.place(visit, false, false);
     }
 
     pub(crate) fn tick_discharged(&mut self, i: usize, delta: i32) {
@@ -355,10 +405,10 @@ impl Game {
         p.deterioration = if p.critical { 35. } else { 45. };
         self.stats.returns += 1;
         let message = format!(
-            "{} 病情恶化返院 · 基础分 -50（复杂度 {} → {}）",
-            p.name, base, p.complexity
+            "病情恶化返院 · 基础分 -50（复杂度 {} → {}）",
+            base, p.complexity
         );
-        self.notify(message);
+        self.emit("return_urgent", Some(i), message);
     }
 
     fn tick_patients(&mut self, delta: i32) {
@@ -399,11 +449,20 @@ impl Game {
                         p.status = "left".into();
                         p.pending_exams.clear();
                         self.stats.left += 1;
-                        messages.push(format!("{} 候诊超时离院", p.name));
+                        messages.push((i, "候诊超时离院".to_owned()));
                     }
                 }
                 "active" | "examining" if p.surgery_until == 0 => {
-                    p.progress(dt, rate, limit, allow_critical, &mut messages);
+                    let mut local = Vec::new();
+                    p.progress(dt, rate, limit, allow_critical, &mut local);
+                    for m in local {
+                        let clean = m
+                            .strip_prefix(&p.name)
+                            .unwrap_or(&m)
+                            .trim_start()
+                            .to_owned();
+                        messages.push((i, clean));
+                    }
                     if p.status == "deceased" {
                         p.pending_exams.clear();
                         self.stats.deaths += 1;
@@ -412,8 +471,8 @@ impl Game {
                 _ => {}
             }
         }
-        for msg in messages {
-            self.notify(msg);
+        for (idx, msg) in messages {
+            self.emit("change", Some(idx), msg);
         }
         if self.stats.deaths >= 2 {
             self.phase = "fail".into();
@@ -532,7 +591,11 @@ impl Game {
             self.overtime = true;
         }
         if !standby {
+            let night_work = self.night() && matches!(activity, doctor::Activity::Work);
             self.doctor.elapse(self.now - old, activity);
+            if night_work {
+                self.doctor.night_fatigue(self.now - old);
+            }
         }
         if self.check_stress() {
             return;
@@ -564,7 +627,8 @@ impl Game {
             - 10 * i32::from(s.unstable_prognosis > 0)
             + (4 * s.consults).min(12)
             + (5 * s.stabilized).min(15)
-            + s.completeness_rating;
+            + s.completeness_rating
+            + self.rating_clamp_offset;
         let (count, total) = self
             .patients
             .iter()
@@ -573,8 +637,10 @@ impl Game {
         if count == 0 {
             return baseline;
         }
-        let occupancy = (count as f64 / if self.night() { 8. } else { 12. }).min(1.);
-        let load = total as f64 / count as f64 * (0.55 + 0.45 * occupancy);
+        let cap = if self.night() { 10. } else { 15. };
+        let occupancy = (count as f64 / cap).min(1.);
+        // 按总容量累计负荷，避免“治好轻症患者出院反而拉低剩余患者均值导致当班扣分”的倒挂。
+        let load = total as f64 / cap;
         // JS Math.round 遇到负半数时向正无穷取整。
         (baseline as f64 + load - (occupancy * 15.).floor() + 0.5).floor() as i32
     }
@@ -589,7 +655,13 @@ impl Game {
     }
 
     pub(crate) fn refresh_rating(&mut self) {
-        self.rating = self.raw_rating().clamp(-100, 100);
+        let raw = self.raw_rating();
+        let clamped = raw.clamp(-100, 100);
+        if raw != clamped {
+            // 丢弃超出 [-100, 100] 的溢出缓冲，使后续加减分立即生效。
+            self.rating_clamp_offset += clamped - raw;
+        }
+        self.rating = clamped;
         self.refresh_score();
     }
 
@@ -638,9 +710,13 @@ impl Game {
         self.phase = "handoff".into();
         self.refresh_score();
         if !early {
-            let best = &mut self.progress[(self.level - 1) as usize];
-            *best = (*best).max(self.stars);
-            self.unlocked = self.unlocked.max((self.level + 1).min(8));
+            if self.mode == "endless" {
+                self.endless_best = self.endless_best.max(self.level);
+            } else if (1..=8).contains(&self.level) {
+                let best = &mut self.progress[(self.level - 1) as usize];
+                *best = (*best).max(self.stars);
+                self.unlocked = self.unlocked.max((self.level + 1).min(8));
+            }
         }
     }
 }
@@ -741,7 +817,7 @@ mod tests {
     #[test]
     fn score_includes_load_surgery_and_return_penalties() {
         let mut g = day();
-        g.spawn(0); // 首例复杂度 -24，日班占用率 1/12。
+        g.spawn(0); // 首例复杂度 -24，日班容量 15（占用率 1/15）。
         g.stats = Stats {
             correct_diagnoses: 1,
             correct_treatments: 1,
@@ -764,11 +840,76 @@ mod tests {
             ..Stats::default()
         };
         g.refresh_rating();
-        assert_eq!((g.rating, g.score, g.stars), (63, 713, 2));
+        assert_eq!((g.rating, g.score, g.stars), (75, 725, 2));
         g.used_hints = true;
         g.difficulty = "easy".into();
         g.finish(true);
-        assert_eq!((g.score, g.stars, g.unlocked), (313, 0, 1));
+        assert_eq!((g.score, g.stars, g.unlocked), (319, 0, 1));
+    }
+
+    #[test]
+    fn discharging_mild_patient_with_good_score_never_lowers_rating() {
+        let mut g = day();
+        g.spawn(0); // 轻症（焦虑）
+        let mild_idx = 0;
+        let severe_idx = 1;
+        // 放入一名高复杂度重症患者，模拟原先“均值负荷倒挂”场景。
+        g.spawn(1);
+        g.patients[mild_idx].complexity = 0;
+        g.patients[severe_idx].complexity = -60;
+        g.refresh_rating();
+
+        // 给轻症患者完成查体、检查、正确诊断与有效治疗后出院。
+        g.apply(&serde_json::json!({"kind":"physical","i":mild_idx}))
+            .unwrap();
+        g.apply(&serde_json::json!({"kind":"exam","i":mild_idx,"choices":["ecg"]}))
+            .unwrap();
+        g.advance(60, true);
+        g.apply(&serde_json::json!({"kind":"diagnosis","i":mild_idx,"choices":["anxiety"]}))
+            .unwrap();
+        g.apply(
+            &serde_json::json!({"kind":"drug","i":mild_idx,"choices":["sertraline","lorazepam"]}),
+        )
+        .unwrap();
+        g.apply(&serde_json::json!({"kind":"device","i":mild_idx,"choices":["bp_monitor"]}))
+            .unwrap();
+        let before = g.rating;
+        g.apply(&serde_json::json!({"kind":"discharge","i":mild_idx}))
+            .unwrap();
+        let receipt = &g.patients[mild_idx].report["receipt"];
+        let total = g.patients[mild_idx].report["totalScore"].as_i64().unwrap();
+        assert!(total >= 75, "expected good score, got {total}");
+        assert!(
+            receipt["loadDelta"].as_i64().unwrap() >= 0,
+            "discharging mild patient should not worsen load: {receipt}"
+        );
+        assert!(
+            receipt["ratingNet"].as_i64().unwrap() > 0 && g.rating > before,
+            "good discharge should increase shift rating: before={before}, after={}, receipt={receipt}",
+            g.rating
+        );
+    }
+
+    #[test]
+    fn rating_has_no_overflow_buffer_above_hundred_or_below_minus_hundred() {
+        let mut g = day();
+        g.stats.completeness_rating = 40;
+        g.refresh_rating();
+        assert_eq!(g.rating, 100);
+        assert_eq!(g.raw_rating(), 100);
+        // 扣 10 分后应立刻掉到 90，而不是停留在 100。
+        g.stats.completeness_rating -= 10;
+        g.refresh_rating();
+        assert_eq!(g.rating, 90);
+
+        // 下限同样不保留负向溢出缓冲。
+        g.stats.completeness_rating -= 300;
+        g.refresh_rating();
+        assert_eq!(g.rating, -100);
+        assert_eq!(g.raw_rating(), -100);
+        g.stats.completeness_rating += 8;
+        g.refresh_rating();
+        assert_eq!(g.rating, -92);
     }
 
     #[test]
@@ -895,22 +1036,22 @@ mod tests {
             "baselineSeverityTier":1,"currentSeverityTier":1,
             "shouldDeteriorate":true,"deteriorationRatePerMin":4,
             "returnProbability":0.5,"returnRoll":0.0});
-        for _ in 0..13 {
+        for _ in 0..10 {
             g.spawn(0)
         }
         g.advance(5, false);
-        assert_eq!(g.patients.len(), 14);
+        assert_eq!(g.patients.len(), 11);
         assert_eq!(g.patients[0].status, "waiting");
-        assert_eq!(g.patients[13].status, "waiting");
+        assert_eq!(g.patients[10].status, "waiting");
         let mut g = Game::load(&serde_json::to_string(&g).unwrap()).unwrap();
         g.patients[1].status = "left".into();
         g.advance(5, false);
-        assert_eq!(g.patients[13].slot, "op-01");
+        assert_eq!(g.patients[10].slot, "op-01");
         assert_eq!(g.patients[0].status, "waiting");
         g.patients[2].status = "left".into();
         g.advance(5, false);
         assert_eq!(g.patients[0].slot, "op-02");
-        assert_eq!((g.patients.len(), g.stats.returns), (14, 1));
+        assert_eq!((g.patients.len(), g.stats.returns), (11, 1));
     }
 
     #[test]
@@ -932,31 +1073,34 @@ mod tests {
 
     #[test]
     fn ward_only_queue_and_observation_fallback() {
+        // 白班门诊 9 位：新患者（含危重/需住院）一律先入门诊，满员候诊不溢出病房。
         let mut g = day();
-        for _ in 0..7 {
+        for _ in 0..10 {
             g.spawn(1);
         }
-        assert_eq!(g.patients[6].status, "waiting");
-        assert!(g.free_slot(true, false).is_none());
-        assert_eq!(g.free_slot(true, true).unwrap(), "op-01");
+        assert_eq!(g.patients[8].slot, "op-09");
+        assert_eq!(g.patients[9].status, "waiting");
+        assert!(g.free_slot(false, false).is_none());
+        assert_eq!(g.free_slot(true, false).as_deref(), Some("wd-01"));
         g.advance(15, false);
-        assert_eq!((g.patients[6].wait, g.patients[6].countdown), (15, 0));
+        assert_eq!((g.patients[9].wait, g.patients[9].countdown), (15, 0));
         g.patients[2].status = "left".into();
         g.assign_waiting();
-        assert_eq!(g.patients[6].slot, "wd-03");
+        assert_eq!(g.patients[9].slot, "op-03");
+        // 夜班急诊留观 4 位：同样先入留观，满员候诊不溢出病房。
         let mut g = Game {
             level: 2,
             now: 1020,
             end: 1920,
             ..day()
         };
-        for _ in 0..9 {
+        for _ in 0..5 {
             g.spawn(0);
         }
-        assert_eq!(g.patients[5].slot, "wd-06");
-        assert_eq!(g.patients[7].slot, "op-02");
-        assert_eq!(g.patients[8].status, "waiting");
+        assert_eq!(g.patients[3].slot, "op-04");
+        assert_eq!(g.patients[4].status, "waiting");
         assert!(g.free_slot(false, false).is_none());
+        assert_eq!(g.free_slot(true, false).as_deref(), Some("wd-01"));
     }
 
     #[test]

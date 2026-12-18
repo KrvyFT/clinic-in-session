@@ -26,7 +26,6 @@ function showModal(title, bodyText, buttons) {
     document.getElementById('modalBackdrop').addEventListener('click', event => {
         if (event.target.id === 'modalBackdrop') closeModal();
     });
-    applyStaggerEntrance(document.querySelector('.modal-body'), ':scope > *', 8);
     document.getElementById('modalClose')?.focus();
     if (typeof audioEngine !== 'undefined' && typeof audioEngine.syncMusicState === 'function') {
         audioEngine.syncMusicState();
@@ -41,7 +40,6 @@ function showModalHTML(html, options = {}) {
     document.getElementById('modalBackdrop').addEventListener('click', event => {
         if (event.target.id === 'modalBackdrop') closeModal();
     });
-    applyStaggerEntrance(document.querySelector('.modal-body'), ':scope > *', 8);
     document.getElementById('modalClose')?.focus();
     if (typeof audioEngine !== 'undefined' && typeof audioEngine.syncMusicState === 'function') {
         audioEngine.syncMusicState();
@@ -51,6 +49,10 @@ function showModalHTML(html, options = {}) {
 function closeModal() {
     const container = document.getElementById('modalContainer');
     if (container) container.innerHTML = '';
+    if (gameState.settingsNeedHudRefresh) {
+        gameState.settingsNeedHudRefresh = false;
+        if (gameState.screen === 'game' && typeof renderHUD === 'function') renderHUD();
+    }
     if (typeof onTutorialModalClosed === 'function') {
         onTutorialModalClosed();
     }
@@ -700,7 +702,7 @@ function openDoctorModal() {
         <div class="modal-body">
             <div class="doctor-wallet">
                 ${doctorBadge()}
-                <div>全局金币<strong>${coinIcon()} ${coins}</strong></div>
+                <div>全局经济<strong>${coinIcon()} ${coins}</strong></div>
                 <button id="btnSkills">${pixel('star')} 技能升级 ›</button>
             </div>
             <div class="doctor-stats">${stats.map(([key,label]) => `
@@ -708,19 +710,20 @@ function openDoctorModal() {
                     <div><i style="width:${doctor[key]}%"></i></div>
                 </div>`).join('')}
             </div>
-            <div class="doctor-effects"><span>精力耗时 ×${(snapshot.effects.timeTenths/10).toFixed(1)}</span><span>金币 ×${(snapshot.effects.incomeTenths/10).toFixed(1)}</span><span>病历遮挡 ${snapshot.effects.mask}%</span></div>
+            <div class="doctor-effects"><span>精力耗时 ×${(snapshot.effects.timeTenths/10).toFixed(1)}</span><span>经济 ×${(snapshot.effects.incomeTenths/10).toFixed(1)}</span><span>病历遮挡 ${snapshot.effects.mask}%</span></div>
             <p class="doctor-note">压力达到 100 时本班失败。待命可缓解压力，恢复精力、专注和士气。</p>
             <details class="doctor-rules"><summary>状态变化</summary>
-                <p>每次诊断消耗精力、专注和士气各 1–5 点，误诊增加 5–10 点压力。每待命 15 分钟，压力减少 6，精力和专注各恢复 6，士气恢复 3。</p>
-                <p>专注低于 60 时病历开始模糊。精力和熟练只影响新开的检查。每班开始时状态重置。</p>
+                <p>每次诊断消耗精力、专注和士气各 1–5 点，误诊增加 5–10 点压力。每待命 15 分钟，压力减少 3，精力和专注各恢复 3，士气恢复 3；夜班工作每 10 分钟额外增加 1 点压力并消耗 1 点精力。</p>
+                <p>专注低于 60 时病历开始模糊。精力和熟练只影响新开的检查。每 7 班（第 1、8 班开始）重置四项状态，同周内跨班保留。</p>
             </details>
             <section class="doctor-ledger">
                 <h3>本班收支 <strong>${coinIcon()} ${signedPoints(doctor.net)}</strong></h3>
                 ${rows ? `<ol>${rows}</ol>` : '<p class="doctor-note">本班暂无收支</p>'}
             </section>
-            <details class="doctor-rules"><summary>金币结算规则</summary>
-                <p>首次好转时按当时的诊疗评分，每满 5 分获得 1 金币，最少 1、最多 20。有效用药另奖 5 金币，一线和次选方案同奖。推荐检查出结果后每项奖励 2 金币。同一患者每项奖励只发一次。</p>
-                <p>错药导致病情恶化扣 8 金币，同次处方从第二种错药起每种另扣 3 金币。多余药物、仪器和预约的无指征手术每项扣 3 金币。余额最低为 0，跨班次保留，可用于技能升级。士气只影响正收益，不足一枚的部分在本班内累计。</p>
+            <details class="doctor-rules"><summary>经济结算规则</summary>
+                <p>结诊按 80 分为及格线（固定奖励不叠加士气倍率）：90–100 分（优秀）奖 15 经济并减压 4；80–89 分（良好）奖 8 经济；70–79 分（存在不足）扣分且压力 +6；50–69 分（存在遗漏）压力 +14 并按缺漏/错误条目每项扣 8 经济；50 分以下（严重遗漏）压力 +20 并每项扣 12 经济。</p>
+                <p>误诊结算：误诊且治疗无效压力 +18、扣 25 经济；误诊但治疗有效压力 +6、扣 8 经济（不与缺漏条目重复扣款）。</p>
+                <p>诊疗中奖励：首次好转按当时评分每满 5 分得 1 经济（1–20），有效用药另奖 5 经济，推荐检查每项奖 2 经济。错药恶化扣 8 经济，多余药物/仪器/无指征手术每项扣 3 经济。余额最低为 0，跨班保留，士气只影响正收益。</p>
             </details>
         </div>`, {panelClass:'doctor-panel'});
     document.getElementById('modalClose').addEventListener('click', closeModal);

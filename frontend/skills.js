@@ -2,7 +2,7 @@
 function chartText(p, value) {
     const text = String(value || '');
     const percent = snapshot.effects.mask;
-    if (!percent || p.insight === 10 || text === '未提供') return text;
+    if (!percent || p.insight === 10 || text === '未提供' || gameState.screen === 'shift_review') return text;
     const chars = Array.from(text);
     const positions = [];
     let seed = 31 * (p.case + 1) + Number(p.uid);
@@ -58,7 +58,7 @@ function openSkillsModal(focusKey) {
             <div class="skill-action">
                 <div>${level ? `<span>当前 · ${skillEffect(key,level)}</span>` : ''}
                 ${full ? '' : `<strong>${level?'下级':'解锁'} · ${skillEffect(key,level+1)}</strong>`}</div>
-                <button data-upgrade="${key}" ${full || coins<price?'disabled':''} aria-label="${name}${full?'已满级':`升至 ${level+1} 级，${price} 金币`}">
+                <button data-upgrade="${key}" ${full || coins<price?'disabled':''} aria-label="${name}${full?'已满级':`升至 ${level+1} 级，${price} 经济`}">
                     ${full?'已满级':`${coinIcon()} ${price} · ${level?'升级':'学习'}`}
                 </button>
             </div>
@@ -81,6 +81,6 @@ function openSkillsModal(focusKey) {
 function intuitionNote(choices) {
     const names = choices.filter(c => c.intuition).map(c => c.displayName).sort();
     if (!names.length) return '';
-    return `<div class="intuition-note">${pixel('star')} 直觉 Lv.${snapshot.skills.intuition} · 候选中含干扰项，请结合病历判断
+    return `<div class="intuition-note">${pixel('star')} 直觉 Lv.${snapshot.skills.intuition}
         <div>${names.map(escapeHtml).join('、')}</div></div>`;
 }

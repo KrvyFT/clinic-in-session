@@ -38,18 +38,19 @@ function resumeNotifDismiss(notifId) {
     scheduleNotifDismiss(notifId, entry.remainingMs);
 }
 
-function pushNotification(type, patientId, slotKey, text, meta = null) {
+function pushNotification(type, patientId, slotKey, text, meta = null, opts = {}) {
     const patient = gameState.patients.find(p => p.uid === patientId);
     const name = patient ? patient.name : '值班室';
     const notif = {
         id: 'notif_' + Date.now() + '_' + Math.random(),
+        noticeId: opts.noticeId ?? null,
         type,
         patientId,
         slotKey,
         name,
         text,
         meta,
-        time: formatTime(gameState.gameMinutes),
+        time: formatTime(Number.isFinite(opts.timeAt) ? opts.timeAt : gameState.gameMinutes),
         createdAt: Date.now(),
         autoDismiss: true,
         extracted: false
@@ -57,11 +58,17 @@ function pushNotification(type, patientId, slotKey, text, meta = null) {
     gameState.notifications.unshift(notif);
     if (gameState.notifications.length > 6) {
         const dropped = gameState.notifications.slice(6);
-        dropped.forEach(item => clearNotifDismissTimer(item.id));
+        dropped.forEach(item => {
+            clearNotifDismissTimer(item.id);
+            notifDismissingIds.delete(item.id);
+            if (gameState.extractedNotifId === item.id) {
+                gameState.extractedNotifId = null;
+            }
+        });
         gameState.notifications = gameState.notifications.slice(0, 6);
     }
-    renderNotifications();
-    audioEngine.notification(type);
+    if (!opts.deferRender) renderNotifications();
+    if (!opts.silent) audioEngine.notification(type);
     scheduleNotifDismiss(notif.id);
 }
 
@@ -86,9 +93,12 @@ function scheduleNotifDismiss(notifId, overrideDelayMs = null) {
             return;
         }
         const n = gameState.notifications.find(nn => nn.id === notifId);
-        if (n && !n.extracted && !notifDismissingIds.has(notifId) && gameState.screen === 'game') {
-            dismissNotification(notifId, false);
+        if (!n || notifDismissingIds.has(notifId)) return;
+        if (n.extracted || gameState.screen !== 'game') {
+            scheduleNotifDismiss(notifId, 4000);
+            return;
         }
+        dismissNotification(notifId, false);
     }, delay);
     notifDismissTimers.set(notifId, entry);
 }
@@ -105,9 +115,10 @@ function dismissNotification(notifId, jumpToPatient) {
     }
     if (jumpToPatient && notif.patientId) {
         selectPatient(notif.patientId, notif.slotKey);
+        if (document.getElementById('notifStack')) renderNotifications();
+    } else {
+        renderNotifications();
     }
-    renderNotifications();
-    renderHUD();
 
 }
 
@@ -253,6 +264,8 @@ function attachNotifSwipeGesture(card, container, notifId) {
         if (notifDismissingIds.has(notifId)) return;
         notifDismissingIds.add(notifId);
         clearNotifDismissTimer(notifId);
+        const swiped = gameState.notifications.find(n => n.id === notifId);
+        if (swiped) markNoticeRead(swiped.noticeId);
         const nextCard = getNextStackCard();
         const reduceMotion = typeof prefersReducedMotion === 'function' && prefersReducedMotion();
         const width = Math.max(220, cardWidth || 320);
@@ -402,9 +415,12 @@ function renderNotifications() {
         ...gameState.notifications.filter(n => n.type === 'return_urgent'),
         ...gameState.notifications.filter(n => n.type !== 'return_urgent')
     ];
-    const visible = ordered.slice(0, 3);
-    const extra = ordered.length - 3;
-    const activeTopId = gameState.extractedNotifId || (visible[0]?.id || null);
+    const extracted = gameState.extractedNotifId
+        ? ordered.find(n => n.id === gameState.extractedNotifId)
+        : null;
+    const visible = extracted ? [extracted] : ordered.slice(0, 1);
+    const totalCount = ordered.length;
+    const activeTopId = visible[0]?.id || null;
     if (band && band.classList) {
         band.classList.toggle('has-notifications', visible.length > 0);
         const shell = typeof band.closest === 'function' ? band.closest('.game-shell') : null;
@@ -417,8 +433,6 @@ function renderNotifications() {
         const isExtracted = gameState.extractedNotifId === n.id;
         const isTopSwipeable = n.id === activeTopId;
         let extraClass = '';
-        if (idx === 1 && !gameState.extractedNotifId) extraClass = 'notif-stack-1';
-        if (idx === 2 && !gameState.extractedNotifId) extraClass = 'notif-stack-2';
         if (isExtracted) extraClass = 'extracted';
         if (isTopSwipeable) extraClass += ' notif-top-card';
         if (n.type === 'return_urgent') extraClass += ' notif-urgent';
@@ -447,19 +461,30 @@ function renderNotifications() {
             iconColor = gradeColorMap[n.meta.report.gradeLevel] || iconColor;
         }
 
+        const admitTag = n.slotKey === 'waiting'
+            ? '新患者候诊'
+            : (n.slotKey && n.slotKey.startsWith('op-')
+                ? (gameState.shiftType === 'night' ? '急诊留观' : '新患者就诊')
+                : (n.slotKey && n.slotKey.startsWith('wd-') ? '新患者入院' : '系统提示'));
+        const admitIcon = n.slotKey === 'waiting'
+            ? '候'
+            : (n.slotKey && n.slotKey.startsWith('op-')
+                ? '诊'
+                : (n.slotKey && n.slotKey.startsWith('wd-') ? '入' : '讯'));
         const tagName = {
-            admit: '新患者入院',
+            admit: admitTag,
             change: '患者情况变化',
             followup: '患者复诊',
-            lab: '检查完毕',
+            lab: '检查动态',
             finish_diag: '诊断结束',
             return_urgent: '病情恶化返院',
             surgery_sched: '已预约手术',
             surgery_ok: '手术完成',
-            surgery_warn: '手术完成 · 异常'
-        }[n.type] || n.type;
+            surgery_warn: '手术完成 · 异常',
+            system: '系统提示'
+        }[n.type] || '系统提示';
         const iconChar = {
-            admit: '入',
+            admit: admitIcon,
             change: '变',
             followup: '诊',
             lab: '检',
@@ -467,10 +492,12 @@ function renderNotifications() {
             return_urgent: '返',
             surgery_sched: '术',
             surgery_ok: '术',
-            surgery_warn: '术'
-        }[n.type] || '信';
+            surgery_warn: '术',
+            system: '讯'
+        }[n.type] || '讯';
 
-        let nameLine = `${escapeHtml(n.name)} · ${escapeHtml(getSlotLabel(n.slotKey))}`;
+        const slotDisplay = n.slotKey ? (n.slotKey === 'waiting' ? '候诊队列' : getSlotLabel(n.slotKey)) : '';
+        let nameLine = slotDisplay ? `${escapeHtml(n.name)} · ${escapeHtml(slotDisplay)}` : escapeHtml(n.name);
         let bodyText = escapeHtml(n.text);
         if (n.type === 'finish_diag' && n.meta?.report) {
             const rep = n.meta.report;
@@ -496,10 +523,15 @@ function renderNotifications() {
   <div class="notif-time">${escapeHtml(n.time)}</div>
 </div>`;
     });
-    if (extra > 0) {
-        html += `<div class="notif-more-badge">+${extra}</div>`;
+    if (totalCount > 1) {
+        const label = totalCount > 99 ? '99+' : String(totalCount);
+        html += `<div class="notif-more-badge" title="共 ${totalCount} 条通知，点击查看消息盒">${label}</div>`;
     }
     container.innerHTML = html;
+    container.querySelector('.notif-more-badge')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (typeof openMessageBoxModal === 'function') openMessageBoxModal();
+    });
     // Bind swipe + click on top card; click only on stacked background cards.
     container.querySelectorAll('.notification-card').forEach(el => {
         const nid = el.dataset.notifId;
@@ -517,6 +549,7 @@ function renderNotifications() {
 function handleNotifClick(notifId) {
     const notif = gameState.notifications.find(n => n.id === notifId);
     if (!notif) return;
+    markNoticeRead(notif.noticeId);
     if (notif.meta?.receipt) {
         dismissNotification(notifId, false);
         showModalHTML(`
@@ -535,27 +568,119 @@ function handleNotifClick(notifId) {
         }
         return;
     }
-    if (notif.type === 'return_urgent' || notif.type === 'surgery_ok' || notif.type === 'surgery_warn') {
+    if (notif.type === 'lab' || (notif.type === 'admit' && typeof notif.text === 'string' && notif.text.includes('检查结果已回'))) {
+        const patientId = notif.patientId;
+        dismissNotification(notifId, true);
+        const examEl = document.getElementById('patientExamResults');
+        if (examEl) {
+            examEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else if (patientId) {
+            const p = gameState.patients.find(pp => pp.uid === patientId);
+            if (p && Array.isArray(p.examsDone) && p.examsDone.length > 0 && typeof showModalHTML === 'function') {
+                const items = p.examsDone.map(e =>
+                    `<p>· <strong>${escapeHtml(e.displayName)}</strong>：${escapeHtml(e.result)}${e.observation ? `（${escapeHtml(String(e.observation.value) + ' ' + (e.observation.unit || ''))}）` : ''}</p>`
+                ).join('');
+                showModalHTML(`
+                    <div class="modal-header"><h2>检查结果 · ${escapeHtml(p.name)}</h2>
+                        <button class="modal-close" id="modalClose" aria-label="关闭">×</button></div>
+                    <div class="modal-body">${items}</div>`);
+                document.getElementById('modalClose')?.addEventListener('click', closeModal);
+            }
+        }
+        return;
+    }
+    if (notif.type === 'admit' || notif.type === 'followup' || notif.type === 'return_urgent' || notif.type === 'surgery_ok' || notif.type === 'surgery_warn') {
         dismissNotification(notifId, true);
         return;
     }
-    if (gameState.extractedNotifId === notifId) {
-        if (gameState.settings.keepUnreadInStack) {
-                notif.extracted = false;
-                gameState.extractedNotifId = null;
-                if (notif.patientId) selectPatient(notif.patientId, notif.slotKey);
-                renderNotifications();
-                return;
-            }
-        dismissNotification(notifId, true);
-    } else {
-        // first click: extract
-        if (gameState.extractedNotifId) {
-            const old = gameState.notifications.find(n => n.id === gameState.extractedNotifId);
-            if (old) old.extracted = false;
-        }
-        notif.extracted = true;
-        gameState.extractedNotifId = notifId;
-        renderNotifications();
+    dismissNotification(notifId, false);
+}
+
+function markNoticeRead(noticeId) {
+    const id = Number(noticeId);
+    if (!Number.isFinite(id) || id <= 0) return;
+    if (id <= (Number(gameState.lastSeenNoticeId) || 0)) return;
+    if (!(gameState.readNoticeIds instanceof Set)) gameState.readNoticeIds = new Set();
+    if (!gameState.readNoticeIds.has(id)) {
+        gameState.readNoticeIds.add(id);
+        updateMsgboxBadge();
     }
+}
+
+function getUnreadNoticeCount() {
+    const log = Array.isArray(snapshot?.notice_log) ? snapshot.notice_log : [];
+    const seen = Number(gameState.lastSeenNoticeId) || 0;
+    const read = gameState.readNoticeIds instanceof Set ? gameState.readNoticeIds : null;
+    return log.filter(entry => entry.id > seen && !(read && read.has(entry.id))).length;
+}
+
+function updateMsgboxBadge() {
+    const badge = document.getElementById('hudMsgboxBadge');
+    if (!badge) return;
+    const count = getUnreadNoticeCount();
+    badge.textContent = count > 99 ? '99+' : (count > 0 ? String(count) : '');
+    badge.classList.toggle('is-visible', count > 0);
+}
+
+function openMessageBoxModal() {
+    const log = Array.isArray(snapshot?.notice_log) ? [...snapshot.notice_log].reverse() : [];
+    if (log.length) {
+        gameState.lastSeenNoticeId = Math.max(Number(gameState.lastSeenNoticeId) || 0, log[0].id);
+        if (gameState.readNoticeIds instanceof Set) gameState.readNoticeIds.clear();
+        updateMsgboxBadge();
+    }
+    const kindLabel = (entry) => {
+        if (entry.kind === 'admit') {
+            if (entry.slot === 'waiting') return '候诊';
+            if (entry.slot && entry.slot.startsWith('op-')) return gameState.shiftType === 'night' ? '留观' : '就诊';
+            if (entry.slot && entry.slot.startsWith('wd-')) return '入院';
+            return '系统';
+        }
+        return {
+            change: '变化',
+            followup: '复诊',
+            lab: '检查',
+            return_urgent: '返院',
+            surgery_sched: '手术',
+            surgery_warn: '术后',
+            system: '系统'
+        }[entry.kind] || '消息';
+    };
+    const rows = log.map(entry => {
+        const uid = entry.patient != null ? String(entry.patient) : null;
+        const p = uid ? gameState.patients.find(row => row.uid === uid) : null;
+        const who = p ? p.name : '值班室';
+        const slotText = entry.slot ? (entry.slot === 'waiting' ? '候诊队列' : getSlotLabel(entry.slot)) : '';
+        const clickable = p && ['active', 'waiting'].includes(p.status);
+        return `<li class="msgbox-item kind-${escapeHtml(entry.kind || 'system')}${clickable ? ' is-clickable' : ''}"${clickable ? ` data-msg-patient="${escapeHtml(uid)}" data-msg-slot="${escapeHtml(p.slotKey || entry.slot)}"` : ''}>
+            <div class="msgbox-meta">
+                <span class="msgbox-tag">${escapeHtml(kindLabel(entry))}</span>
+                <strong>${escapeHtml(who)}${slotText ? ` · ${escapeHtml(slotText)}` : ''}</strong>
+                <time>${escapeHtml(formatTime(entry.at))}</time>
+            </div>
+            <p>${escapeHtml(entry.text || '')}</p>
+        </li>`;
+    }).join('');
+    showModalHTML(`
+        <div class="modal-header">
+            <h2>消息盒 <small style="font-size:12px;color:var(--muted);font-weight:500;">本班最近 ${log.length} 条</small></h2>
+            <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+        </div>
+        <div class="modal-body msgbox-body">
+            ${rows ? `<ul class="msgbox-list">${rows}</ul>` : '<p class="msgbox-empty">本班暂无消息记录。</p>'}
+        </div>
+        <div class="modal-actions">
+            <button class="btn-secondary" id="msgboxClose">关闭</button>
+        </div>
+    `, { panelClass: 'msgbox-panel' });
+    document.getElementById('modalClose')?.addEventListener('click', closeModal);
+    document.getElementById('msgboxClose')?.addEventListener('click', closeModal);
+    document.querySelectorAll('.msgbox-item.is-clickable').forEach(el => {
+        el.addEventListener('click', () => {
+            const uid = el.dataset.msgPatient;
+            const slot = el.dataset.msgSlot;
+            closeModal();
+            if (uid) selectPatient(uid, slot);
+        });
+    });
 }

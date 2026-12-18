@@ -1296,6 +1296,12 @@ function renderScreen() {
                     gameState.shiftNumber = snapshot.unlocked;
                 });
             });
+            document.getElementById('btnEndless')?.addEventListener('click', () => {
+                transitionToScreen('select_difficulty', 'forward', () => {
+                    gameState.mode = 'endless';
+                    gameState.shiftNumber = 1;
+                });
+            });
         }
         document.getElementById('btnContinue').addEventListener('click', () => {
             if (canContinue) {
@@ -1394,13 +1400,14 @@ function renderScreen() {
         gameState.shiftType = shift;
 
         const shiftLabel = shift === 'day' ? '白班 08:00–17:00' : '夜班 17:00–次日 08:00';
+        const isEndless = gameState.mode === 'endless';
         container.innerHTML = `
   <div class="menu-screen sub-screen">
-    <h2 class="screen-sticky-title">班次确认</h2>
+    <h2 class="screen-sticky-title">${isEndless ? '无尽模式 · 班次确认' : '班次确认'}</h2>
     <div class="briefing-card">
-      ${shiftRoute()}
+      ${isEndless ? '' : shiftRoute()}
       <div class="brief-summary"><strong>${pixel(shift==='day'?'sun':'moon')} 第 ${gameState.shiftNumber} 班</strong>
-      <span>${shiftLabel}</span><span>${getDeptName(gameState.department)} · ${getDifficultyName(gameState.difficulty)}</span></div>
+      <span>${shiftLabel}</span><span>${getDeptName(gameState.department)} · ${getDifficultyName(gameState.difficulty)}${isEndless && snapshot.endless_best > 0 ? ` · 最高第 ${snapshot.endless_best} 班` : ''}</span></div>
     </div>
     <div class="screen-footer-actions">
       <button class="btn-primary" id="btnStartShift">开始值班</button>
@@ -1436,7 +1443,10 @@ function renderScreen() {
         const deathCount = gameState.deaths;
         const tipsHtml = gameState.handoffTips.map(t => `<li>${escapeHtml(t)}</li>`).join('');
         let unlockText = '';
-        if (gameState.mode === 'campaign' && !endedEarly) {
+        const isEndless = gameState.mode === 'endless';
+        if (isEndless && !endedEarly) {
+            unlockText = `已记录无尽进度（第 ${snapshot.level} 班），可继续挑战下一班`;
+        } else if (gameState.mode === 'campaign' && !endedEarly) {
             const nextLevel = 'L' + String(gameState.shiftNumber + 1).padStart(2, '0');
             if (gameState.shiftNumber < 8) {
                 unlockText = `已解锁下一关 ${nextLevel}`;
@@ -1448,20 +1458,22 @@ function renderScreen() {
         const handoffTitle = earlyCampaignSettlement ? '提前离岗结算' : '交班统计';
         const earlyLeaveHtml = earlyCampaignSettlement ?
             '<p>未到达交班时刻，本班不计入通关。</p>' : '';
-        const nextAction = endedEarly ? '重试本关' : snapshot.level < 8 ? '进入下一关' : '返回主菜单';
+        const nextAction = endedEarly
+            ? (isEndless ? '重试本班' : '重试本关')
+            : (isEndless ? '进入下一班' : snapshot.level < 8 ? '进入下一关' : '返回主菜单');
         container.innerHTML = `
   <div class="menu-screen handoff-screen">
     <h2>${handoffTitle}</h2>
     ${earlyLeaveHtml}
     <div class="handoff-cards">
-      <div class="handoff-card"><div class="num" style="color:var(--active-text);">${newAdmits}</div><div class="label">新入院</div></div>
+      <div class="handoff-card"><div class="num" style="color:var(--active-text);">${newAdmits}</div><div class="label">本班接诊</div></div>
       <div class="handoff-card"><div class="num" style="color:var(--danger);">${criticalCount}</div><div class="label">病危</div></div>
       <div class="handoff-card"><div class="num" style="color:var(--warn);">${severeCount}</div><div class="label">病重</div></div>
       <div class="handoff-card"><div class="num" style="color:var(--ink);">${deathCount}</div><div class="label">死亡</div></div>
     </div>
     <div class="handoff-summary">
       <h3>班次结算</h3>
-      <p class="coin-summary">${coinIcon()} 本班金币 <strong>${signedPoints(snapshot.doctor.net)}</strong> · 全局余额 <strong>${snapshot.coins}</strong></p>
+      <p class="coin-summary">${coinIcon()} 本班经济 <strong>${signedPoints(snapshot.doctor.net)}</strong> · 全局余额 <strong>${snapshot.coins}</strong></p>
       <p>总分：<strong>${score}</strong>（${getDifficultyName(gameState.difficulty)} × ${getDifficultyMultiplier(gameState.difficulty)}${gameState.usedHintsThisShift?' × 0.55 提示局':''}）</p>
       <div class="settle-stars">${starStr}</div>
       <p>班次难度评级：${gameState.shiftRating > 0 ? '+' : ''}${gameState.shiftRating}</p>
@@ -1474,10 +1486,22 @@ function renderScreen() {
     ${tipsHtml?'<div class="handoff-tips"><h4>最容易被忽略</h4><ul>'+tipsHtml+'</ul></div>':''}
     <div class="menu-buttons handoff-actions">
       <button class="btn-primary" id="btnNextAction">${nextAction}</button>
+      ${newAdmits > 0 ? `<button class="btn-secondary" id="btnShiftReview">本班复盘（${newAdmits}人）</button>` : ''}
       <button class="btn-secondary" id="btnSettleMenu">主菜单</button>
     </div>
   </div>`;
+        document.getElementById('btnShiftReview')?.addEventListener('click', () => {
+            gameState.reviewReturnScreen = s;
+            gameState.reviewPatientUid = gameState.patients[0]?.uid ?? null;
+            gameState.screen = 'shift_review';
+            renderScreen();
+        });
         document.getElementById('btnNextAction').addEventListener('click', () => {
+            if (isEndless) {
+                if (!endedEarly) return dispatch({kind:'next'});
+                gameState.shiftNumber = snapshot.level;
+                return transitionToScreen('briefing');
+            }
             if (!endedEarly && snapshot.level === 8) return transitionToScreen('menu', 'back');
             gameState.shiftNumber = snapshot.level + (endedEarly ? 0 : 1);
             transitionToScreen('briefing');
@@ -1487,18 +1511,28 @@ function renderScreen() {
             renderScreen();
         });
     } else if (s === 'campaign_fail') {
+        const isEndless = gameState.mode === 'endless';
         container.innerHTML = `
   <div class="menu-screen">
-    <h2>闯关失败</h2>
+    <h2>${isEndless ? '无尽挑战结束' : '闯关失败'}</h2>
     <div class="game-over-panel">
       <h2 style="color:var(--danger);">${snapshot.failureReason==='stress'?'压力达到 100，无法继续值班':'本班危重死亡 ≥ 2'}</h2>
       <p>本班评分：${gameState.score}</p>
-      <p class="coin-summary">${coinIcon()} 本班金币 <strong>${signedPoints(snapshot.doctor.net)}</strong> · 全局余额 <strong>${snapshot.coins}</strong></p>
+      <p class="coin-summary">${coinIcon()} 本班经济 <strong>${signedPoints(snapshot.doctor.net)}</strong> · 全局余额 <strong>${snapshot.coins}</strong></p>
       <p>可重新尝试本关</p>
     </div>
-    <button class="btn-primary" id="btnRetry">重试本关</button>
-    <button class="btn-secondary" id="btnFailMenu">返回主菜单</button>
+    <div class="menu-buttons handoff-actions">
+      <button class="btn-primary" id="btnRetry">重试本关</button>
+      ${gameState.patients.length > 0 ? `<button class="btn-secondary" id="btnShiftReview">本班复盘（${gameState.patients.length}人）</button>` : ''}
+      <button class="btn-secondary" id="btnFailMenu">返回主菜单</button>
+    </div>
   </div>`;
+        document.getElementById('btnShiftReview')?.addEventListener('click', () => {
+            gameState.reviewReturnScreen = 'campaign_fail';
+            gameState.reviewPatientUid = gameState.patients[0]?.uid ?? null;
+            gameState.screen = 'shift_review';
+            renderScreen();
+        });
         document.getElementById('btnRetry').addEventListener('click', () => {
             gameState.screen = 'briefing';
             renderScreen();
@@ -1507,6 +1541,8 @@ function renderScreen() {
             gameState.screen = 'menu';
             renderScreen();
         });
+    } else if (s === 'shift_review') {
+        renderShiftReviewScreen(container);
     }
     const step = ['select_difficulty','select_dept','briefing'].indexOf(s);
     if (step >= 0) {
@@ -1514,15 +1550,173 @@ function renderScreen() {
             `<span class="${i===step?'now':i<step?'done':''}">${i<step?'✓':'0'+(i+1)} ${name}</span>`).join('');
         container.querySelector('.sub-screen').insertAdjacentHTML('afterbegin',`<div class="setup-steps">${steps}</div>`);
     }
-    const handoffCards = container.querySelector('.handoff-cards');
-    if (handoffCards) {
-        applyStaggerEntrance(handoffCards, '.handoff-card', 4);
-    }
     applyScreenEnterAnimation(container);
     if (typeof audioEngine !== 'undefined' && typeof audioEngine.syncMusicState === 'function') {
         audioEngine.syncMusicState();
     }
     window.scrollTo(0, 0);
+}
+
+function renderShiftReviewScreen(container) {
+    const patients = gameState.patients || [];
+    const entries = Array.isArray(snapshot?.doctor?.entries) ? snapshot.doctor.entries : [];
+    const statusMap = {
+        discharged: ['已出院', 'is-ok'],
+        transferred_out: ['已转科', 'is-ok'],
+        active: ['在院', ''],
+        waiting: ['候诊', ''],
+        examining: ['检查中', ''],
+        left: ['候诊离开', 'is-bad'],
+        dead: ['死亡', 'is-bad']
+    };
+    const nameOf = (list, id) => (list || []).find(item => item.id === id)?.displayName || id;
+    const entriesFor = (p) => entries.filter(e => e.patient === p.name);
+    const netFor = (p) => entriesFor(p).reduce((sum, e) => sum + (Number(e.delta) || 0), 0);
+
+    const selected = patients.find(p => p.uid === gameState.reviewPatientUid) || patients[0] || null;
+    if (selected) gameState.reviewPatientUid = selected.uid;
+
+    const listHtml = patients.map(p => {
+        const [stLabel, stCls] = statusMap[p.status] || [p.status || '未知', ''];
+        const rep = p.lastCompletenessReport;
+        const scoreText = rep?.totalScore != null ? `${rep.totalScore}分` : '未结算';
+        const net = netFor(p);
+        const netCls = net > 0 ? 'review-pos' : net < 0 ? 'review-neg' : '';
+        return `<li>
+            <button type="button" class="review-list-item${selected && p.uid === selected.uid ? ' is-selected' : ''}" data-review-uid="${escapeHtml(p.uid)}">
+                <div class="review-list-top">
+                    <span>${escapeHtml(p.name)}</span>
+                    <span class="review-status ${stCls}">${escapeHtml(stLabel)}</span>
+                </div>
+                <div class="review-list-sub">
+                    <span>${p.age}岁${p.sex === 'female' ? '女' : '男'} · ${scoreText}</span>
+                    <b class="${netCls}">${coinIcon()} ${signedPoints(net)}</b>
+                </div>
+            </button>
+        </li>`;
+    }).join('');
+
+    let detailHtml = '<p class="empty-state">本班暂无患者记录。</p>';
+    if (selected) {
+        const p = selected;
+        const c = p.caseData;
+        const rep = p.lastCompletenessReport;
+        const pEntries = entriesFor(p);
+        const pNet = netFor(p);
+        const dxOpts = c.diagnosisOptions || [];
+        const dxLabel = (id) => dxOpts.find(d => d.id === id)?.label || id;
+        const myDx = p.diagnosisId
+            ? `${dxLabel(p.diagnosisId)}（${p.diagnosisCorrect === true ? '正确' : '有误'}）`
+            : '未诊断';
+        const stdDx = (c.correctDiagnosisIds || [c.correctDiagnosisId]).filter(Boolean).map(dxLabel).join(' / ') || c.title || '—';
+        const noDrugCase = (p.drugsUsed || []).every(id => id === 'no_drug')
+            && (p.devicesUsed || []).length === 0
+            && (c.correctDrugIds || []).includes('no_drug');
+        const outcomeText = p.outcome === 'improved'
+            ? (noDrugCase ? '已完成（无需药物治疗）' : p.treatedWrongDx ? '好转（诊断有误折减）' : p.treatmentTier === 'secondary' ? '好转（次选方案）' : '好转（一线/等效方案）')
+            : p.outcome === 'partial' ? '治疗不完整'
+            : p.outcome === 'worsened' ? '恶化' : '未结算治疗';
+        const drugsList = (p.drugsUsed || []).map(id => nameOf(DRUGS, id)).join('、') || '无';
+        const devicesList = (p.devicesUsed || []).map(id => nameOf(DEVICES, id)).join('、') || '无';
+        const examsList = (p.examsDone || []).length
+            ? (p.examsDone || []).map(e => `${e.displayName}（${e.result}）`).join('；')
+            : '无';
+        const surgeryList = (p.surgeryHistory || []).length
+            ? (p.surgeryHistory || []).map(s => `${s.displayName || nameOf(SURGERIES, s.id)}（${s.outcome || s.summary || '已记录'}）`).join('；')
+            : '无';
+
+        let scoreHtml = `<p class="doctor-note">该患者未办理出院结算，无完整性单项报告。最终复杂度：${p.complexity}${p.isReturned ? ` · 恶化返院 ${p.returns} 次` : ''}。</p>`;
+        if (rep && rep.totalScore != null) {
+            const breakdown = (rep.breakdown || []).map(item => `
+                <div class="completeness-row">
+                    <div class="completeness-row-head">
+                        <span class="completeness-row-title">${escapeHtml(item.label)}</span>
+                        <span class="completeness-row-score">${item.score} / ${item.max}</span>
+                    </div>
+                    <div class="completeness-row-detail">${escapeHtml(item.detail)}</div>
+                </div>`).join('');
+            const penalties = (rep.penalties || []).length
+                ? `<div class="completeness-penalties"><h4>额外扣分项</h4>${rep.penalties.map(pen =>
+                    `<div class="completeness-penalty-item"><span>${escapeHtml(pen.reason)}</span><span>-${pen.points} 分</span></div>`
+                ).join('')}</div>` : '';
+            scoreHtml = `
+                ${renderDischargeReceipt(rep.receipt, rep)}
+                <div class="completeness-list">${breakdown}</div>
+                ${penalties}`;
+        }
+
+        const ledgerHtml = pEntries.length
+            ? `<ul class="review-ledger">${pEntries.map(e => `
+                <li>
+                    <time>${formatTime(e.at)}</time>
+                    <span>${escapeHtml(e.reason)}</span>
+                    <b class="${e.delta > 0 ? 'review-pos' : e.delta < 0 ? 'review-neg' : ''}">${signedPoints(e.delta)}</b>
+                </li>`).join('')}</ul>`
+            : '<p class="doctor-note">本班无该患者的经济收支记录。</p>';
+
+        detailHtml = `
+            <div class="review-detail-head">
+                ${portrait(p)}
+                <div>
+                    <h3>${escapeHtml(p.name)} · ${p.age}岁${p.sex === 'female' ? '女' : '男'}</h3>
+                    <p>参考诊断：${escapeHtml(stdDx)} · 病例：${escapeHtml(c.title || '—')}</p>
+                </div>
+                <div class="review-score-pill">
+                    ${rep?.totalScore != null ? `${rep.totalScore} 分 · ${escapeHtml(rep.grade)}` : '未结算'}
+                </div>
+            </div>
+            <section class="review-section">
+                <h4>诊疗操作与用药监测</h4>
+                <div class="review-grid">
+                    <div class="review-kv"><strong>临床诊断</strong>${escapeHtml(myDx)}</div>
+                    <div class="review-kv"><strong>治疗转归</strong>${escapeHtml(outcomeText)}</div>
+                    <div class="review-kv"><strong>体格检查</strong>${p.hasSeenPhysicalExam ? '已完成' : '未做'}${p.consultCompleted ? ' · 已完成会诊' : ''}</div>
+                    <div class="review-kv"><strong>治疗用药</strong>${escapeHtml(drugsList)}</div>
+                    <div class="review-kv"><strong>监测 / 仪器</strong>${escapeHtml(devicesList)}</div>
+                    <div class="review-kv"><strong>手术记录</strong>${escapeHtml(surgeryList)}</div>
+                    <div class="review-kv" style="grid-column:1 / -1;"><strong>检查操作与结果</strong>${escapeHtml(examsList)}</div>
+                </div>
+            </section>
+            <section class="review-section">
+                <h4>加减分明细</h4>
+                ${scoreHtml}
+            </section>
+            <section class="review-section">
+                <h4>经济情况（小计 <span class="${pNet > 0 ? 'review-pos' : pNet < 0 ? 'review-neg' : ''}">${coinIcon()} ${signedPoints(pNet)}</span>）</h4>
+                ${rep?.repeatFinish ? '<p class="doctor-note" style="margin:0 0 6px;">返院重结：仅更新评分，经济与压力不重复计入。</p>' : ''}
+                ${ledgerHtml}
+            </section>
+            <details class="review-chart-wrap" open>
+                <summary>完整病历</summary>
+                <div id="reviewPatientChart" style="margin-top:8px;"></div>
+            </details>`;
+    }
+
+    container.innerHTML = `
+        <div class="menu-screen review-screen">
+            <div class="review-header">
+                <h2>本班患者复盘</h2>
+                <button type="button" class="btn-secondary" id="btnReviewBack">返回结算</button>
+            </div>
+            <div class="review-layout">
+                <ul class="review-list">${listHtml}</ul>
+                <div class="review-detail">${detailHtml}</div>
+            </div>
+        </div>`;
+    if (selected) {
+        const chartEl = document.getElementById('reviewPatientChart');
+        if (chartEl) renderPatientChart(selected, chartEl);
+    }
+    container.querySelectorAll('[data-review-uid]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            gameState.reviewPatientUid = btn.dataset.reviewUid;
+            renderShiftReviewScreen(container);
+        });
+    });
+    document.getElementById('btnReviewBack')?.addEventListener('click', () => {
+        gameState.screen = gameState.reviewReturnScreen || 'handoff';
+        renderScreen();
+    });
 }
 
 function renderGameHUD() {
@@ -1597,8 +1791,8 @@ function renderGameHUD() {
                 : `<div style="font-size:12px;color:var(--danger);font-weight:700;">危重 · 剩余约 ${Math.max(0, Math.ceil(p.deathCountdown || 0))} 分钟</div>`)
             : '';
         const exitActionBtn = isOutpatientOrER
-            ? `<button class="btn-exit-full btn-finish-diag${pendingClassFor('btnFinishDiagnosis')}" id="btnFinishDiagnosis" ${lockAttr}>${pointerTagFor('btnFinishDiagnosis')}结束诊断</button>`
-            : `<button class="btn-exit-full btn-discharge-full${pendingClassFor('btnDischarge')}" id="btnDischarge" ${lockAttr}>${pointerTagFor('btnDischarge')}办理出院</button>`;
+            ? `<button class="btn-exit-full btn-finish-diag${pendingClassFor('btnFinishDiagnosis')}" id="btnFinishDiagnosis" ${lockAttr}>${pointerTagFor('btnFinishDiagnosis')}${t('hud.finishDiag')}</button>`
+            : `<button class="btn-exit-full btn-discharge-full${pendingClassFor('btnDischarge')}" id="btnDischarge" ${lockAttr}>${pointerTagFor('btnDischarge')}${t('hud.discharge')}</button>`;
         narrativeHtml = `
   <div class="drawer-chrome" id="drawerChrome">
     <div class="drawer-handle-area" aria-hidden="true"><span class="drawer-grabber"></span></div>
@@ -1623,7 +1817,7 @@ function renderGameHUD() {
     ${insightBlock(p)}
     ${p.hasSeenPhysicalExam?'<div class="info-block"><h4>查体</h4><p>'+escapeHtml(chartText(p,p.caseData.physicalExam))+'</p></div>':`<button class="btn-ghost btn-physical-exam${pendingClassFor('btnPhysicalExam')}" id="btnPhysicalExam" style="font-size:12px;" ${lockAttr}>${pointerTagFor('btnPhysicalExam')}查体（10分钟）</button>`}
     ${p.options.exam.some(e => Number.isFinite(e.dueAt)) ? '<div class="info-block"><h4>待回报检查</h4>' + p.options.exam.filter(e => Number.isFinite(e.dueAt)).sort((a,b) => a.dueAt - b.dueAt).map(e => '<p>· ' + escapeHtml(e.displayName) + ' · 预计 ' + formatTime(e.dueAt) + '</p>').join('') + '</div>' : ''}
-    ${p.examsDone.length>0?'<div class="info-block"><h4>检查结果</h4>' + p.examsDone.map(e=>'<p>· '+escapeHtml(e.displayName)+'：'+escapeHtml(e.result)+(e.observation?'（'+escapeHtml(String(e.observation.value)+' '+(e.observation.unit || ''))+'）':'')+'</p>').join('') + '</div>':''}
+    ${p.examsDone.length>0?'<div class="info-block" id="patientExamResults"><h4>检查结果</h4>' + p.examsDone.map(e=>'<p>· '+escapeHtml(e.displayName)+'：'+escapeHtml(e.result)+(e.observation?'（'+escapeHtml(String(e.observation.value)+' '+(e.observation.unit || ''))+'）':'')+'</p>').join('') + '</div>':''}
     ${p.diagnosisId?'<div class="info-block"><h4>诊断</h4><p>' + escapeHtml(p.caseData.diagnosisOptions.find(d=>d.id===p.diagnosisId)?.label||p.diagnosisId) + (p.diagnosisCorrect===true?'（已确认）':'（有误）') + '</p></div>':''}
     ${p.outcome ? '<div class="info-block"><h4>治疗反馈</h4><p>' + (p.outcome === 'improved' ? (p.treatedWrongDx ? '好转（诊断未确认/有误，奖励折减）' : (p.treatmentTier === 'secondary' ? '好转（非一线/次选方案，治疗分 -10）' : '好转')) : (p.outcome === 'partial' ? '治疗不完整' : '恶化')) + '</p></div>' : ''}
     ${surgeryHistoryHtml}
@@ -1633,13 +1827,13 @@ function renderGameHUD() {
   <div class="patient-workbench">
   ${workflowProgressHtml}
   <div class="action-buttons ${isFreshOpen ? 'actions-entering' : ''}" id="patientActionButtons">
-    <button class="btn-secondary${pendingClassFor('btnExam')}" id="btnExam" ${lockAttr}>${pointerTagFor('btnExam')}开具检查</button>
-    <button class="btn-secondary${pendingClassFor('btnDiag')}" id="btnDiag" ${lockAttr}>${pointerTagFor('btnDiag')}开具诊断</button>
-    <button class="btn-secondary${pendingClassFor('btnDrug')}" id="btnDrug" ${p.outcome === "improved" ? "disabled" : lockAttr}>${pointerTagFor('btnDrug')}用药</button>
-    <button class="btn-secondary${pendingClassFor('btnDevice')}" id="btnDevice" ${p.outcome === "improved" ? "disabled" : lockAttr}>${pointerTagFor('btnDevice')}仪器</button>
-    <button class="btn-secondary${pendingClassFor('btnConsult')}" id="btnConsult" disabled>${pointerTagFor('btnConsult')}会诊</button>
-    <button class="${surgeryBtnClass}" id="btnSurgery" ${surgeryBtnAttr} title="${surgeryBtnTitle}">${pointerTagFor('btnSurgery')}预约手术</button>
-    <button class="btn-ghost" id="btnFullChart">查看完整病历</button>
+    <button class="btn-secondary${pendingClassFor('btnExam')}" id="btnExam" ${lockAttr}>${pointerTagFor('btnExam')}${t('hud.exam')}</button>
+    <button class="btn-secondary${pendingClassFor('btnDiag')}" id="btnDiag" ${lockAttr}>${pointerTagFor('btnDiag')}${t('hud.diag')}</button>
+    <button class="btn-secondary${pendingClassFor('btnDrug')}" id="btnDrug" ${p.outcome === "improved" ? "disabled" : lockAttr}>${pointerTagFor('btnDrug')}${t('hud.drug')}</button>
+    <button class="btn-secondary${pendingClassFor('btnDevice')}" id="btnDevice" ${p.outcome === "improved" ? "disabled" : lockAttr}>${pointerTagFor('btnDevice')}${t('hud.device')}</button>
+    <button class="btn-secondary${pendingClassFor('btnConsult')}" id="btnConsult" disabled>${pointerTagFor('btnConsult')}${t('hud.consult')}</button>
+    <button class="${surgeryBtnClass}" id="btnSurgery" ${surgeryBtnAttr} title="${surgeryBtnTitle}">${pointerTagFor('btnSurgery')}${t('hud.surgery')}</button>
+    <button class="btn-ghost" id="btnFullChart">${t('hud.fullChart')}</button>
     <button class="btn-ghost${pendingClassFor('btnTransfer')}" id="btnTransfer" ${lockAttr}>${pointerTagFor('btnTransfer')}收治入院/转床</button>
     ${exitActionBtn}
   </div>
@@ -1650,7 +1844,7 @@ function renderGameHUD() {
   <div class="info-block"><p>点击诊室或病床格子查看患者详情并处理。</p></div>
 </div>`;
     }
-    const opIndices = gameState.shiftType === 'night' ? [1, 2] : [1, 2, 3, 4, 5, 6];
+    const opIndices = gameState.shiftType === 'night' ? [1, 2, 3, 4] : [1, 2, 3, 4, 5, 6, 7, 8, 9];
     const notifHtml = '<div class="notification-stack" id="notifStack" aria-live="polite"></div>';
     const occupied = prefix => gameState.patients.filter(row => row.status==='active' && row.slotKey.startsWith(prefix)).length;
     const start = gameState.shiftType==='day' ? 480 : 1020;
@@ -1677,6 +1871,10 @@ function renderGameHUD() {
         <div class="clock">${formatTime(gameState.gameMinutes)}</div>
         <div class="shift-info">${gameState.shiftType==='day'?'08:00–17:00':'17:00–次日 08:00'}${gameState.examOvertime ? ' · 延时接诊（不再接收新患者）' : gameState.overtimeActive ? ' · 加班中' : ''}</div>
       </div>
+      <button class="hud-help-btn hud-msgbox-btn" id="btnHudMsgbox" type="button" title="消息盒（本班通知记录）" aria-label="打开消息盒">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2"></rect><path d="M3.5 6l6.5 4.8L16.5 6"></path></svg>
+        <span class="hud-msgbox-badge" id="hudMsgboxBadge"></span>
+      </button>
       <button class="hud-help-btn hud-music-btn ${gameState.settings.music ? '' : 'is-muted'}" id="btnHudMusic" type="button" title="${gameState.settings.music ? '静音背景音乐' : '开启 8-bit 背景音乐'}" aria-label="${gameState.settings.music ? '静音背景音乐' : '开启背景音乐'}" aria-pressed="${gameState.settings.music ? 'true' : 'false'}">
         ${gameState.settings.music
             ? '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15V5l8-1.5V13"></path><circle cx="6" cy="15" r="2.2"></circle><circle cx="14" cy="13" r="2.2"></circle></svg>'
@@ -1698,8 +1896,8 @@ function renderGameHUD() {
             return `<li data-examining-patient="${escapeHtml(patient.uid)}"><span>${escapeHtml(patient.name)}</span><span>预计 ${formatTime(due)} 完成</span></li>`;
         }).join('')}</ul>
       </div>` : ''}
-      <div class="slot-section"><h3>${pixel('cross')}${gameState.shiftType === 'night' ? '急诊留观' : '门诊'}<small>${occupied('op-')} / ${opIndices.length}</small></h3><div class="slot-grid ${gameState.shiftType === 'night' ? 'night-op-grid' : ''}">${opIndices.map(i=>renderSlotCell('op-'+String(i).padStart(2,'0'), getPatientBySlot('op-'+String(i).padStart(2,'0')), i)).join('')}</div></div>
-      <div class="slot-section"><h3>${pixel('bed')}病房<small>${occupied('wd-')} / 6</small></h3><div class="slot-grid">${[1,2,3,4,5,6].map(i=>renderSlotCell('wd-'+String(i).padStart(2,'0'), getPatientBySlot('wd-'+String(i).padStart(2,'0')), i)).join('')}</div></div>
+      <div class="slot-section"><h3>${pixel('cross')}${gameState.shiftType === 'night' ? t('hud.er') : t('hud.outpatient')}<small>${occupied('op-')} / ${opIndices.length}</small></h3><div class="slot-grid ${gameState.shiftType === 'night' ? 'night-op-grid' : ''}">${opIndices.map(i=>renderSlotCell('op-'+String(i).padStart(2,'0'), getPatientBySlot('op-'+String(i).padStart(2,'0')), i)).join('')}</div></div>
+      <div class="slot-section"><h3>${pixel('bed')}${t('hud.ward')}<small>${occupied('wd-')} / 6</small></h3><div class="slot-grid">${[1,2,3,4,5,6].map(i=>renderSlotCell('wd-'+String(i).padStart(2,'0'), getPatientBySlot('wd-'+String(i).padStart(2,'0')), i)).join('')}</div></div>
     </div>
     <aside class="patient-history" id="patientHistory" data-patient-id="${p ? escapeHtml(p.uid) : ''}" aria-labelledby="patientHistoryHeading" tabindex="-1">
       <div class="patient-history-header">
@@ -1720,9 +1918,9 @@ function renderGameHUD() {
     </div>
     <div class="hud-more-control" id="hudMoreControl">
       <div class="hud-more-menu ${mobileUIState.moreMenuOpen ? 'open' : ''}" id="hudMoreMenu" role="menu">
-        <button class="btn-secondary hud-menu-item" id="btnStandby15" role="menuitem" ${gameState.rescueOvertime ? 'disabled' : ''}>待命15分钟</button>
-        <button class="btn-secondary hud-menu-item" id="btnStandby30" role="menuitem" ${gameState.rescueOvertime ? 'disabled' : ''}>待命30分钟</button>
-        <button class="btn-ghost hud-menu-item hud-menu-leave" id="btnMenuLeave" role="menuitem">离开</button>
+        <button class="btn-secondary hud-menu-item" id="btnStandby15" role="menuitem" ${gameState.rescueOvertime ? 'disabled' : ''}>${t('hud.standby15')}</button>
+        <button class="btn-secondary hud-menu-item" id="btnStandby30" role="menuitem" ${gameState.rescueOvertime ? 'disabled' : ''}>${t('hud.standby30')}</button>
+        <button class="btn-ghost hud-menu-item hud-menu-leave" id="btnMenuLeave" role="menuitem">${t('hud.leave')}</button>
       </div>
       <button class="mobile-more-trigger ${mobileUIState.moreMenuOpen ? 'open' : ''}" id="btnMobileMore" type="button" aria-label="更多操作（待命与离开）" aria-haspopup="menu" aria-expanded="${mobileUIState.moreMenuOpen ? 'true' : 'false'}">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor">
@@ -1821,7 +2019,9 @@ function renderGameHUD() {
         updateConsultButtonState(p);
     }
 
-    document.getElementById('btnHudSettings').addEventListener('click', openSettingsModal);
+    document.getElementById('btnHudMsgbox')?.addEventListener('click', openMessageBoxModal);
+    if (typeof updateMsgboxBadge === 'function') updateMsgboxBadge();
+    document.getElementById('btnHudSettings').addEventListener('click', () => openSettingsModal());
     document.getElementById('btnDoctor').addEventListener('click', openDoctorModal);
     const btnHudMusic = document.getElementById('btnHudMusic');
     if (btnHudMusic) {
@@ -1831,8 +2031,8 @@ function renderGameHUD() {
             } else {
                 gameState.settings.music = !gameState.settings.music;
             }
+            syncHudMusicButton();
             saveSettings();
-            renderGameHUD();
         });
     }
     const btnHudHelp = document.getElementById('btnHudHelp');
@@ -1975,87 +2175,136 @@ function attachSettingsHorizontalScrollLock(panel) {
     if (body) body.addEventListener('scroll', resetHorizontalScroll, { passive: true });
 }
 
-function openSettingsModal() {
+let activeSettingsTab = 'display';
+
+function openSettingsModal(initialTab = activeSettingsTab) {
+    activeSettingsTab = ['audio', 'display', 'general'].includes(initialTab) ? initialTab : 'display';
     if (typeof syncNormalizedAudioSettings === 'function') {
         syncNormalizedAudioSettings(gameState.settings);
     }
-    let html = `<div class="modal-header"><h2>设置</h2><button class="modal-close" id="modalClose">×</button></div>
-<div class="modal-body modal-body--settings">`;
-    const items = [
-        { key: 'hintsEnabled', label: '提示', type: 'toggle' },
-        { key: 'abbrevTipsEnabled', label: '显示缩写提示', type: 'toggle' },
-        { key: 'sfxVolume', label: '音效音量', type: 'slider', min: 0, max: 100, step: 1 },
-        { key: 'musicVolume', label: '音乐音量', type: 'slider', min: 0, max: 100, step: 1 },
-        { key: 'reduceMotion', label: '减少动效', type: 'toggle' },
-        { key: 'notifAutoDismissSec', label: '通知自动消失', type: 'segmented', values: [
-            { value: 5, label: '5秒' },
-            { value: 8, label: '8秒' },
-            { value: 12, label: '12秒' }
-        ] },
-        { key: 'fontScale', label: '界面文字', type: 'segmented', values: [
-            { value: 90, label: '90%' },
-            { value: 100, label: '100%' },
-            { value: 110, label: '110%' }
-        ] },
-        { key: 'keepUnreadInStack', label: '通知跳转后保留未读', type: 'toggle' }
+    const resolutions = ['1024x640', '1280x720', '1280x850', '1440x900', '1600x900', '1920x1080'];
+    const tabs = [
+        { id: 'display', label: t('settings.tab.display') },
+        { id: 'audio', label: t('settings.tab.audio') },
+        { id: 'general', label: t('settings.tab.general') }
     ];
-    items.forEach(item => {
+    const isWindowed = (gameState.settings.windowMode || 'windowed') === 'windowed';
+    const itemsByTab = {
+        display: [
+            { key: 'windowMode', label: t('settings.windowMode'), type: 'segmented', values: [
+                { value: 'windowed', label: t('settings.windowMode.windowed') },
+                { value: 'borderless', label: t('settings.windowMode.borderless') },
+                { value: 'fullscreen', label: t('settings.windowMode.fullscreen') }
+            ] },
+            { key: 'resolution', label: t('settings.resolution'), type: 'select', disabled: !isWindowed,
+                hint: !isWindowed ? t('settings.resolutionHint') : '',
+                values: resolutions.map(r => ({ value: r, label: r.replace('x', ' × ') })) },
+            { key: 'fontScale', label: t('settings.fontScale'), type: 'segmented', numeric: true, values: [
+                { value: 75, label: '75%' },
+                { value: 90, label: '90%' },
+                { value: 100, label: '100%' },
+                { value: 110, label: '110%' },
+                { value: 125, label: '125%' }
+            ] },
+            { key: 'reduceMotion', label: t('settings.reduceMotion'), type: 'toggle' }
+        ],
+        audio: [
+            { key: 'masterVolume', label: t('settings.masterVolume'), type: 'slider', min: 0, max: 100, step: 1, fallback: 100 },
+            { key: 'musicVolume', label: t('settings.musicVolume'), type: 'slider', min: 0, max: 100, step: 1, fallback: 70 },
+            { key: 'sfxVolume', label: t('settings.sfxVolume'), type: 'slider', min: 0, max: 100, step: 1, fallback: 80 }
+        ],
+        general: [
+            { key: 'language', label: t('settings.language'), type: 'segmented', note: t('settings.languageNote'), values: [
+                { value: 'zh-CN', label: '简体中文' },
+                { value: 'en', label: 'English' }
+            ] },
+            { key: 'hintsEnabled', label: t('settings.hintsEnabled'), type: 'toggle' },
+            { key: 'abbrevTipsEnabled', label: t('settings.abbrevTipsEnabled'), type: 'toggle' },
+            { key: 'notifAutoDismissSec', label: t('settings.notifAutoDismissSec'), type: 'segmented', numeric: true, values: [
+                { value: 5, label: '5s' },
+                { value: 8, label: '8s' },
+                { value: 12, label: '12s' }
+            ] },
+            { key: 'keepUnreadInStack', label: t('settings.keepUnreadInStack'), type: 'toggle' }
+        ]
+    };
+
+    const renderItem = (item) => {
         const val = gameState.settings[item.key];
         if (item.type === 'toggle') {
-            html += `<div class="settings-row">
-    <label>${item.label}</label>
-    <button class="toggle-switch ${val?'on':''}" data-setting="${item.key}" aria-label="${item.label}"></button>
+            return `<div class="settings-row">
+    <label>${escapeHtml(item.label)}</label>
+    <button class="toggle-switch ${val?'on':''}" data-setting="${item.key}" aria-label="${escapeHtml(item.label)}"></button>
   </div>`;
-        } else if (item.type === 'slider') {
+        }
+        if (item.type === 'slider') {
             const pct = typeof normalizeVolumePercent === 'function'
-                ? normalizeVolumePercent(val, item.key === 'sfxVolume' ? 80 : 70)
+                ? normalizeVolumePercent(val, item.fallback ?? 80)
                 : Math.max(0, Math.min(100, Number(val) || 0));
-            html += `<div class="settings-row settings-row--slider">
-    <label for="slider_${item.key}">${item.label}</label>
+            return `<div class="settings-row settings-row--slider">
+    <label for="slider_${item.key}">${escapeHtml(item.label)}</label>
     <div class="volume-slider-control">
-      <input class="volume-slider" id="slider_${item.key}" type="range" min="${item.min}" max="${item.max}" step="${item.step}" value="${pct}" data-slider-key="${item.key}" aria-label="${item.label}" style="--slider-pct:${pct}%">
+      <input class="volume-slider" id="slider_${item.key}" type="range" min="${item.min}" max="${item.max}" step="${item.step}" value="${pct}" data-slider-key="${item.key}" aria-label="${escapeHtml(item.label)}" style="--slider-pct:${pct}%">
       <span class="volume-slider-val ${pct === 0 ? 'is-muted' : ''}" data-slider-val="${item.key}">${pct}%</span>
     </div>
   </div>`;
-        } else if (item.type === 'segmented') {
-            let segHtml = '';
-            item.values.forEach(entry => {
-                const v = typeof entry === 'object' ? entry.value : entry;
-                const label = typeof entry === 'object' ? entry.label : entry;
-                segHtml +=
-                    `<button class="seg-btn ${val===v?'selected':''}" data-seg-key="${item.key}" data-seg-val="${v}">${label}</button>`;
-            });
-            html += `<div class="settings-row settings-row--segmented">
-    <label>${item.label}</label>
-    <div class="segmented">${segHtml}</div>
+        }
+        if (item.type === 'select') {
+            const opts = item.values.map(entry =>
+                `<option value="${escapeHtml(entry.value)}" ${val === entry.value ? 'selected' : ''}>${escapeHtml(entry.label)}</option>`
+            ).join('');
+            return `<div class="settings-row settings-row--select">
+    <div><label for="select_${item.key}">${escapeHtml(item.label)}</label>${item.hint ? `<small class="settings-hint">${escapeHtml(item.hint)}</small>` : ''}</div>
+    <select class="settings-select" id="select_${item.key}" data-select-key="${item.key}" ${item.disabled ? 'disabled' : ''}>${opts}</select>
   </div>`;
         }
-    });
-    html += `<div class="settings-row">
-        <label>新手教程</label>
-        <button class="btn-secondary settings-tutorial-btn" id="btnOpenTutorialFromSettings" type="button">开始教程</button>
+        let segHtml = '';
+        item.values.forEach(entry => {
+            const v = entry.value;
+            segHtml += `<button class="seg-btn ${val===v?'selected':''}" data-seg-key="${item.key}" data-seg-val="${escapeHtml(String(v))}" ${item.numeric ? 'data-seg-num="1"' : ''}>${escapeHtml(entry.label)}</button>`;
+        });
+        return `<div class="settings-row settings-row--segmented">
+    <div><label>${escapeHtml(item.label)}</label>${item.note ? `<small class="settings-hint">${escapeHtml(item.note)}</small>` : ''}</div>
+    <div class="segmented">${segHtml}</div>
+  </div>`;
+    };
+
+    const tabBar = `<div class="settings-tabs" role="tablist">${tabs.map(tab =>
+        `<button type="button" class="settings-tab ${tab.id === activeSettingsTab ? 'is-active' : ''}" role="tab" aria-selected="${tab.id === activeSettingsTab}" data-settings-tab="${tab.id}">${escapeHtml(tab.label)}</button>`
+    ).join('')}</div>`;
+
+    let html = `<div class="modal-header"><h2>${t('settings.title')}</h2><button class="modal-close" id="modalClose" aria-label="${t('settings.done')}">×</button></div>
+${tabBar}
+<div class="modal-body modal-body--settings">
+${itemsByTab[activeSettingsTab].map(renderItem).join('')}`;
+    if (activeSettingsTab === 'general') {
+        html += `<div class="settings-row">
+        <label>${t('settings.tutorial')}</label>
+        <button class="btn-secondary settings-tutorial-btn" id="btnOpenTutorialFromSettings" type="button">${t('settings.startTutorial')}</button>
+    </div>
+    <div class="settings-danger-zone">
+        <h3>${t('settings.resetTitle')}</h3>
+        <p>${t('settings.resetDesc')}</p>
+        <button class="btn-danger" id="btnResetSave">${t('settings.resetBtn')}</button>
     </div>`;
-    html += `<div class="settings-danger-zone">
-        <h3>重置存档</h3>
-        <p>清除全部进度、金币、技能、图鉴与设置，此操作不可恢复。</p>
-        <button class="btn-danger" id="btnResetSave">重置存档</button>
-    </div>`;
-    html +=
-        `</div><div class="modal-actions"><button class="btn-secondary" id="settingsClose">完成</button></div>`;
+    }
+    html += `</div><div class="modal-actions"><button class="btn-secondary" id="settingsClose">${t('settings.done')}</button></div>`;
     showModalHTML(html, { panelClass: 'modal-panel--settings' });
     attachSettingsHorizontalScrollLock(document.querySelector('.modal-panel--settings'));
-    document.getElementById('modalClose').addEventListener('click', closeModal);
-    document.getElementById('settingsClose').addEventListener('click', () => {
-        closeModal();
-        saveSettings();
-        if (gameState.screen === 'game') renderHUD();
+    document.querySelectorAll('[data-settings-tab]').forEach(btn => {
+        btn.addEventListener('click', () => openSettingsModal(btn.dataset.settingsTab));
     });
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('settingsClose').addEventListener('click', closeModal);
     document.querySelectorAll('[data-setting]').forEach(btn => {
         btn.addEventListener('click', () => {
             const key = btn.dataset.setting;
             gameState.settings[key] = !gameState.settings[key];
             btn.classList.toggle('on');
             if (key === 'reduceMotion') applyMotionPreference();
+            if (key === 'hintsEnabled' || key === 'abbrevTipsEnabled') {
+                gameState.settingsNeedHudRefresh = true;
+            }
             saveSettings();
         });
     });
@@ -2069,7 +2318,13 @@ function openSettingsModal() {
                 readout.textContent = `${pct}%`;
                 readout.classList.toggle('is-muted', pct === 0);
             }
-            if (key === 'sfxVolume') {
+            if (key === 'masterVolume') {
+                if (typeof audioEngine !== 'undefined' && typeof audioEngine.setMasterVolume === 'function') {
+                    audioEngine.setMasterVolume(pct);
+                } else {
+                    gameState.settings.masterVolume = pct;
+                }
+            } else if (key === 'sfxVolume') {
                 if (typeof audioEngine !== 'undefined' && typeof audioEngine.setSfxVolume === 'function') {
                     audioEngine.setSfxVolume(pct);
                 } else {
@@ -2087,41 +2342,69 @@ function openSettingsModal() {
                     gameState.settings.music = pct > 0;
                     if (pct > 0) gameState.settings.lastMusicVolume = pct;
                 }
-                const hudMusicBtn = document.getElementById('btnHudMusic');
-                if (hudMusicBtn) {
-                    hudMusicBtn.classList.toggle('is-muted', pct === 0);
-                    hudMusicBtn.setAttribute('aria-pressed', pct > 0 ? 'true' : 'false');
-                }
+                syncHudMusicButton();
             }
             if (isCommit) saveSettings();
         };
         slider.addEventListener('input', () => applySliderValue(slider.value, false));
         slider.addEventListener('change', () => applySliderValue(slider.value, true));
     });
+    document.querySelectorAll('[data-select-key]').forEach(sel => {
+        sel.addEventListener('change', () => {
+            gameState.settings[sel.dataset.selectKey] = sel.value;
+            saveSettings();
+            if (sel.dataset.selectKey === 'resolution' && typeof applyWindowSettings === 'function') {
+                applyWindowSettings();
+            }
+        });
+    });
     document.querySelectorAll('.seg-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             const key = btn.dataset.segKey;
-            const val = parseInt(btn.dataset.segVal, 10);
+            const val = btn.dataset.segNum === '1' ? parseInt(btn.dataset.segVal, 10) : btn.dataset.segVal;
             gameState.settings[key] = val;
             document.querySelectorAll(`.seg-btn[data-seg-key="${key}"]`).forEach(b => b.classList
                 .remove('selected'));
             btn.classList.add('selected');
             if (key === 'fontScale') {
-                document.documentElement.style.setProperty('--font-scale', String(val / 100));
+                if (typeof applyGlobalScale === 'function') applyGlobalScale(val);
+                saveSettings();
+            } else if (key === 'windowMode') {
+                saveSettings();
+                if (typeof applyWindowSettings === 'function') applyWindowSettings();
+                openSettingsModal('display');
+            } else if (key === 'language') {
+                if (typeof applyLanguagePreference === 'function') applyLanguagePreference();
+                saveSettings();
+                renderScreen();
+                openSettingsModal('general');
+            } else {
+                saveSettings();
             }
-            saveSettings();
         });
     });
     document.getElementById('btnOpenTutorialFromSettings')?.addEventListener('click', () => {
         launchTutorialFromSettings();
     });
-    document.getElementById('btnResetSave').addEventListener('click', () => {
-        showModal('重置试玩版存档', '进度、金币、技能、图鉴和设置将全部清除，且无法恢复。', [
+    document.getElementById('btnResetSave')?.addEventListener('click', () => {
+        showModal('重置试玩版存档', '进度、经济、技能、图鉴和设置将全部清除，且无法恢复。', [
             {label:'取消', cls:'btn-secondary', action:closeModal},
             {label:'确认重置', cls:'btn-danger', action: () => dispatch({kind:'reset'})}
         ]);
     });
-    applyStaggerEntrance(document.querySelector('.modal-body'), '.settings-row, .settings-danger-zone', 8);
+}
+
+function syncHudMusicButton() {
+    const btn = document.getElementById('btnHudMusic');
+    if (!btn) return;
+    const on = Boolean(gameState.settings?.music);
+    btn.classList.toggle('is-muted', !on);
+    btn.title = on ? '静音背景音乐' : '开启 8-bit 背景音乐';
+    btn.setAttribute('aria-label', on ? '静音背景音乐' : '开启背景音乐');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.innerHTML = on
+        ? '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15V5l8-1.5V13"></path><circle cx="6" cy="15" r="2.2"></circle><circle cx="14" cy="13" r="2.2"></circle></svg>'
+        : '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15V5l8-1.5V13"></path><circle cx="6" cy="15" r="2.2"></circle><circle cx="14" cy="13" r="2.2"></circle><line x1="3" y1="3" x2="17" y2="17"></line></svg>';
 }
 
 function markAbbreviations(el) {

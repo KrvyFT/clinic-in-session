@@ -220,7 +220,7 @@ const audioEngine = {
         if (!AudioContextClass) return null;
         this.context = new AudioContextClass();
         this.master = this.context.createGain();
-        this.master.gain.value = 0.82;
+        this.master.gain.value = 0.82 * (this.getMasterVolumePercent() / 100);
         this.master.connect(this.context.destination);
 
         // Warm 8-bit shared bus: lowpass filter -> musicMasterGain -> master
@@ -265,6 +265,25 @@ const audioEngine = {
             this.context.resume().catch(() => {});
         }
         return this.context;
+    },
+
+    getMasterVolumePercent() {
+        if (!gameState || !gameState.settings || gameState.settings.masterVolume === undefined) return 100;
+        return normalizeVolumePercent(gameState.settings.masterVolume, 100);
+    },
+
+    setMasterVolume(percent) {
+        const pct = normalizeVolumePercent(percent, 100);
+        gameState.settings.masterVolume = pct;
+        if (this.context && this.master) {
+            const now = this.context.currentTime;
+            try {
+                this.master.gain.cancelScheduledValues(now);
+                this.master.gain.setTargetAtTime(0.82 * (pct / 100), now, 0.04);
+            } catch (_) {
+                this.master.gain.value = 0.82 * (pct / 100);
+            }
+        }
     },
 
     getSfxVolumePercent() {
@@ -354,7 +373,7 @@ const audioEngine = {
         const hasUnstableCritical = activePatients.some(p => p.critical && !p.stabilized);
         if (hasUnstableCritical) return 'critical';
 
-        const slotCap = Math.max(1, Number(state.slotCap) || (state.shiftType === 'night' ? 8 : 12));
+        const slotCap = Math.max(1, Number(state.slotCap) || (state.shiftType === 'night' ? 10 : 15));
         const occupancy = activePatients.length / slotCap;
         const hasWaiting = Array.isArray(state.waitingQueue) && state.waitingQueue.length > 0;
         if (occupancy >= 0.75 || hasWaiting) return 'crowded';
@@ -365,7 +384,7 @@ const audioEngine = {
     isModalOrTutorialOpen() {
         if (typeof document === 'undefined') return false;
         const modal = document.getElementById('modalContainer');
-        if (modal && modal.innerHTML && modal.innerHTML.trim().length > 0) return true;
+        if (modal && modal.childElementCount > 0) return true;
         if (typeof tutorialState !== 'undefined' && tutorialState.active && !tutorialState.suspendedForModal) {
             return true;
         }

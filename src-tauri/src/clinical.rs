@@ -25,14 +25,12 @@ impl Game {
         let night = self.level % 2 == 0;
         let p = &mut self.patients[i];
         let c = p.data();
-        let name = p.name.clone();
         let cost = match kind {
             "physical" => {
                 if p.physical {
                     return Err("已经完成查体".into());
                 }
                 p.physical = true;
-                self.notify(format!("{name} 查体完成"));
                 10
             }
             "exam" => return self.examine(i, choices),
@@ -84,13 +82,14 @@ impl Game {
                     self.stats.consults += 1;
                     p.consulted = true;
                     p.stabilized = true;
-                    self.notify(format!(
-                        "{name} 会诊成功 · {}",
-                        d["name"].as_str().unwrap_or(dept)
-                    ));
+                    self.emit(
+                        "change",
+                        Some(i),
+                        format!("会诊成功 · {}", d["name"].as_str().unwrap_or(dept)),
+                    );
                 } else {
                     self.stats.wrong_treatments += 1;
-                    self.notify(format!("{name} 该科室无法处理此问题"));
+                    self.emit("change", Some(i), "该科室无法处理此问题".into());
                 }
                 if night {
                     25
@@ -137,12 +136,16 @@ impl Game {
                 self.advance(10, false);
                 if self.phase == "game" && self.patients[i].surgery_until > 0 {
                     self.patients[i].surgery_until = self.now + duration;
-                    self.notify(format!("{name} 已预约手术 · 预计 {duration} 分钟后回床"));
+                    self.emit(
+                        "surgery_sched",
+                        Some(i),
+                        format!("已预约手术 · 预计 {duration} 分钟后回床"),
+                    );
                 }
                 return Ok(());
             }
             "admit" | "expedite" => {
-                if kind == "expedite" && !p.slot.starts_with("op-") {
+                if !p.slot.starts_with("op-") {
                     return Err("患者已在病房".into());
                 }
                 let slot = match (kind, self.free_slot(true, false)) {
@@ -169,13 +172,13 @@ impl Game {
                 p.slot = slot;
                 p.needs_admission = true;
                 p.admitted = true;
-                self.notify(format!("{name} 已收治入院"));
+                self.emit("admit", Some(i), "已收治入院".into());
                 15
             }
             "transfer" => {
                 p.status = "transferred_out".into();
                 p.slot.clear();
-                self.notify(format!("{name} 已申请转科"));
+                self.emit("followup", Some(i), "已申请转科".into());
                 15
             }
             "discharge" => {
@@ -210,12 +213,13 @@ impl Game {
         }
         if !pending.is_empty() {
             let p = &mut self.patients[i];
+            if p.pending_exams.is_empty() {
+                p.exam_batch_done.clear();
+            }
             p.exam_from_ward = p.slot.starts_with("wd-");
             p.status = "examining".into();
             p.slot.clear();
             p.pending_exams.extend(pending);
-            let message = format!("{} · 已前往检查，诊室已腾出", p.name);
-            self.notify(message);
             self.assign_waiting();
         }
         Ok(())
@@ -225,6 +229,7 @@ impl Game {
         let p = &mut self.patients[i];
         if !matches!(p.status.as_str(), "active" | "waiting" | "examining") {
             p.pending_exams.clear();
+            p.exam_batch_done.clear();
             return;
         }
         let mut due = Vec::new();
@@ -272,21 +277,26 @@ impl Game {
                     .to_owned();
             }
         }
+        for name in names {
+            if !name.is_empty() && !p.exam_batch_done.iter().any(|n| n == name) {
+                p.exam_batch_done.push(name.to_owned());
+            }
+        }
         let returning = p.status == "examining" && p.pending_exams.is_empty();
         if returning {
             p.status = "waiting".into();
             p.exam_returning = true;
             p.spawn = self.now;
             p.wait = 0;
-        }
-        if !names.is_empty() {
-            let message = format!("{} · 检查结果已回：{}", p.name, names.join("、"));
-            self.notify(message);
-        }
-        if returning {
             self.assign_waiting();
             if self.patients[i].status == "waiting" {
-                self.notify(format!("{} 检查完成，等候空位续诊", self.patients[i].name));
+                let done = std::mem::take(&mut self.patients[i].exam_batch_done);
+                let msg = if done.is_empty() {
+                    "检查已全部完成，等候空位续诊".into()
+                } else {
+                    format!("检查结果已回报：{}，等候空位续诊", done.join("、"))
+                };
+                self.emit("lab", Some(i), msg);
             }
         }
     }
@@ -331,22 +341,32 @@ impl Game {
             p.treatment_tier = plan.tier.into();
             p.harmful = harmful(p);
             let decoys = ids(c, "decoyDrugIds");
+            let helpful: std::collections::HashSet<&str> = plans
+                .iter()
+                .flat_map(|pl| pl.drugs.iter().map(String::as_str))
+                .filter(|id| *id != "no_drug" && !decoys.iter().any(|d| d == id))
+                .collect();
+            p.helpful_extras = p
+                .drugs
+                .iter()
+                .filter(|d| !plan.drugs.contains(d) && helpful.contains(d.as_str()))
+                .count() as i32;
             p.extras = p
                 .drugs
                 .iter()
                 .filter(|d| {
-                    !plan.drugs.contains(d) && !decoys.contains(d) && d.as_str() != "no_drug"
+                    !plan.drugs.contains(d)
+                        && !helpful.contains(d.as_str())
+                        && !decoys.contains(d)
+                        && d.as_str() != "no_drug"
                 })
                 .count() as i32;
             self.stats.harmful += p.harmful;
             self.stats.extras += p.extras;
             // 沿用原版的复杂度上限，治疗成功只降低一级严重程度。
             p.severity = (p.severity - 1).max(0);
-            let extra_drugs = p
-                .drugs
-                .iter()
-                .filter(|d| !plan.drugs.contains(d) && d.as_str() != "no_drug")
-                .count() as i32;
+            let extra_drugs =
+                p.extras + p.drugs.iter().filter(|d| decoys.contains(d)).count() as i32;
             let score = number(&assessment(p, false)["totalScore"]);
             self.doctor.success(
                 &mut self.coins,
@@ -402,7 +422,7 @@ impl Game {
         p.drugs.clear();
         p.devices_confirmed = false;
         p.drugs_confirmed = false;
-        self.notify(format!("{} · {result}", self.patients[i].name));
+        self.emit("change", Some(i), result);
     }
 
     pub(crate) fn settle_surgery(&mut self, i: usize) {
@@ -442,8 +462,7 @@ impl Game {
             "kind":"unindicated","outcome":"unindicated",
             "completedAt":completed,"earlyAtHandoff":early
         }));
-        let message = format!("{} {summary}", p.name);
-        self.notify(message);
+        self.emit("surgery_warn", Some(i), summary);
         self.refresh_rating();
     }
 }
@@ -463,6 +482,7 @@ fn treatment_score(p: &Patient) -> (i32, &'static str) {
             0
         };
         let dx_penalty = if p.treated_wrong_dx { 15 } else { 0 };
+        let helpful_bonus = (p.helpful_extras * 2).min(5);
         let deduction = (p.harmful * 10).min(20) + (p.extras * 3).min(9);
         let floor = if p.treated_wrong_dx || tier_penalty > 0 {
             10
@@ -472,17 +492,17 @@ fn treatment_score(p: &Patient) -> (i32, &'static str) {
         let label = if p.treated_wrong_dx {
             "治疗有效（诊断未确认/有误，奖励折减）"
         } else {
-            match (tier_penalty > 0, deduction > 0) {
-                (false, false) => "治疗完整正确",
-                (false, true) => "治疗有效（含多余用药/仪器）",
-                (true, false) => "非一线/次选方案有效（-10）",
-                (true, true) => "非一线/次选方案有效（-10，含多余用药/仪器）",
+            match (tier_penalty > 0, deduction > 0, helpful_bonus > 0) {
+                (false, false, false) => "治疗完整正确",
+                (false, false, true) => "治疗完整正确（含有效协同用药）",
+                (false, true, _) => "治疗有效（含多余用药/仪器）",
+                (true, false, false) => "非一线/次选方案有效（-10）",
+                (true, false, true) => "非一线/次选方案有效（含有效辅助加分）",
+                (true, true, _) => "非一线/次选方案有效（-10，含多余用药/仪器）",
             }
         };
-        return (
-            (45 - tier_penalty - dx_penalty - deduction).max(floor),
-            label,
-        );
+        let base = (45 - tier_penalty - dx_penalty + helpful_bonus).min(45);
+        return ((base - deduction).max(floor), label);
     }
     if p.drugs_confirmed || p.devices_confirmed {
         let devices = ids(p.data(), "correctDeviceIds");
@@ -540,7 +560,8 @@ fn workup_penalty(count: usize) -> i32 {
     (count.saturating_sub(FREE_WORKUP_EXAMS).min(5) * 2) as i32
 }
 
-// 门诊按原推荐清单结算；病房保留原出院规则，但同样结算过度排查。
+// 门诊按原推荐清单结算；病房出院统一结算完整度（不扣未收治惩罚）。
+#[cfg(test)]
 fn completeness(p: &Patient) -> V {
     assessment(p, true)
 }
@@ -613,19 +634,19 @@ fn assessment(p: &Patient, leaving: bool) -> V {
     let score = (base - penalty).clamp(0, 100);
     let (grade, level, rating) = match score {
         90.. => ("优秀", "excellent", 8),
-        75.. => ("良好", "good", 4),
-        60.. => ("基本完整", "pass", 0),
-        40.. => ("存在遗漏", "warn", -6),
-        _ => ("严重遗漏", "danger", -12),
+        80.. => ("良好", "good", 4),
+        70.. => ("存在不足", "warn", -4),
+        50.. => ("存在遗漏", "warn", -8),
+        _ => ("严重遗漏", "danger", -14),
     };
     // Take the same explicit deduction from the shift score even if the adjusted
     // patient score stays within the same grade. Do not also lower its band reward.
     let points = match (base - (penalty - extra_penalty)).clamp(0, 100) {
         90.. => 40,
-        75.. => 20,
-        60.. => 0,
-        40.. => -30,
-        _ => -60,
+        80.. => 20,
+        70.. => -20,
+        50.. => -40,
+        _ => -70,
     } - extra_penalty;
     json!({"patientName":p.name,"caseTitle":c["title"],"totalScore":score,"baseScore":base,
         "penaltyTotal":penalty,"grade":grade,"gradeLevel":level,"ratingDelta":rating,"scoreDelta":points,
@@ -654,42 +675,54 @@ impl Game {
         let previous_score = number(&p.report["scoreDelta"]);
         let previous_rating = number(&p.report["ratingDelta"]);
         let previous_ward_exam_penalty = number(&p.report["wardExamPenalty"]);
-        let mut adjustment = 0;
-        let mut base_delta = 0;
-        let mut summary = format!("{} 已出院", p.name);
-        if op {
-            // 返院后以本次完整度替换上次奖惩，避免重复得分。
-            self.stats.completeness_score += previous_ward_exam_penalty;
-            p.report = completeness(p);
-            p.report["patientId"] = json!(i);
-            adjustment = number(&p.report["ratingDelta"]) - previous_rating;
-            base_delta = number(&p.report["scoreDelta"]) - previous_score;
-            self.stats.completeness_rating += adjustment;
-            self.stats.completeness_score += base_delta;
+        // 门诊与病房统一结算完整性报告；返院后替换上次奖惩，避免重复得分。
+        let first_finish = p.report["patientId"].is_null();
+        self.stats.completeness_score += previous_ward_exam_penalty;
+        p.report = assessment(p, op);
+        p.report["patientId"] = json!(i);
+        p.report["repeatFinish"] = json!(!first_finish);
+        let adjustment = number(&p.report["ratingDelta"]) - previous_rating;
+        let mut base_delta = number(&p.report["scoreDelta"]) - previous_score;
+        self.stats.completeness_rating += adjustment;
+        self.stats.completeness_score += base_delta;
+        if first_finish {
             self.stats.finished += 1;
-            summary = format!(
-                "{} 诊断完整性 {} 分（{}）",
-                p.name,
-                p.report["totalScore"],
-                p.report["grade"].as_str().unwrap()
-            );
-        } else {
-            if unstable {
-                self.stats.unstable_discharges += 1;
-                base_delta = -30;
-            }
-            let count = workup_count(p);
-            let penalty = workup_penalty(count);
-            let change = penalty - previous_ward_exam_penalty;
-            if penalty > 0 || previous_ward_exam_penalty > 0 {
-                self.stats.completeness_score -= change;
-                base_delta -= change;
-                p.report["wardExamPenalty"] = penalty.into();
-                if change > 0 {
-                    summary.push_str(&format!(" · 额外排查 {count} 项，扣 {change} 分"));
-                }
-            }
         }
+        if !op && unstable {
+            self.stats.unstable_discharges += 1;
+            base_delta -= 30;
+        }
+        let discharge_settlement = if first_finish {
+            let total_score = number(&p.report["totalScore"]);
+            let misdiagnosed = p.correct == Some(false);
+            let treated_effective = p.outcome == "improved";
+            let breakdown_wrong = i32::from(!treated_effective)
+                + i32::from(p.correct.is_none())
+                + i32::from(
+                    p.report["breakdown"]
+                        .as_array()
+                        .and_then(|arr| arr.iter().find(|item| item["key"] == "exams"))
+                        .is_some_and(|item| number(&item["score"]) == 0),
+                )
+                + i32::from(!p.physical);
+            let penalty_wrong = p.report["penalties"].as_array().map_or(0, Vec::len) as i32;
+            Some((
+                p.name.clone(),
+                total_score,
+                breakdown_wrong + penalty_wrong,
+                misdiagnosed,
+                treated_effective,
+            ))
+        } else {
+            None
+        };
+        let summary = format!(
+            "{} {} · 完整性 {} 分（{}）",
+            p.name,
+            if op { "结束诊断" } else { "已出院" },
+            p.report["totalScore"],
+            p.report["grade"].as_str().unwrap()
+        );
         p.monitor = create_monitor(p, self.now, easy, op);
         p.status = "discharged".into();
         p.pending_exams.clear();
@@ -707,9 +740,9 @@ impl Game {
         {
             p.followup = rng.gen_range(earliest..latest);
         }
+        let raw_delta = self.raw_rating() - raw;
         self.refresh_rating();
         let net = self.rating - before;
-        let raw_delta = self.raw_rating() - raw;
         let score_net = self.score - score;
         let receipt = json!({
             "ratingBefore":before,"rawBefore":raw,"scoreBefore":score,"previousRating":previous_rating,
@@ -719,9 +752,25 @@ impl Game {
             "monitoring":self.patients[i].monitor["shouldDeteriorate"],"windowMinutes":5
         });
         self.patients[i].report["receipt"] = receipt;
-        self.notify(format!(
-            "{summary} · 当班净变化 {net:+} · 总分 {score_net:+}"
-        ));
+        if let Some((name, total_score, wrong_items, misdiagnosed, treated_effective)) =
+            discharge_settlement
+        {
+            self.doctor.settle_discharge(
+                &mut self.coins,
+                self.now,
+                &name,
+                total_score,
+                wrong_items,
+                misdiagnosed,
+                treated_effective,
+            );
+            self.check_stress();
+        }
+        self.emit(
+            "followup",
+            Some(i),
+            format!("{summary} · 当班净变化 {net:+} · 总分 {score_net:+}"),
+        );
     }
 }
 
@@ -899,10 +948,8 @@ mod tests {
         g.advance(5, false);
         assert_eq!(g.patients[0].exams.len(), 1);
         assert_eq!(g.patients[0].exams[0]["id"], "psych_mood");
-        assert!(g
-            .notices
-            .iter()
-            .any(|m| m.contains("检查结果已回") && m.contains("情绪与情感评估")));
+        // 尚有未完成检查时，不提前发送回报通知。
+        assert!(!g.notices.iter().any(|m| m.contains("检查结果已回")));
         g.advance(15, true);
         assert_eq!(g.patients[0].exams.len(), 2);
         assert_eq!(g.patients[0].exams[1]["id"], "tsh");
@@ -912,8 +959,11 @@ mod tests {
                 .iter()
                 .filter(|m| m.contains("检查结果已回"))
                 .count(),
-            2
+            1
         );
+        assert!(g.notices.iter().any(|m| m.contains("检查结果已回")
+            && m.contains("情绪与情感评估")
+            && m.contains("甲状腺")));
     }
 
     #[test]
@@ -989,12 +1039,14 @@ mod tests {
         act(&mut g, "exam", &["crp", "hba1c", "bun"]);
         g.advance(60, true);
         act(&mut g, "discharge", &[]);
-        assert_eq!(g.patients[0].report["wardExamPenalty"], 2);
-        assert_eq!(g.stats.completeness_score, -2);
+        assert_eq!(g.patients[0].report["penaltyTotal"], 2);
+        let first_score = g.stats.completeness_score;
+        assert_eq!(first_score, -72);
         g.patients[0].status = "active".into();
         g.patients[0].slot = "wd-01".into();
         act(&mut g, "discharge", &[]);
-        assert_eq!(g.stats.completeness_score, -2);
+        assert_eq!(g.stats.completeness_score, first_score);
+        assert_eq!(g.stats.finished, 1);
     }
 
     #[test]
@@ -1051,7 +1103,7 @@ mod tests {
         act(&mut g, "discharge", &[]);
         assert_eq!(
             (g.stats.completeness_rating, g.stats.completeness_score),
-            (-12, -60)
+            (-14, -70)
         );
         let p = &mut g.patients[0];
         p.status = "active".into();
@@ -1066,7 +1118,7 @@ mod tests {
         act(&mut g, "discharge", &[]);
         let p = &g.patients[0];
         assert_eq!(p.report["totalScore"], 100);
-        assert_eq!(p.report["receipt"]["baseDelta"], 100);
+        assert_eq!(p.report["receipt"]["baseDelta"], 110);
         assert_eq!(
             (g.stats.completeness_rating, g.stats.completeness_score),
             (8, 40)
@@ -1141,6 +1193,7 @@ mod tests {
         g.patients[0].complexity = -35;
         g.patients[0].severity = 2;
         act(&mut g, "admit", &[]);
+        assert!(g.clinical(0, "admit", vec![]).is_err());
         act(&mut g, "surgery", &["burr_hole_drainage"]);
         assert_eq!(g.patients[0].surgery_until, 540);
         g.settle_surgery(0);
@@ -1149,7 +1202,7 @@ mod tests {
         assert_eq!(g.patients[0].complexity, -51);
         act(&mut g, "discharge", &[]);
         assert_eq!(g.stats.unstable_discharges, 1);
-        assert_eq!(g.stats.finished, 0);
+        assert_eq!(g.stats.finished, 1);
     }
 
     #[test]
@@ -1167,7 +1220,8 @@ mod tests {
         assert_eq!(g.patients[0].face, "F1");
         act(&mut g, "discharge", &[]);
         assert_eq!(g.stats.unstable_discharges, 0);
-        assert_eq!(g.patients[0].report["receipt"]["baseDelta"], 0);
+        // 仅诊断 + 治疗 = 70 分（70–79 档 -20），不附加 -30 不稳定出院惩罚。
+        assert_eq!(g.patients[0].report["receipt"]["baseDelta"], -20);
         assert_eq!(g.patients[0].monitor["shouldDeteriorate"], false);
 
         // 2. 门诊中 needs_admission 且 critical 的患者好转后直接离院：不扣未收治入院/危重离院惩罚。
@@ -1187,5 +1241,26 @@ mod tests {
         assert_eq!(g.patients[0].report["penaltyTotal"], 0);
         assert_eq!(g.patients[0].report["totalScore"], 100);
         assert_eq!(g.patients[0].monitor["shouldDeteriorate"], false);
+    }
+
+    #[test]
+    fn outpatient_critical_exam_return_escalates_to_ward_with_two_hour_bonus() {
+        let mut g = game();
+        g.patients[0].slot = "op-01".into();
+        g.patients[0].critical = true;
+        g.patients[0].countdown = 60;
+        act(&mut g, "exam", &["psych_mood"]); // 4~5 分钟
+        g.advance(10, true);
+        let p = &g.patients[0];
+        assert_eq!(p.status, "active");
+        assert!(p.slot.starts_with("wd-"), "got {}", p.slot);
+        assert!(p.admitted);
+        // 原本 60，检查在 484 分完成（精力 100 享 0.8 倍率，5*0.8=4）转病房 +120，
+        // 返回后从 484 扣至 490（6 分钟）= 174；同时验证通知时间戳为 484 而非 490。
+        assert_eq!(p.countdown, 174);
+        assert!(g.notice_log.iter().any(|n| n.kind == "admit"
+            && n.at == 484
+            && n.slot == p.slot
+            && n.text.contains("+2 小时")));
     }
 }

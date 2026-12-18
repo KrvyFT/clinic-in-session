@@ -1,6 +1,6 @@
 use super::*;
 
-pub(super) const COSTS: [i32; 10] = [20, 30, 40, 50, 60, 70, 80, 90, 100, 110];
+pub(super) const COSTS: [i32; 10] = [240, 360, 480, 600, 720, 840, 960, 1080, 1200, 1320];
 
 pub(super) const INTUITION_CHANCE: [u8; 5] = [60, 70, 80, 85, 90];
 pub(super) const INTUITION_MAX: u8 = INTUITION_CHANCE.len() as u8;
@@ -35,7 +35,7 @@ impl Game {
         }
         let price = *COSTS.get(*level as usize).ok_or("技能已满级")?;
         if self.coins < price {
-            return Err("金币不足".into());
+            return Err("经济不足".into());
         }
         *level += 1;
         self.doctor.record(

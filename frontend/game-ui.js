@@ -24,23 +24,23 @@ function titleScreen(stats, canContinue, dataError, note, tip) {
         </button>`;
     return `<main class="title-screen">
         <div class="title-top">
-            <span>${pixel('cross')} 精神科试玩版</span>
+            <span>${pixel('cross')} ${t('app.subtitle')}</span>
             <span>${pixel('star')} ${stats.totalStars} / 24</span>
         </div>
         <div class="title-main">
-            <h1>接诊中</h1>
+            <h1>${t('app.title')}</h1>
             <div class="title-english">Clinic in Session <svg viewBox="0 0 116 25" aria-hidden="true"><path d="M0 14 H32 V10 H37 V14 H43 V21 H48 V3 H53 V24 H58 V14 H69 V10 H74 V14 H116" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
-            ${dataError?'<p role="alert">无法读取病例库</p>':''}
-            <nav class="title-nav" aria-label="主菜单">
-              ${entry('btnCampaign','play','闯关模式',dataError, '第 '+snapshot.unlocked+' / 8 班')}
-              ${entry('btnContinue','resume','继续游戏',!canContinue,canContinue?escapeHtml(note):'暂无存档')}
-              ${entry('btnEndless','lock','无尽模式',true,'未开放')}
-              ${entry('btnEncyclopedia','book','病例图鉴',false,stats.collectedCases+' / '+stats.totalCases)}
-              ${entry('btnSettings','gear','游戏设置')}
+            ${dataError?`<p role="alert">${t('menu.dataError')}</p>`:''}
+            <nav class="title-nav" aria-label="${t('menu.settings')}">
+              ${entry('btnCampaign','play',t('menu.campaign'),dataError, currentLanguage()==='en' ? `Shift ${snapshot.unlocked} / 8` : '第 '+snapshot.unlocked+' / 8 班')}
+              ${entry('btnContinue','resume',t('menu.continue'),!canContinue,canContinue?escapeHtml(note):t('menu.noSave'))}
+              ${entry('btnEndless','star',t('menu.endless'),dataError, snapshot.endless_best > 0 ? (currentLanguage()==='en' ? `Best ${snapshot.endless_best}` : `最高第 ${snapshot.endless_best} 班`) : (currentLanguage()==='en' ? 'Open' : '精神科开放'))}
+              ${entry('btnEncyclopedia','book',t('menu.encyclopedia'),false,stats.collectedCases+' / '+stats.totalCases)}
+              ${entry('btnSettings','gear',t('menu.settings'))}
             </nav>
         </div>
         <footer class="title-footer">
-            <span>↑ ↓　选择　　Enter　确认</span>
+            <span>${t('menu.navHint')}</span>
             <button id="btnRefreshHomeTip" aria-label="换一条值班贴士">${pixel('lamp')}<span id="homeTipText">${escapeHtml(tip)}</span><b>↻</b></button>
         </footer>
     </main>`;
@@ -139,7 +139,7 @@ function doctorBadge() {
 
 function doctorButton() {
     const stress=snapshot.doctor.stress;
-    return `<button id="btnDoctor" class="doctor-button" type="button" aria-haspopup="dialog" aria-label="医生状态，余额 ${snapshot.coins} 金币，压力 ${stress}">
+    return `<button id="btnDoctor" class="doctor-button" type="button" aria-haspopup="dialog" aria-label="医生状态，全局经济 ${snapshot.coins}，压力 ${stress}">
         ${doctorBadge()}<span>医生状态<strong>${coinIcon()}<span id="hudCoins">${snapshot.coins}</span></strong></span>
         <span class="hud-stress ${stress>=80?'danger':''}">压力 ${stress}<span><i style="width:${stress}%"></i></span></span>
     </button>`;

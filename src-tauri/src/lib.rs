@@ -39,6 +39,16 @@ struct PendingExam {
     due_at: i32,
 }
 
+#[derive(Clone, Debug, Serialize, Deserialize)]
+struct Notice {
+    id: u64,
+    at: i32,
+    kind: String,
+    patient: Option<usize>,
+    slot: String,
+    text: String,
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize, Default)]
 struct Patient {
     case: usize,
@@ -71,6 +81,8 @@ struct Patient {
     #[serde(default)]
     pending_exams: Vec<PendingExam>,
     #[serde(default)]
+    exam_batch_done: Vec<String>,
+    #[serde(default)]
     exam_from_ward: bool,
     #[serde(default)]
     exam_returning: bool,
@@ -87,6 +99,8 @@ struct Patient {
     treated_wrong_dx: bool,
     harmful: i32,
     extras: i32,
+    #[serde(default)]
+    helpful_extras: i32,
     consulted: bool,
     surgery_until: i32,
     surgery_id: String,
@@ -130,16 +144,24 @@ pub struct Game {
     #[serde(default)]
     skills: skills::Skills,
     rating: i32,
+    #[serde(default)]
+    rating_clamp_offset: i32,
     score: i32,
     stars: i32,
     progress: [i32; 8],
     unlocked: i32,
+    #[serde(default)]
+    endless_best: i32,
     collection: Vec<usize>,
     #[serde(default)]
     variants: std::collections::BTreeMap<usize, Vec<String>>,
-    settings: V,
+    pub settings: V,
     used_hints: bool,
     notices: Vec<String>,
+    #[serde(default)]
+    notice_log: Vec<Notice>,
+    #[serde(default)]
+    next_notice_id: u64,
     next_arrival: i32,
     #[serde(default)]
     critical_enabled: bool,
@@ -165,15 +187,19 @@ impl Default for Game {
             doctor: Default::default(),
             skills: Default::default(),
             rating: 100,
+            rating_clamp_offset: 0,
             score: Default::default(),
             stars: Default::default(),
             progress: Default::default(),
             unlocked: 1,
+            endless_best: 0,
             collection: Default::default(),
             variants: Default::default(),
-            settings: json!({"hintsEnabled":false,"abbrevTipsEnabled":true,"sfx":true,"sfxVolume":80,"music":true,"musicVolume":70,"lastMusicVolume":70,"reduceMotion":false,"notifAutoDismissSec":8,"fontScale":100,"keepUnreadInStack":false,"tutorialPromptSeen":false}),
+            settings: json!({"hintsEnabled":false,"abbrevTipsEnabled":true,"sfx":true,"sfxVolume":80,"music":true,"musicVolume":70,"lastMusicVolume":70,"masterVolume":100,"windowMode":"windowed","resolution":"1280x850","language":"zh-CN","reduceMotion":false,"notifAutoDismissSec":8,"fontScale":100,"keepUnreadInStack":false,"tutorialPromptSeen":false}),
             used_hints: Default::default(),
             notices: Default::default(),
+            notice_log: Default::default(),
+            next_notice_id: 0,
             next_arrival: Default::default(),
             critical_enabled: false,
             tutorial: Default::default(),
@@ -192,11 +218,37 @@ fn tier(complexity: i32) -> i32 {
         .count() as i32
 }
 impl Game {
-    fn notify(&mut self, msg: String) {
-        self.notices.push(msg);
+    fn emit(&mut self, kind: &str, patient: Option<usize>, text: String) {
+        let (slot, legacy) = match patient.and_then(|idx| self.patients.get(idx)) {
+            Some(p) => {
+                let s = if p.status == "waiting" {
+                    "waiting".to_owned()
+                } else {
+                    p.slot.clone()
+                };
+                (s, format!("{} · {text}", p.name))
+            }
+            None => (String::new(), text.clone()),
+        };
+        self.next_notice_id += 1;
+        self.notice_log.push(Notice {
+            id: self.next_notice_id,
+            at: self.now,
+            kind: kind.into(),
+            patient,
+            slot,
+            text,
+        });
+        if self.notice_log.len() > 80 {
+            self.notice_log.remove(0);
+        }
+        self.notices.push(legacy);
         if self.notices.len() > 80 {
             self.notices.remove(0);
         }
+    }
+    fn notify(&mut self, msg: String) {
+        self.emit("system", None, msg);
     }
     fn easy(&self) -> bool {
         self.difficulty == "easy"
@@ -208,11 +260,18 @@ impl Game {
 }
 impl Game {
     fn allowed(&self) -> bool {
-        self.mode == "campaign"
+        let valid_level = match self.mode.as_str() {
+            "campaign" => (1..=self.unlocked).contains(&self.level),
+            "endless" => self.level >= 1,
+            _ => false,
+        };
+        valid_level
             && self.department == "psychiatry"
             && matches!(self.difficulty.as_str(), "easy" | "normal")
             && (1..=8).contains(&self.unlocked)
-            && (1..=self.unlocked).contains(&self.level)
+    }
+    pub fn settings(&self) -> &V {
+        &self.settings
     }
     pub fn load(s: &str) -> Result<Self, String> {
         let mut g: Self = serde_json::from_str(s).map_err(|e| e.to_string())?;
@@ -226,6 +285,15 @@ impl Game {
             || !g.settings.is_object()
         {
             return Err("此存档不适用于精神科试玩版".into());
+        }
+        // 为旧存档补齐新增的默认设置字段，确保白名单可正常写入。
+        if let (Some(defaults), Some(target)) = (
+            Self::default().settings.as_object(),
+            g.settings.as_object_mut(),
+        ) {
+            for (k, v) in defaults {
+                target.entry(k.clone()).or_insert_with(|| v.clone());
+            }
         }
         // 旧版可能保存了强制双危重开局。保留患者、医嘱和进度，只撤销超出限制的危重状态。
         let mut available = !g.easy() && g.critical_enabled;
@@ -263,8 +331,25 @@ impl Game {
                 let input = a["settings"].as_object().ok_or("设置格式错误")?;
                 for (k, v) in input {
                     let existing = &self.settings[k];
+                    let allowed_string = matches!(
+                        (k.as_str(), v.as_str()),
+                        ("windowMode", Some("windowed" | "fullscreen" | "borderless"))
+                            | (
+                                "resolution",
+                                Some(
+                                    "1024x640"
+                                        | "1280x720"
+                                        | "1280x850"
+                                        | "1440x900"
+                                        | "1600x900"
+                                        | "1920x1080",
+                                ),
+                            )
+                            | ("language", Some("zh-CN" | "en"))
+                    );
                     if existing.is_boolean() && v.is_boolean()
                         || existing.is_number() && v.as_u64().is_some_and(|n| n <= 200)
+                        || allowed_string
                     {
                         self.settings[k] = v.clone();
                     }
@@ -278,19 +363,29 @@ impl Game {
                 self.settings["tutorialPromptSeen"] = true.into();
             }
             "start" => {
+                let mode = a["mode"].as_str().unwrap_or_default();
                 let level = a["level"].as_i64().unwrap_or(1);
-                if a["mode"] != "campaign"
+                let valid_level = match mode {
+                    "campaign" => (1..=self.unlocked as i64).contains(&level),
+                    "endless" => level >= 1 && level <= i32::MAX as i64,
+                    _ => false,
+                };
+                if !valid_level
                     || a["department"] != "psychiatry"
                     || !matches!(a["difficulty"].as_str(), Some("normal" | "easy"))
-                    || !(1..=self.unlocked as i64).contains(&level)
                 {
-                    return Err("试玩版仅开放精神科闯关的简单和普通难度".into());
+                    return Err("试玩版仅开放精神科的简单和普通难度".into());
                 }
+                self.mode = mode.into();
                 self.difficulty = a["difficulty"].as_str().unwrap().into();
                 self.level = level as i32;
                 self.begin()
             }
-            "next" if self.phase == "handoff" && !self.early && self.level < self.unlocked => {
+            "next"
+                if self.phase == "handoff"
+                    && !self.early
+                    && (self.mode == "endless" || self.level < self.unlocked) =>
+            {
                 self.level += 1;
                 self.begin()
             }
