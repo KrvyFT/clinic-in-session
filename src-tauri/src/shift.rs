@@ -16,6 +16,56 @@ fn random_name(male: bool) -> String {
     format!("{}{}", surname, names.choose(&mut rng).unwrap())
 }
 
+fn arrival_weight(case: &V, night: bool, easy: bool) -> f64 {
+    let complexity = case["initialComplexity"].as_i64().unwrap_or(0);
+    if case["critical"] == true {
+        if night {
+            8.
+        } else {
+            6.
+        }
+    } else if !easy && case["canBecomeCritical"] == true {
+        if night {
+            5.
+        } else {
+            4.
+        }
+    } else if complexity <= -60 || case["needsAdmission"] == true {
+        if night {
+            4.
+        } else {
+            3.
+        }
+    } else {
+        1.
+    }
+}
+
+fn arrival_totals(rows: impl Iterator<Item = &'static V>, night: bool) -> (f64, f64) {
+    rows.fold((0., 0.), |(critical, other), c| {
+        let weight = arrival_weight(c, night, false);
+        if c["critical"] == true {
+            (critical + weight, other)
+        } else {
+            (critical, other + weight)
+        }
+    })
+}
+
+fn normal_critical_scale(candidates: &[usize], night: bool) -> f64 {
+    let (base_critical, base_other) = arrival_totals(
+        cases().iter().filter(|c| c["expansionCategory"].is_null()),
+        night,
+    );
+    let (critical, other) = arrival_totals(candidates.iter().map(|&i| &cases()[i]), night);
+    if critical == 0. || base_other == 0. || other == 0. {
+        return 1.;
+    }
+    // Keep adding urgent scenarios from increasing the chance of an immediate
+    // critical arrival in Normal. Do not boost a pool below the legacy ratio.
+    (base_critical * other / (base_other * critical)).clamp(f64::MIN_POSITIVE, 1.)
+}
+
 impl Game {
     fn night(&self) -> bool {
         self.level % 2 == 0
@@ -30,6 +80,16 @@ impl Game {
     }
 
     pub(crate) fn start_shift(&mut self) {
+        self.open_shift(None);
+    }
+
+    pub(crate) fn continue_shift(&mut self) {
+        // 只有正常交班的「下一班」继承一张留观床。重试和新开局不继承。
+        let handoff = self.patients.iter().find(|p| p.can_carry()).cloned();
+        self.open_shift(handoff);
+    }
+
+    fn open_shift(&mut self, handoff: Option<Patient>) {
         self.phase = "game".into();
         (self.now, self.end) = if self.night() {
             (1020, 1920)
@@ -63,6 +123,32 @@ impl Game {
         } else {
             2
         };
+        // Reserve one existing opening slot for a campaign's scripted case.
+        if self.mode == "campaign" {
+            let opener = cases().iter().position(|case| {
+                case["department"] == self.department
+                    && case["campaignOpeningLevel"].as_i64() == Some(i64::from(self.level))
+            });
+            if let Some(index) = opener {
+                self.spawn(index);
+            }
+        }
+        if let Some(mut p) = handoff {
+            // 首诊和监护已结算，保留回报与访谈，不再占用新班危重名额。
+            p.carried = true;
+            p.prior_success = true;
+            p.critical = false;
+            p.countdown = 0;
+            p.spawn = self.now;
+            p.exam_followthrough = false;
+            p.exam_returning = false;
+            self.place(p, true, false);
+            self.emit(
+                "change",
+                Some(self.patients.len() - 1),
+                "上班留观交接 · 继续复评".into(),
+            );
+        }
         for _ in self.patients.len()..count {
             self.arrival();
         }
@@ -113,30 +199,19 @@ impl Game {
         let night = self.night();
         let easy = self.easy();
         let mut rng = rand::thread_rng();
+        let critical_scale = if self.difficulty == "normal" && allow_critical {
+            normal_critical_scale(candidates, night)
+        } else {
+            1.
+        };
         let picked = candidates
             .choose_weighted(&mut rng, |&i| {
                 let c = &cases()[i];
-                let complexity = c["initialComplexity"].as_i64().unwrap_or(0);
+                let weight = arrival_weight(c, night, easy);
                 if c["critical"] == true {
-                    if night {
-                        8
-                    } else {
-                        6
-                    }
-                } else if !easy && c["canBecomeCritical"] == true {
-                    if night {
-                        5
-                    } else {
-                        4
-                    }
-                } else if complexity <= -60 || c["needsAdmission"] == true {
-                    if night {
-                        4
-                    } else {
-                        3
-                    }
+                    weight * critical_scale
                 } else {
-                    1
+                    weight
                 }
             })
             .ok()
@@ -156,7 +231,11 @@ impl Game {
         let lo = c["ageRange"][0].as_i64().unwrap() as i32;
         let hi = c["ageRange"][1].as_i64().unwrap() as i32;
         // 通知按姓名关联患者，避免同一班内两名患者重名。
-        let mut name = random_name(c["sex"] == "male");
+        let mut name = c["fixedName"]
+            .as_str()
+            .filter(|name| !name.trim().is_empty())
+            .map(str::to_owned)
+            .unwrap_or_else(|| random_name(c["sex"] == "male"));
         if self.patients.iter().any(|p| p.name == name) {
             name.push_str(&format!("（{}）", self.patients.len() + 1));
         }
@@ -1002,6 +1081,54 @@ mod tests {
     }
 
     #[test]
+    fn campaign_eighth_opens_with_huang_without_forcing_endless_or_extra_arrivals() {
+        let huang = cases()
+            .iter()
+            .position(|c| c["id"] == "psy_acute_toxic_delirium_huang")
+            .unwrap();
+        let mut g = Game {
+            unlocked: 8,
+            ..Game::default()
+        };
+        for difficulty in ["easy", "normal", "hard", "hell"] {
+            let start = json!({"kind":"start","mode":"campaign","department":"psychiatry","difficulty":difficulty,"level":8});
+            g.apply(&start).unwrap();
+            assert_eq!(
+                (
+                    g.patients[0].case,
+                    g.patients[0].name.as_str(),
+                    g.patients[0].spawn
+                ),
+                (huang, "黄春风", 1020)
+            );
+            assert_eq!(g.patients.len(), 3);
+            assert_eq!(g.patients.iter().filter(|p| p.case == huang).count(), 1);
+            assert_eq!(g.patients[0].critical, g.critical_enabled);
+        }
+        for (mode, level) in [("endless", 8), ("campaign", 7)] {
+            g.apply(&json!({"kind":"start","mode":mode,"department":"psychiatry","difficulty":"easy","level":level})).unwrap();
+            assert!(g.patients.iter().all(|p| p.case != huang));
+        }
+    }
+
+    #[test]
+    fn enlarged_pool_cannot_raise_normal_critical_draw_probability() {
+        let expanded: Vec<_> = (0..cases().len()).collect();
+        for night in [false, true] {
+            let (reference_critical, reference_ordinary) = arrival_totals(
+                cases().iter().filter(|c| c["expansionCategory"].is_null()),
+                night,
+            );
+            let (critical, ordinary) = arrival_totals(cases().iter(), night);
+            let scaled = critical * normal_critical_scale(&expanded, night);
+            assert!(
+                scaled / (scaled + ordinary)
+                    <= reference_critical / (reference_critical + reference_ordinary) + 1e-10
+            );
+        }
+    }
+
+    #[test]
     fn normal_no_forced_critical_on_last_night() {
         let mut g = Game {
             level: 8,
@@ -1183,7 +1310,8 @@ mod tests {
             g.arrival()
         }
         g.arrival();
-        assert_eq!(g.patients.len(), cases().len() - 1);
+        let noncritical = cases().iter().filter(|c| c["critical"] != true).count();
+        assert_eq!(g.patients.len(), noncritical + 1);
         assert!(g.patients.iter().all(|p| p.variant == 0));
     }
 

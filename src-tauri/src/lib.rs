@@ -98,6 +98,8 @@ struct Patient {
     settled_devices: Vec<String>,
     #[serde(default)]
     settled_score: i32,
+    #[serde(default, skip_serializing_if = "V::is_null")]
+    ward_plan_result: V,
     outcome: String,
     #[serde(default)]
     treatment_tier: String,
@@ -123,6 +125,14 @@ struct Patient {
     prevented: bool,
     face: String,
     needs_admission: bool,
+    #[serde(default)]
+    interviewed: bool,
+    #[serde(default)]
+    referral: String,
+    #[serde(default, skip_serializing_if = "V::is_null")]
+    reassessment_result: V,
+    #[serde(default)]
+    carried: bool,
     drugs_confirmed: bool,
     devices_confirmed: bool,
 }
@@ -424,7 +434,9 @@ impl Game {
                     && (self.mode == "endless" || self.level < self.unlocked) =>
             {
                 self.level += 1;
-                self.begin()
+                self.used_hints = self.settings["hintsEnabled"] == true;
+                self.tutorial = false;
+                self.continue_shift()
             }
             "retry" if matches!(self.phase.as_str(), "handoff" | "fail") => self.begin(),
             _ if self.phase != "game" => return Err("请先开始值班".into()),

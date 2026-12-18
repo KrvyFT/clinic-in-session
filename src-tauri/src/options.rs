@@ -40,10 +40,12 @@ impl Game {
  }).collect();
         // 同一 id 在不同病历中可能指向不同的诊断，以诊断文本汇总可开立的药品。
         let mut drug = Vec::new();
-        if let Some(selected) = diagnoses
-            .iter()
-            .find(|o| p.status == "active" && o["id"] == p.diagnosis)
-        {
+        if let Some(selected) = diagnoses.iter().find(|o| {
+            p.status == "active"
+                && o["id"] == p.diagnosis
+                && p.medication_ready()
+                && (c["expansionCategory"].is_null() || !ids(c, "correctDrugIds").is_empty())
+        }) {
             let correct = regimens::primary_plans(p)
                 .into_iter()
                 .flatten()
@@ -58,6 +60,10 @@ impl Game {
                 }
             }
             common_ids.extend(correct.iter().cloned());
+            if c["medicationReview"].is_string() {
+                common_ids.extend(ids(c, "effectiveDrugIds"));
+                common_ids.extend(ids(c, "secondaryDrugIds"));
+            }
             for id in common_ids {
                 if drug.iter().any(|d: &V| d["id"] == id) {
                     continue;
@@ -98,6 +104,9 @@ impl Game {
                 .take(5.min(6usize.saturating_sub(device.len())))
                 .map(|d| choice(d, false)),
         );
+        if c["expansionCategory"].is_string() && needed.is_empty() {
+            device.clear();
+        }
         let mut surgery: Vec<_> = surgeries().iter().map(|s| choice(s, false)).collect();
         let hash = c["baseCaseId"]
             .as_str()
@@ -150,7 +159,48 @@ impl Game {
                 }
             }
         }
-        json!({ "diagnosis":diagnosis,"drug":drug,"device":device,"surgery":surgery,"exam":exam })
+        let mut result = json!({ "diagnosis":diagnosis,"drug":drug,"device":device,"surgery":surgery,"exam":exam });
+        if c["interview"].is_object() {
+            result["interviewMinutes"] = self.minutes(5).into();
+        }
+        if let Some(rows) = c["carePlan"].as_array() {
+            result["careMinutes"] = self.minutes(10).into();
+            result["care"] = json!(rows
+                .iter()
+                .map(|o| json!({
+                    "id":o["id"], "label":o["label"], "hint":show && o["correct"]==true
+                }))
+                .collect::<Vec<_>>());
+        }
+        let review = &c["reassessment"];
+        if let Some(rows) = review["options"].as_array() {
+            let missing = p.reassessment_requirements();
+            result["reassessment"] = if missing.is_empty() && p.reassessment_result.is_null() {
+                let choices: Vec<_> = rows
+                    .iter()
+                    .map(|o| json!({"id":o["id"],"label":o["label"]}))
+                    .collect();
+                json!({"missing":missing,"choices":choices,"situation":review["situation"]})
+            } else {
+                json!({"missing":missing})
+            };
+        }
+        let plan = &c["wardPlan"];
+        if plan.is_object() {
+            let missing = p.ward_plan_requirements();
+            result["wardPlan"] = if missing.is_empty() && p.ward_plan_result.is_null() {
+                let choices: Vec<_> = plan["options"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .map(|row| json!({"id":row["id"],"label":row["label"],"group":row["group"]}))
+                    .collect();
+                json!({"situation":plan["situation"],"choices":choices,"missing":missing})
+            } else {
+                json!({"missing":missing})
+            };
+        }
+        result
     }
     pub fn view(&self) -> V {
         let mut state = serde_json::to_value(self).unwrap();

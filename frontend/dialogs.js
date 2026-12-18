@@ -470,7 +470,7 @@ function openDrugModal(patientId) {
         <div class="modal-header"><h2>用药 · ${escapeHtml(p.name)}</h2>
             <button class="modal-close" id="modalClose" aria-label="关闭">×</button></div>
         <p class="drug-diagnosis">当前诊断：<strong>${escapeHtml(diagnosis.label)}</strong></p>
-        <p class="drug-muted">能开立不等于有评分规则。提示里可能有可互相替代的方案，不必全选。</p>
+        <p class="drug-muted">${p.caseData.medicationReview ? '模拟专科复核 · 单选，不代表现实处方。' + escapeHtml(p.caseData.medicationReview) : '能开立不等于有评分规则。提示里可能有可互相替代的方案，不必全选。'}</p>
         <input type="search" class="pharmacy-search" id="drugSearch" aria-label="搜索药品"
             placeholder="搜索药名、商品名、拼音或首字母" autocomplete="off">
         <div class="modal-body" id="drugList">${intuitionNote(choices)}
@@ -529,6 +529,13 @@ function openDrugModal(patientId) {
     for (const {button, id} of rows) {
         button.addEventListener('click', () => {
             const select = !selected.has(id);
+            if (select && p.caseData.medicationReview) {
+                selected.clear();
+                for (const row of rows) {
+                    row.button.classList.remove('selected');
+                    row.button.setAttribute('aria-checked', 'false');
+                }
+            }
             if (select) selected.add(id);
             else selected.delete(id);
             button.classList.toggle('selected', select);
@@ -728,4 +735,43 @@ function openDoctorModal() {
         </div>`, {panelClass:'doctor-panel'});
     document.getElementById('modalClose').addEventListener('click', closeModal);
     document.getElementById('btnSkills').addEventListener('click', () => openSkillsModal());
+}
+
+function openWardPlanModal(patient) {
+    const plan = patient.options.wardPlan;
+    if (!plan?.choices || patient.ward_plan_result) return;
+    const group = (key, title) => `<fieldset><legend>${title}</legend>
+        ${plan.choices.filter(choice => choice.group === key).map(choice => `
+        <p><label class="exam-option">
+            <input type="checkbox" value="${escapeHtml(choice.id)}">
+            ${escapeHtml(choice.label)}
+        </label></p>`).join('')}
+    </fieldset>`;
+    showModalHTML(`
+        <div class="modal-header"><h2>留观处置 · ${escapeHtml(patient.name)}</h2>
+            <button class="modal-close" id="modalClose" aria-label="关闭">×</button></div>
+        <div class="modal-body" id="wardPlanForm"><p>${escapeHtml(plan.situation)}</p>
+            ${group('drug', '用药（避免重复镇静）')}
+            ${group('care', '处置与去向')}
+            <p class="doctor-note">提交后记录本次决定，不会自动转床。</p>
+        </div>
+        <div class="modal-actions"><button class="btn-secondary" id="wardPlanCancel">取消</button>
+            <button class="btn-primary" id="wardPlanConfirm">提交留观处置</button></div>`);
+    document.getElementById('modalClose')?.addEventListener('click', closeModal);
+    document.getElementById('wardPlanCancel').addEventListener('click', closeModal);
+    document.getElementById('wardPlanConfirm').addEventListener('click', () => {
+        const choices = [...document.querySelectorAll('#wardPlanForm input:checked')].map(input => input.value);
+        closeModal();
+        clinical(patient, 'ward_plan', choices);
+    });
+}
+
+function renderWardPlanResult(patient) {
+    const result = patient.ward_plan_result;
+    if (!result) return '';
+    return `<div class="info-block" data-ward-plan-result>
+        <h4>留观处置记录</h4>
+        <p>${escapeHtml((result.labels || []).join('、') || '未选择医嘱')}</p>
+        <p>用药 ${result.medication} / 10 · 处置 ${result.care} / 10</p>
+    </div>`;
 }

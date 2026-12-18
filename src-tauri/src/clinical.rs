@@ -11,6 +11,72 @@ fn number(value: &V) -> i32 {
     value.as_i64().unwrap_or_default() as i32
 }
 
+impl Patient {
+    // 专科方案是可选的复核情境。读档后依据现有接诊记录重新判断，无需新存档字段。
+    pub(super) fn medication_ready(&self) -> bool {
+        !self.data()["medicationReview"].is_string()
+            || (self.correct == Some(true) && self.physical && self.interviewed)
+    }
+
+    pub(super) fn can_carry(&self) -> bool {
+        self.data()["reassessment"].is_object()
+            && self.reassessment_result.is_null()
+            && !self.carried
+            && self.status == "active"
+            && self.slot.starts_with("wd-")
+            && self.outcome == "improved"
+            && self.stabilized
+            && !self.unstable
+            && self.correct == Some(true)
+            && !self.treated_wrong_dx
+            && self.report.is_null()
+    }
+
+    pub(super) fn reassessment_requirements(&self) -> Vec<&'static str> {
+        let mut missing = Vec::new();
+        if self.correct != Some(true) {
+            missing.push("确认首诊诊断");
+        }
+        if self.outcome != "improved" || !self.stabilized || self.unstable {
+            missing.push("完成首诊治疗并稳定病情");
+        }
+        if !self.slot.starts_with("wd-") {
+            missing.push("收治入院");
+        }
+        if !self.interviewed {
+            missing.push("完成知情人访谈");
+        }
+        let review = &self.data()["reassessment"];
+        if ids(review, "requiredExamIds")
+            .iter()
+            .any(|id| !self.exams.iter().any(|e| e["id"] == *id))
+        {
+            missing.push(review["examPrompt"].as_str().unwrap_or("等待复评检查回报"));
+        }
+        missing
+    }
+
+    pub(super) fn ward_plan_requirements(&self) -> Vec<&'static str> {
+        let mut missing = Vec::new();
+        if self.correct != Some(true) {
+            missing.push("确认首诊诊断");
+        }
+        if self.outcome != "improved" || self.treated_wrong_dx {
+            missing.push("完成首诊监护");
+        }
+        if !self.slot.starts_with("wd-") {
+            missing.push("收治入院");
+        }
+        if ids(&self.data()["wardPlan"], "requiredExamIds")
+            .iter()
+            .any(|id| !self.exams.iter().any(|exam| exam["id"] == *id))
+        {
+            missing.push("等待肾功能和血气回报");
+        }
+        missing
+    }
+}
+
 impl Game {
     pub(crate) fn clinical(
         &mut self,
@@ -26,6 +92,70 @@ impl Game {
         let p = &mut self.patients[i];
         let c = p.data();
         let cost = match kind {
+            "interview" => {
+                if !c["interview"].is_object() || p.interviewed || !choices.is_empty() {
+                    return Err("没有可追加的知情人访谈".into());
+                }
+                p.interviewed = true;
+                5
+            }
+            "care" => {
+                let id = single()?;
+                let option = c["carePlan"]
+                    .as_array()
+                    .and_then(|rows| rows.iter().find(|o| o["id"] == id))
+                    .ok_or("无效的转介方案")?;
+                if !p.interviewed || p.correct != Some(true) || p.outcome == "improved" {
+                    return Err("请先完成访谈和正确诊断，已完成治疗不能重复结算".into());
+                }
+                p.referral = option["label"].as_str().unwrap_or_default().into();
+                if option["correct"] == true {
+                    // 走非药物路线时只结算本次评估，不把之前的失败医嘱当作有效处方。
+                    p.outcome = "improved".into();
+                    p.treatment_tier = "referral".into();
+                    p.drugs.clear();
+                    p.devices.clear();
+                    p.settled_drugs.clear();
+                    p.settled_devices.clear();
+                    p.drugs_confirmed = false;
+                    p.devices_confirmed = false;
+                    if p.critical && !p.stabilized {
+                        self.stats.stabilized += 1;
+                    }
+                    p.stabilized = true;
+                    p.unstable = false;
+                    p.countdown = 0;
+                    p.severity = (p.severity - 1).max(0);
+                    p.settled_score = treatment_score(p).0;
+                    self.stats.correct_treatments += 1;
+                    let score = number(&assessment(p, false)["totalScore"]);
+                    self.doctor.success(&mut self.coins, self.now, p, score, 0);
+                    self.emit("change", Some(i), "评估转介完成".into());
+                } else {
+                    self.stats.wrong_treatments += 1;
+                    self.emit("change", Some(i), "转介方向不符，请结合访谈重新评估".into());
+                }
+                10
+            }
+            "reassess" => {
+                let id = single()?;
+                let option = c["reassessment"]["options"]
+                    .as_array()
+                    .and_then(|rows| rows.iter().find(|o| o["id"] == id))
+                    .ok_or("无效的复评方案")?;
+                if !p.reassessment_result.is_null() || !p.reassessment_requirements().is_empty() {
+                    return Err("复评条件未满足或已提交".into());
+                }
+                let points = number(&option["points"]);
+                p.reassessment_result = json!({"label":option["label"],"points":points});
+                self.stats.completeness_score += points;
+                self.emit(
+                    "change",
+                    Some(i),
+                    format!("留观复评 · 当班基础分 +{points}"),
+                );
+                5
+            }
             "physical" => {
                 if p.physical {
                     return Err("已经完成查体".into());
@@ -36,6 +166,9 @@ impl Game {
             "exam" => return self.examine(i, choices),
             "diagnosis" => {
                 let id = single()?;
+                if p.carried {
+                    return Err("交接患者已完成首诊，请继续留观复评".into());
+                }
                 // 诊断更正或返院后再次开具诊断时，先撤销上一笔计分，避免同一患者重复累计。
                 match p.correct {
                     Some(true) => {
@@ -97,7 +230,79 @@ impl Game {
                     20
                 }
             }
+            "ward_plan" => {
+                let plan = &p.data()["wardPlan"];
+                let options = plan["options"].as_array().ok_or("本病例没有留观处置")?;
+                if !p.ward_plan_result.is_null() {
+                    return Err("留观处置已提交".into());
+                }
+                if !p.ward_plan_requirements().is_empty() {
+                    return Err("先完成首诊、收治和留观检查".into());
+                }
+                let mut selected = Vec::new();
+                for (n, id) in choices.iter().enumerate() {
+                    if choices[..n].contains(id) {
+                        return Err("选项重复".into());
+                    }
+                    selected.push(
+                        options
+                            .iter()
+                            .find(|row| row["id"] == *id)
+                            .ok_or("未知留观医嘱")?,
+                    );
+                }
+                let meds: Vec<_> = selected
+                    .iter()
+                    .filter(|row| row["group"] == "drug")
+                    .collect();
+                // Exactly one suitable medicine can score; stacking or choosing an unsuitable one cannot.
+                let medication = if meds.len() == 1 {
+                    number(&meds[0]["points"])
+                } else {
+                    0
+                };
+                let care: i32 = selected
+                    .iter()
+                    .filter(|row| row["group"] == "care")
+                    .map(|row| number(&row["points"]))
+                    .sum();
+                let labels: Vec<_> = selected.iter().map(|row| row["label"].clone()).collect();
+                p.ward_plan_result = json!({"medication":medication,"care":care,"labels":labels});
+                p.settled_score = treatment_score(p).0;
+                self.emit(
+                    "change",
+                    Some(i),
+                    format!("留观处置：用药 {medication}/10 · 处置 {care}/10"),
+                );
+                5
+            }
             "drug" | "device" => {
+                if c["expansionCategory"].is_string() {
+                    let route = if kind == "drug" {
+                        "correctDrugIds"
+                    } else {
+                        "correctDeviceIds"
+                    };
+                    if ids(c, route).is_empty() {
+                        return Err("本病例不支持此路线，请查看评估转介".into());
+                    }
+                    if kind == "drug" {
+                        if !p.medication_ready() {
+                            return Err("请完成查体、访谈和正确诊断后复核药物方案".into());
+                        }
+                        single()?;
+                    }
+                } else if c["carePlan"].is_array()
+                    && ids(c, "correctDrugIds").is_empty()
+                    && ids(c, "correctDeviceIds").is_empty()
+                    && ids(c, "effectiveDrugIds").is_empty()
+                    && ids(c, "secondaryDrugIds").is_empty()
+                    && c["effectiveRegimens"]
+                        .as_array()
+                        .is_none_or(|rows| rows.is_empty())
+                {
+                    return Err("本病例请完成知情人访谈和评估转介，不以药物或仪器结算".into());
+                }
                 if p.outcome == "improved" {
                     return Err("患者已完成有效治疗".into());
                 }
@@ -111,6 +316,7 @@ impl Game {
                     p.devices = choices;
                     p.devices_confirmed = true;
                 }
+                p.referral.clear();
                 self.evaluate_orders(i);
                 if kind == "drug" {
                     5
@@ -515,7 +721,16 @@ fn treatment_score(p: &Patient) -> (i32, &'static str) {
             }
         };
         let base = (45 - tier_penalty - dx_penalty + helpful_bonus).min(45);
-        return ((base - deduction).max(floor), label);
+        let score = (base - deduction).max(floor);
+        if p.data()["wardPlan"].is_object() {
+            let followup =
+                number(&p.ward_plan_result["medication"]) + number(&p.ward_plan_result["care"]);
+            return (
+                (score * 25 / 45 + followup).clamp(0, 45),
+                "首诊监护与留观处置分阶段计分",
+            );
+        }
+        return (score, label);
     }
     if p.drugs_confirmed || p.devices_confirmed {
         let devices = ids(p.data(), "correctDeviceIds");
@@ -661,10 +876,23 @@ fn assessment(p: &Patient, leaving: bool) -> V {
         50.. => -40,
         _ => -70,
     } - extra_penalty;
+    let referral = p.treatment_tier == "referral";
+    let tx_detail = if referral {
+        format!("已完成转介 · {}", p.referral)
+    } else if c["wardPlan"].is_object() {
+        let medication = number(&p.ward_plan_result["medication"]);
+        let care = number(&p.ward_plan_result["care"]);
+        format!(
+            "首诊监护 {} / 25；留观用药 {medication} / 10；留观处置 {care} / 10",
+            tx - medication - care
+        )
+    } else {
+        tx_status.to_owned()
+    };
     json!({"patientName":p.name,"caseTitle":c["title"],"totalScore":score,"baseScore":base,
         "penaltyTotal":penalty,"grade":grade,"gradeLevel":level,"ratingDelta":rating,"scoreDelta":points,
         "breakdown":[
-            {"key":"treatment","label":"用药 / 仪器治疗","score":tx,"max":45,"detail":tx_status},
+            {"key":"treatment","label":if referral {"评估转介"}else{"用药 / 仪器治疗"},"score":tx,"max":45,"detail":tx_detail},
             {"key":"diagnosis","label":"临床诊断","score":dx,"max":25,"detail":dx_status},
             {"key":"exams","label":"辅助检查","score":exam_score,"max":20,"detail":details},
             {"key":"physical","label":"体格检查","score":physical,"max":10,"detail":if p.physical {"已完成查体"}else{"未进行查体"}}
@@ -1184,14 +1412,31 @@ mod tests {
                 g.spawn(case);
                 g.apply(&json!({"kind":"diagnosis","i":0,"choices":[c["correctDiagnosisId"]]}))
                     .unwrap();
+                if c["medicationReview"].is_string() {
+                    g.apply(&json!({"kind":"interview","i":0})).unwrap();
+                    g.apply(&json!({"kind":"physical","i":0})).unwrap();
+                }
                 let drugs = if c["id"] == "ext_psychiatry_9694f079" {
                     g.apply(&json!({"kind":"physical","i":0})).unwrap();
                     json!(["quetiapine"])
                 } else {
                     c["correctDrugIds"].clone()
                 };
-                g.apply(&json!({"kind":"drug","i":0,"choices":drugs}))
-                    .unwrap();
+                if drugs.as_array().is_some_and(|orders| !orders.is_empty()) {
+                    g.apply(&json!({"kind":"drug","i":0,"choices":drugs}))
+                        .unwrap();
+                } else if ids(c, "correctDeviceIds").is_empty() {
+                    let route = c["carePlan"]
+                        .as_array()
+                        .unwrap()
+                        .iter()
+                        .find(|row| row["correct"] == true)
+                        .unwrap();
+                    g.apply(&json!({"kind":"interview","i":0,"choices":[]}))
+                        .unwrap();
+                    g.apply(&json!({"kind":"care","i":0,"choices":[route["id"]]}))
+                        .unwrap();
+                }
                 if !ids(c, "correctDeviceIds").is_empty() {
                     g.apply(&json!({"kind":"device","i":0,"choices":c["correctDeviceIds"]}))
                         .unwrap();

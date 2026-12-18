@@ -76,6 +76,12 @@ const workup=require('../database/psychiatry/exams.json').resultsByCase;
  assert.equal(await page.locator('.skill-track i').count(),25);
  await shot('skills');
  await click('#modalClose');
+ // Fix the legacy pharmacology fixture; the expanded random pool also contains referral-only cases.
+ await page.evaluate(async ()=>{
+   const {cases,options,checks,departments,drugs,devices,surgeries,abbreviations,...save}=snapshot;
+   save.patients=[{...save.patients[0],case:0,slot:'op-01',critical:false,status:'active'}];
+   await dispatch({kind:'test_restore',save});
+ });
  await click('.slot-cell:not(.empty-slot)');
  assert.equal(await page.locator('.game-shell kbd,[aria-keyshortcuts]').count(),0);
  await page.keyboard.press('w');
@@ -289,6 +295,117 @@ const workup=require('../database/psychiatry/exams.json').resultsByCase;
    await page.getByText('提前离岗',{exact:true}).click();
    await page.waitForSelector('#btnSettleMenu');
  }
+ for (const index of [92,108,109,1]) {
+   await page.evaluate(async index=>{
+     const state=await window.rust({kind:'start',department:'psychiatry',difficulty:'normal',mode:'endless',level:1});
+     const {cases,options,checks,departments,drugs,devices,surgeries,abbreviations,...save}=state;
+     resetPanels();
+     save.notices=[];
+     save.patients=[{...save.patients[0],case:index,age:index>=108?cases[index].ageRange[0]:index===92?13:76,name:index===92?'林宇':index===108?'新病例测试':'黄祥',critical:false,slot:'op-01',status:'active'}];
+     await dispatch({kind:'test_restore',save});
+     selectPatient('0');
+   },index);
+   assert.equal(await page.locator('#patientHistoryBody').getByText('知情人访谈（虚构补充）').count(),0);
+   await click('#btnInterview');
+   await page.locator('#patientHistoryBody').getByText('知情人访谈（虚构补充）').waitFor();
+   assert.equal(await page.locator('#btnInterview').count(),0);
+   const choice=await page.evaluate(async index=>{
+     const c=getSelectedPatient().caseData;
+     await dispatch({kind:'diagnosis',i:0,choices:[c.correctDiagnosisId]});
+     if(index!==1) return c.carePlan.find(o=>o.correct).id;
+     await dispatch({kind:'drug',i:0,choices:c.correctDrugIds});
+     await dispatch({kind:'device',i:0,choices:c.correctDeviceIds});
+     await dispatch({kind:'admit',i:0});
+     await dispatch({kind:'exam',i:0,choices:['cmp','glu']});
+     await dispatch({kind:'standby',minutes:30});
+     selectPatient('0');
+     return c.reassessment.options.find(o=>o.points===10).id;
+   },index);
+   if(index===109){
+     assert(await page.isDisabled('#btnDrug'));
+     await click('#btnPhysicalExam');
+     await page.waitForFunction(()=>getSelectedPatient().physical);
+     await click('#btnDrug');
+     await click('#drugCommon [data-drug-choice=methylphenidate]');
+     await click('#drugCommon [data-drug-choice=atomoxetine]');
+     assert.equal(await page.locator('[data-drug-choice][aria-checked=true]').count(),1);
+     await click('#drugConfirm');
+     await page.waitForFunction(()=>getSelectedPatient().treatmentTier==='secondary');
+     assert.equal(await page.evaluate(()=>getSelectedPatient().settledScore),35);
+     continue;
+   }
+   assert.equal(await page.locator('#patientHistoryBody').getByText('旧病历辅助检查记录').count(),0);
+   await click('#btnCareJump');
+   assert(await page.locator('#careDetails').evaluate(el=>el.getBoundingClientRect().top < window.innerHeight));
+   await shot(index===92?'care':'reassessment');
+   const form=index!==1?'#careForm':'#reassessForm';
+   await page.locator(form+' input[value="'+choice+'"]').check();
+   await click(form+' button');
+   if(index!==1) {
+     await page.waitForFunction(()=>getSelectedPatient().outcome==='improved');
+     assert.equal(await page.locator('#careForm').count(),0);
+     assert.match(await page.locator('#narrativeScroll').innerText(),/已完成评估转介/);
+     await click('#btnMenuLeave');
+     await page.getByText('提前离岗',{exact:true}).click();
+     await click('#btnShiftReview');
+     const chart=page.locator('#reviewPatientChart');
+     if(index===92) assert.match(await chart.getByText('旧病历辅助检查记录',{exact:true}).locator('..').textContent(),/IQ 60/);
+     if(index===108) await chart.getByText('精神状态检查',{exact:true}).waitFor();
+     assert.match(await chart.innerText(),/知情人访谈/);
+   } else {
+     await page.waitForSelector('[data-reassessment-result]');
+     assert.match(await page.locator('[data-reassessment-result]').innerText(),/10 \/ 10/);
+   }
+ }
+ // The fictional case displays completed baseline checks, but reveals the authored continuation only in review.
+ await page.evaluate(async ()=>{
+   const state=await window.rust({kind:'start',department:'psychiatry',difficulty:'normal',mode:'endless',level:1});
+   const {cases,options,checks,departments,drugs,devices,surgeries,abbreviations,...save}=state;
+   resetPanels();
+   save.notices=[];
+   const i=cases.findIndex(c=>c.id==='psy_acute_toxic_delirium_huang');
+   save.patients=[{...save.patients[0],case:i,age:17,name:'黄春风',critical:false,slot:'op-01',status:'active'}];
+   await dispatch({kind:'test_restore',save});
+   selectPatient('0');
+ });
+ const history=page.locator('#patientHistoryBody');
+ assert.match(await history.getByText('到院已完成检查',{exact:true}).locator('..').textContent(),/6\.4 mmol/);
+ assert.equal(await history.getByText('急诊病程续记（预设剧情）',{exact:true}).count(),0);
+ const answerTitle='参考答案与解析';
+ assert.equal(await page.getByText(answerTitle,{exact:true}).count(),0);
+ assert.equal(await page.locator('#btnWardPlan').count(),0);
+ await page.evaluate(async ()=>{
+   const c=getSelectedPatient().caseData;
+   await dispatch({kind:'diagnosis',i:0,choices:[c.correctDiagnosisId]});
+   await dispatch({kind:'device',i:0,choices:c.correctDeviceIds});
+   await dispatch({kind:'admit',i:0});
+   await dispatch({kind:'exam',i:0,choices:['renal','abg']});
+   await dispatch({kind:'standby',minutes:30});
+   selectPatient('0');
+ });
+ await click('#btnWardPlan');
+ assert.match(await page.locator('#wardPlanForm').innerText(),/持续重度酸中毒/);
+ for(const id of ['lorazepam_iv','icu','renal_support']) {
+   await page.locator('#wardPlanForm input[value="'+id+'"]').check();
+ }
+ await click('#wardPlanConfirm');
+ await page.waitForSelector('[data-ward-plan-result]');
+ assert.match(await page.locator('[data-ward-plan-result]').innerText(),/8 \/ 10.*10 \/ 10/);
+ assert.equal(await page.locator('#btnWardPlan').count(),0);
+ await click('#btnDischarge');
+ await click('[data-notif-type=finish_diag]');
+ await page.locator('.modal-body').getByText(answerTitle,{exact:true}).click();
+ assert.match(await page.locator('.modal-body .completeness-list').last().innerText(),/43 \/ 45/);
+ assert.match(await page.locator('.modal-body .case-answer').innerText(),/意识.*阵挛.*不计首诊分/s);
+ await click('#completenessDetailClose');
+ await click('#btnMenuLeave');
+ await page.getByText('提前离岗',{exact:true}).click();
+ await click('#btnShiftReview');
+ const followup=page.locator('#reviewPatientChart').getByText('急诊病程续记（预设剧情）',{exact:true});
+ assert.match(await followup.locator('..').textContent(),/酸中毒.*不代表已清除可疑毒物/);
+ const reviewAnswer=page.locator('#reviewPatientChart').getByText(answerTitle,{exact:true});
+ await reviewAnswer.click();
+ assert.match(await page.locator('#reviewPatientChart .case-answer').innerText(),/血糖.*酸中毒/s);
  assert.deepEqual(errors,[]);
  console.log('PASS desktop UI + Rust engine');
  }catch(e){console.error((await page.locator('body').innerText()).slice(-600));await shot('failure');throw e}

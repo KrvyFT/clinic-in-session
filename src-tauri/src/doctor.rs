@@ -163,7 +163,9 @@ impl Doctor {
                 format!("治疗好转 · {score} 分"),
                 (score / 5).clamp(1, 20),
             );
-            self.record(coins, at, &p.name, "有效用药".into(), 5);
+            if p.drugs.iter().any(|id| id != "no_drug") {
+                self.record(coins, at, &p.name, "有效用药".into(), 5);
+            }
         }
         self.excess(coins, at, p, extra);
         self.adjust(-6, 0, 3, 4);

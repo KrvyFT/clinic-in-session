@@ -253,6 +253,22 @@ function renderDiagnosisReview(report, patient) {
     `;
 }
 
+// Authored educational answers are only rendered after discharge or in shift review.
+function renderCaseAnswer(patient) {
+    const sections = patient?.caseData?.formalChart?.reviewAnswer;
+    if (!Array.isArray(sections) || sections.length === 0) return '';
+    const rows = sections.map(section => `
+        <section class="chart-section">
+            <h3>${escapeHtml(section.title)}</h3>
+            <p>${escapeHtml(section.text)}</p>
+        </section>`).join('');
+    return `<details class="review-chart-wrap case-answer">
+        <summary>参考答案与解析</summary>
+        ${rows}
+        <p class="chart-disclaimer">虚构教学病例 · 非真实诊疗建议</p>
+    </details>`;
+}
+
 function openCompletenessDetailModal(report, patient) {
     if (!report) return;
     const ratingSign = report.ratingDelta > 0 ? '+' : '';
@@ -289,6 +305,7 @@ function openCompletenessDetailModal(report, patient) {
             </div>
             ${report.repeatFinish ? '<p class="doctor-note" style="margin:6px 0 8px;">返院重结：仅更新评分，经济与压力不重复计入。</p>' : ''}
             <div class="review-grid completeness-list">${renderDiagnosisReview(report, patient)}</div>
+            ${renderCaseAnswer(patient)}
             ${renderDischargeReceipt(report.receipt, report)}
             <div class="completeness-list">${breakdownHtml}</div>
             ${penaltiesHtml}
@@ -340,6 +357,9 @@ function formatPendingOrderNote(p) {
 }
 
 function formatTreatmentFeedback(p) {
+    if (p.referral) return p.treatmentTier === 'referral'
+        ? `已完成评估转介：${p.referral}（虚构情境）`
+        : `已选转介：${p.referral}。尚未完成评估，可重新选择。`;
     if (p.outcome === 'improved') {
         const { drugs, devices } = effectivePatientOrders(p);
         const noDrugCase = drugs.every(id => id === 'no_drug')
@@ -431,10 +451,20 @@ function renderPatientChart(p, body, type = p.slotKey?.startsWith('wd-') ? 'admi
     fields.push(['__visitTime', '就诊时间'], ['__deptLabel', '科别']);
     if (type === 'admission') fields.push(['demographics', '一般项目']);
     fields.push(...commonFields);
+    if (p.interviewed && caseData.interview) {
+        chart.__interview = `${caseData.interview.speaker}：${caseData.interview.text}`;
+        fields.push(['__interview', '知情人访谈（虚构补充）']);
+    }
     if (type === 'admission') fields.push(...admissionExtraAfterAllergy);
     fields.push(...afterAllergy);
+    fields.push(['mentalStateExam', '精神状态检查'], ['medicationHistory', '用药史'], ['developmentHistory', '发育史']);
+    if (type === 'outpatient' && chart.reproductiveContext) fields.push(['reproductiveContext', '月经与生育相关史']);
     if (type === 'admission') fields.push(...admissionExam);
-    fields.push(...ending);
+    fields.push(['arrivalTestsRecorded', '到院已完成检查'], ...ending);
+    if (gameState.screen === 'shift_review') {
+        fields.push(['archivedExamEvidence', '旧病历辅助检查记录']);
+        fields.push(['followupNote', '急诊病程续记（预设剧情）']);
+    }
     let html = `<div class="chart-type-switch" role="group" aria-label="病历类型">
         <button data-chart-type="outpatient" class="${type === 'outpatient' ? 'selected' : ''}" aria-pressed="${type === 'outpatient'}">门急诊</button>
         <button data-chart-type="admission" class="${type === 'admission' ? 'selected' : ''}" aria-pressed="${type === 'admission'}">入院记录</button>
@@ -452,6 +482,7 @@ function renderPatientChart(p, body, type = p.slotKey?.startsWith('wd-') ? 'admi
         if (!['__visitTime','__deptLabel','demographics','recordSignedBy'].includes(key)) value=chartText(p,value);
         html += `<section class="chart-section"><h3>${label}</h3><p>${escapeHtml(value)}</p></section>`;
     });
+    if (gameState.screen === 'shift_review') html += renderCaseAnswer(p);
     html += `${renderVisitSupplement(p)}
     ${chart.sourceNote ? `<p class="chart-source">资料来源：${escapeHtml(chart.sourceNote)}</p>` : ''}
     <p class="chart-disclaimer">虚构教学病例 · 非真实诊疗建议</p>`;
