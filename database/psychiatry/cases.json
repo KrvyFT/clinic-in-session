@@ -62,6 +62,12 @@
         "result": "大致正常",
         "displayName": "电解质面板（电解质）",
         "timeCost": 20
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分18分（重度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
@@ -120,14 +126,14 @@
       "pastHistory": "否认抑郁症确诊",
       "allergyHistory": "否认药物过敏",
       "personalHistory": "职员；压力大",
-      "maritalObstetricHistory": "已婚；月经史：周期大致规律，近期无异常阴道流血（教学设定）",
+      "maritalObstetricHistory": "已婚；月经史：周期大致规律，近期无异常阴道流血",
       "familyHistory": "母亲焦虑倾向",
       "physicalExam": "T 36.6℃ P 92 次/分 R 18 次/分 BP 128/78 mmHg。焦虑面容。",
       "specialtyExam": "精神检查：自知力存在；已完成安全评估",
       "auxExamsOnArrival": "心电图正常；促甲状腺激素（TSH）待查",
       "preArrivalImpression": "心悸失眠待查",
       "arrivalPlanNote": "心理评估；排除器质性疾病；药物治疗评估【审】",
-      "recordSignedBy": "门诊医师（系统）",
+      "recordSignedBy": "门诊医师",
       "sourceNote": "教学虚构",
       "archivedExamEvidence": "心电图正常"
     },
@@ -164,8 +170,20 @@
       "etizolam",
       "tofisopam",
       "propranolol",
-      "lorazepam"
-    ]
+      "lorazepam",
+      "clobazam"
+    ],
+    "interview": {
+      "speaker": "伴侣",
+      "text": "她晚上总要反复确认门窗和水电，夜里两三点还会听见心跳声醒来，前阵子体检说心脏没什么问题。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合焦虑障碍倾向核心焦虑与躯体症状，长期维持以一线SSRI/SNRI为主；苯二氮䓬类仅限短期急性期辅助控制症状，注意避免依赖。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "psy_delirium_01",
@@ -230,6 +248,12 @@
         "result": "排除颅内急性病变",
         "displayName": "头颅计算机断层扫描（头颅 CT）",
         "timeCost": 25
+      },
+      {
+        "id": "mmse_moca",
+        "result": "当前存在急性意识障碍/定向波动，认知筛查易受注意崩解影响，建议先行病因处理并在稳定后复测对比。",
+        "displayName": "认知筛查量表（MMSE / MoCA）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -241,7 +265,7 @@
       },
       {
         "id": "ad",
-        "label": "阿尔茨海默病（仅此）",
+        "label": "阿尔茨海默病",
         "correct": false,
         "primaryDept": "psychiatry"
       },
@@ -298,7 +322,7 @@
       "auxExamsOnArrival": "可有外院正常头颅 CT",
       "preArrivalImpression": "精神行为异常待查（谵妄？痴呆加重？）",
       "arrivalPlanNote": "生命支持，系统排查诱因，避免不必要镇静",
-      "recordSignedBy": "急诊/门诊医师（系统）",
+      "recordSignedBy": "急诊/门诊医师",
       "sourceNote": "无可靠公开 URL；教学虚构病例。",
       "reviewAnswer": [
         {
@@ -344,7 +368,14 @@
           "points": 10
         }
       ]
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.nice.org.uk/guidance/cg103/chapter/Recommendations"
+    ],
+    "medicationNote": "针对谵妄（急性脑病，需查因）优先处理原发躯体或药源性病因与生命体征支持，药物仅在必要时小剂量短期控制严重激越或危急并发症。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "psy_depression_01",
@@ -403,12 +434,18 @@
         "result": "无明显异常",
         "displayName": "脑电图（EEG）",
         "timeCost": 30
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分23分（重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
       {
         "id": "mdd",
-        "label": "抑郁发作（心境障碍）",
+        "label": "抑郁发作",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -460,14 +497,14 @@
       "pastHistory": "可有既往发作与用药史",
       "allergyHistory": "否认",
       "personalHistory": "职业与应激因素去标识改写",
-      "maritalObstetricHistory": "已婚；月经史：初潮约 13 岁，周期 28–30 天，经期 4–5 天，量中，无痛经加重；末次月经约 2 周前（教学设定）",
+      "maritalObstetricHistory": "已婚；月经史：初潮约 13 岁，周期 28–30 天，经期 4–5 天，量中，无痛经加重；末次月经约 2 周前",
       "familyHistory": "可询问精神疾病家族史",
       "physicalExam": "生命体征大致正常；神经系统查体无定位体征；精神检查：情感低落，自知力可部分受损。",
       "specialtyExam": "精神检查要点（情感、思维、自知力、风险评估简化）",
       "auxExamsOnArrival": "外院脑 CT/EEG 可正常（加引号）",
       "preArrivalImpression": "情绪障碍待查，需排除器质性疾病",
       "arrivalPlanNote": "完善甲功等，安全评估，专科治疗",
-      "recordSignedBy": "急诊/门诊医师（系统）",
+      "recordSignedBy": "急诊/门诊医师",
       "sourceNote": "改编自公开病例《精神科病例标准化病人——抑郁症（重庆医科大学）》，URL：https://csc.cqmu.edu.cn/info/1044/1233.htm。已去标识，虚构教学用途。"
     },
     "sourceNote": "改编自公开病例《精神科病例标准化病人——抑郁症（重庆医科大学）》，URL：https://csc.cqmu.edu.cn/info/1044/1233.htm。已去标识，虚构教学用途。",
@@ -505,8 +542,20 @@
       "doxepin",
       "trimipramine",
       "maprotiline",
-      "moclobemide"
-    ]
+      "moclobemide",
+      "nefazodone"
+    ],
+    "interview": {
+      "speaker": "丈夫",
+      "text": "大概从入秋开始她就不愿出门买菜，早上五点多醒着发呆，总说自己连家里的事都拖累人。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合抑郁发作（心境障碍）严重度与伴随症状，优先选用一线SSRI/SNRI足量足疗程治疗；若疗效不佳或存在禁忌，可考虑非一线抗抑郁药或增效策略。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "psy_insomnia_01",
@@ -571,6 +620,12 @@
         "result": "大致正常",
         "displayName": "心电图（ECG）",
         "timeCost": 10
+      },
+      {
+        "id": "psg",
+        "result": "PSG示入睡潜伏期延长至约68分钟，睡眠效率下降至64%，夜间微觉醒次数增多，AHI正常。",
+        "displayName": "多导睡眠监测（PSG）",
+        "timeCost": 30
       }
     ],
     "diagnosisOptions": [
@@ -624,7 +679,7 @@
     "chartType": "outpatient",
     "formalChart": {
       "chiefComplaintFormal": "入睡困难早醒 2 月",
-      "presentIllness": "工作压力后入睡困难、早醒，白天疲劳。无严重抑郁与自杀意念（本例）。",
+      "presentIllness": "工作压力后入睡困难、早醒，白天疲劳。无严重抑郁与自杀意念。",
       "pastHistory": "否认精神疾病史",
       "allergyHistory": "否认药物过敏",
       "personalHistory": "偶饮酒",
@@ -635,7 +690,7 @@
       "auxExamsOnArrival": "无",
       "preArrivalImpression": "失眠",
       "arrivalPlanNote": "睡眠卫生教育；必要时短程药物【审】",
-      "recordSignedBy": "门诊医师（系统）",
+      "recordSignedBy": "门诊医师",
       "sourceNote": "教学虚构"
     },
     "sourceNote": "教学虚构",
@@ -664,8 +719,20 @@
       "mirtazapine",
       "agomelatine",
       "mianserin",
-      "hydroxyzine"
-    ]
+      "hydroxyzine",
+      "flunitrazepam"
+    ],
+    "interview": {
+      "speaker": "配偶",
+      "text": "他一到晚上十点就上床翻身，手机早就放下不用了，白天开会打哈欠，周末也补不回来。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.nice.org.uk/guidance/ng215/chapter/recommendations"
+    ],
+    "medicationNote": "结合失眠障碍入睡及维持障碍特点，优先非苯二氮䓬类或DORA类一线助眠药，苯二氮䓬类及镇静性抗抑郁药作为非一线短期审慎选用。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "psy_nms_01",
@@ -705,7 +772,7 @@
         "id": "ck",
         "result": "肌酸激酶显著升高",
         "displayName": "肌酸激酶（CK）",
-        "timeCost": 20
+        "timeCost": 25
       },
       {
         "id": "cbc",
@@ -797,17 +864,17 @@
       "demographics": "男，汉族；病史由家属陈述",
       "chiefComplaintFormal": "抗精神病治疗后高热、肌僵、意识障碍 2 天",
       "presentIllness": "精神科用药后出现高热、全身肌肉强直、大汗与意识变差，进行性加重。",
-      "pastHistory": "精神障碍，近期调整抗精神病药（教学）",
+      "pastHistory": "精神障碍，近期调整抗精神病药",
       "allergyHistory": "否认",
       "personalHistory": "无特殊",
-      "maritalObstetricHistory": "未婚或已婚（教学设定）",
+      "maritalObstetricHistory": "未婚或已婚",
       "familyHistory": "否认",
       "physicalExam": "超高热、肌僵、自主神经紊乱、意识模糊",
       "specialtyExam": "精神/急诊：NMS 评估与停药",
-      "auxExamsOnArrival": "CK 升高线索（教学）",
+      "auxExamsOnArrival": "CK 升高线索",
       "preArrivalImpression": "高热伴肌僵、意识障碍待查（感染？药物反应？中暑？）",
       "arrivalPlanNote": "停嫌疑药、降温补液监护、完善 CK 与感染排查",
-      "recordSignedBy": "急诊医师（系统）",
+      "recordSignedBy": "急诊医师",
       "sourceNote": "教学改编，非公开原始病例"
     },
     "sourceNote": "教学改编，非公开原始病例",
@@ -847,7 +914,18 @@
         "dantrolene",
         "lorazepam"
       ]
-    ]
+    ],
+    "interview": {
+      "speaker": "母亲",
+      "text": "昨天换药加量以后他突然大汗淋漓，摸上去烫得吓人，喊他名字也不怎么应，胳膊掰都掰不动。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.nice.org.uk/guidance/cg103/chapter/Recommendations"
+    ],
+    "medicationNote": "针对抗精神病药恶性综合征（NMS）优先处理原发躯体或药源性病因与生命体征支持，药物仅在必要时小剂量短期控制严重激越或危急并发症。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "psy_bipolar_mania_01",
@@ -906,12 +984,24 @@
         "result": "肾功能正常（碳酸锂用药前基线）",
         "displayName": "肾功能（BUN/Cr）",
         "timeCost": 20
+      },
+      {
+        "id": "ymrs",
+        "result": "YMRS总分25分，情绪高涨/易激惹、睡眠需求减少及言语活动增多明显。",
+        "displayName": "杨氏躁狂评定量表（YMRS）",
+        "timeCost": 10
+      },
+      {
+        "id": "tdm_lithium_valproate",
+        "result": "当前未见明确碳酸锂或丙戊酸维持用药记录，基线血药浓度阴性（双相情感障碍（躁狂发作）启药前留样，建议达稳态5–7天复查）。",
+        "displayName": "心境稳定剂血药浓度（血锂 / 丙戊酸）",
+        "timeCost": 20
       }
     ],
     "diagnosisOptions": [
       {
         "id": "bipolar_mania",
-        "label": "双相情感障碍（躁狂发作）",
+        "label": "双相情感障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -970,7 +1060,7 @@
       "auxExamsOnArrival": "TSH/FT4 正常，头颅 CT 阴性，肾功电解质基线正常",
       "preArrivalImpression": "双相情感障碍，目前为躁狂发作",
       "arrivalPlanNote": "收治精神科病房防冲动与财产风险；予碳酸锂联合奥氮平规范稳境控制急性躁狂，严禁单用抗抑郁药，定期监测血锂浓度及甲功肾功【审】",
-      "recordSignedBy": "精神科值班医师（系统）",
+      "recordSignedBy": "精神科值班医师",
       "sourceNote": "改编自《中国双相障碍防治指南》精神科公开临床教学病例，已去标识",
       "archivedExamEvidence": "TSH/FT4 正常，头颅 CT 阴性，肾功电解质基线正常"
     },
@@ -998,7 +1088,18 @@
       "loxapine",
       "zuclopenthixol",
       "zotepine"
-    ]
+    ],
+    "interview": {
+      "speaker": "妹妹",
+      "text": "以前他低落时闷在房里一个月不出门，这几天突然连夜给朋友群发投资方案，一劝就摔门吼人。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.nhs.uk/mental-health/conditions/cyclothymia/"
+    ],
+    "medicationNote": "结合双相情感障碍（躁狂发作）当前发作相别，优先选用心境稳定剂或具循证依据的非典型抗精神病药，注意监测血药浓度及代谢指标，避免单用抗抑郁药诱发转相。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "psy_panic_01",
@@ -1051,12 +1152,18 @@
         "result": "TSH 正常（排除甲状腺功能亢进）",
         "displayName": "促甲状腺激素（TSH）",
         "timeCost": 20
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分15分（重度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
       {
         "id": "panic_disorder",
-        "label": "惊恐障碍（急性焦虑发作）",
+        "label": "惊恐障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -1116,7 +1223,7 @@
       "auxExamsOnArrival": "ECG 窦性心律正常，cTn 阴性，TSH 正常",
       "preArrivalImpression": "惊恐障碍",
       "arrivalPlanNote": "排除器质性心肺急症后，予艾司西酞普兰小剂量起始巩固治本，短期按需小剂量阿普唑仑缓解急性惊恐，联合 CBT 呼吸放松与认知重建【审】",
-      "recordSignedBy": "精神科门诊医师（系统）",
+      "recordSignedBy": "精神科门诊医师",
       "sourceNote": "改编自《中国焦虑障碍防治指南》惊恐障碍公开临床教学病例，已去标识",
       "archivedExamEvidence": "ECG 窦性心律正常，cTn 阴性，TSH 正常"
     },
@@ -1146,7 +1253,18 @@
       "hydroxyzine",
       "propranolol",
       "pregabalin"
-    ]
+    ],
+    "interview": {
+      "speaker": "同事",
+      "text": "上周例会她脸色刷白捂着胸口往外冲，缓了二十分钟又好好的，最近宁愿早起打车也不肯进地铁站。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合惊恐障碍（急性焦虑发作）核心焦虑与躯体症状，长期维持以一线SSRI/SNRI为主；苯二氮䓬类仅限短期急性期辅助控制症状，注意避免依赖。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "ext_psychiatry_048d81d8",
@@ -1199,12 +1317,30 @@
         "result": "言语增多，曾发短信骚扰同事；住院10天后仍话多、反复纠缠医师。",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表21分、阴性量表21分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
+      },
+      {
+        "id": "ymrs",
+        "result": "YMRS总分24分，情绪高涨/易激惹、睡眠需求减少及言语活动增多明显。",
+        "displayName": "杨氏躁狂评定量表（YMRS）",
+        "timeCost": 10
+      },
+      {
+        "id": "tdm_lithium_valproate",
+        "result": "当前未见明确碳酸锂或丙戊酸维持用药记录，基线血药浓度阴性（躁狂发作伴精神病性症状（疑似）启药前留样，建议达稳态5–7天复查）。",
+        "displayName": "心境稳定剂血药浓度（血锂 / 丙戊酸）",
+        "timeCost": 20
       }
     ],
     "diagnosisOptions": [
       {
         "id": "mania_with_psychosis",
-        "label": "躁狂发作伴精神病性症状（疑似）",
+        "label": "躁狂发作伴精神病性症状",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -1294,7 +1430,14 @@
     "interview": {
       "speaker": "同事",
       "text": "那天下班都散了，她还在楼下拉着我讲第二天怎么分工。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合躁狂发作伴精神病性症状（疑似）病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_065cdbf9",
@@ -1352,6 +1495,12 @@
         "id": "psych_cognition",
         "result": "注意力难以集中",
         "displayName": "定向、注意与记忆评估",
+        "timeCost": 5
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分16分（中重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
         "timeCost": 5
       }
     ],
@@ -1456,12 +1605,20 @@
       "doxepin",
       "trimipramine",
       "maprotiline",
-      "moclobemide"
+      "moclobemide",
+      "nefazodone"
     ],
     "interview": {
       "speaker": "室友",
       "text": "这周我出门上早课时她已经醒了，中午回来她还穿着睡衣。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合抑郁发作严重度与伴随症状，优先选用一线SSRI/SNRI足量足疗程治疗；若疗效不佳或存在禁忌，可考虑非一线抗抑郁药或增效策略。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_08fd5653",
@@ -1513,6 +1670,12 @@
         "id": "cbc",
         "result": "血常规大致正常",
         "displayName": "血常规（CBC）",
+        "timeCost": 15
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表24分、阴性量表20分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
         "timeCost": 15
       }
     ],
@@ -1578,7 +1741,7 @@
       "auxExamsOnArrival": "脑电图未见明显异常；头颅 CT 未见明显器质性病变；血常规大致正常",
       "preArrivalImpression": "精神分裂症？器质性精神障碍待排",
       "arrivalPlanNote": "转精神科进一步评估，完善精神检查及量表，评估住院指征，抗精神病药物治疗并家属陪护",
-      "recordSignedBy": "门诊医师（系统）",
+      "recordSignedBy": "门诊医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "脑电图未见明显异常；头颅 CT 未见明显器质性病变；血常规大致正常"
     },
@@ -1600,7 +1763,18 @@
       "sulpiride",
       "haloperidol",
       "perphenazine"
-    ]
+    ],
+    "interview": {
+      "speaker": "母亲",
+      "text": "他半年前还能和发小约球，后来天天反锁在卧室，夜里经常听见里面嘀咕，问他跟谁说话也不理。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合精神分裂症病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "ext_psychiatry_0a58bb2b",
@@ -1659,6 +1833,12 @@
         "result": "电解质大致正常",
         "displayName": "电解质面板（电解质）",
         "timeCost": 20
+      },
+      {
+        "id": "panss",
+        "result": "受缄默、违拗或姿势保持限制，访谈条目多数无法引出，仅能记录外显行为观察项。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -1725,7 +1905,7 @@
       "auxExamsOnArrival": "急诊血常规、电解质、甲状腺功能及脑电图未见明显异常。",
       "preArrivalImpression": "缄默拒食待查：紧张型精神分裂症？器质性脑病？",
       "arrivalPlanNote": "收精神科住院，完善精神检查及器质性病因筛查，评估木僵、拒食及脱水风险，予抗精神病药及苯二氮䓬类治疗。",
-      "recordSignedBy": "精神科医师（系统）",
+      "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "急诊血常规、电解质、甲状腺功能及脑电图未见明显异常。"
     },
@@ -1764,7 +1944,18 @@
         "lorazepam",
         "aripiprazole"
       ]
-    ]
+    ],
+    "interview": {
+      "speaker": "丈夫",
+      "text": "她只要一停药不出两周就会僵在床上不吃不喝，上次住院调整后能正常做饭接孩子，自己却嫌麻烦不想吃。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合精神分裂症紧张型病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "ext_psychiatry_0acebe66",
@@ -1829,6 +2020,12 @@
         "result": "未报告显著心境发作",
         "displayName": "情绪与情感评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS访谈记录：信念局限于伴侣不忠，未报告幻觉或思维紊乱，日常工作与一般社交仍维持。本病例未设定分量表数值。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -1923,7 +2120,14 @@
     "interview": {
       "speaker": "伴侣",
       "text": "上周一起吃饭，他把我前一天回家的时间问了好几遍，饭都凉了。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合妄想障碍病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_0ef4c4e1",
@@ -1994,6 +2198,18 @@
         "result": "很难开始及完成日常任务，食欲下降，坐立不安，有自杀未遂史",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分20分（重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
+        "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表28分、阴性量表22分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -2121,7 +2337,14 @@
     "interview": {
       "speaker": "妹妹",
       "text": "上周日她把菜洗好了却迟迟不开火，一直问我是不是买贵了。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合分裂情感性障碍，抑郁型病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_1731cf2a",
@@ -2179,6 +2402,12 @@
         "id": "psych_cognition",
         "result": "自觉容易忘记物品放置处，工作时注意难以维持。",
         "displayName": "定向、注意与记忆评估",
+        "timeCost": 5
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分16分（中重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
         "timeCost": 5
       }
     ],
@@ -2280,8 +2509,20 @@
       "doxepin",
       "trimipramine",
       "maprotiline",
-      "moclobemide"
-    ]
+      "moclobemide",
+      "nefazodone"
+    ],
+    "interview": {
+      "speaker": "姐姐",
+      "text": "她离婚好几年一直挺独立，是去年底才慢慢瘦下来的，饭做完自己一口不动，最近连最喜欢养的阳台花也全枯了。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合重性抑郁障碍严重度与伴随症状，优先选用一线SSRI/SNRI足量足疗程治疗；若疗效不佳或存在禁忌，可考虑非一线抗抑郁药或增效策略。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_17684c0d",
@@ -2334,12 +2575,18 @@
         "result": "因上述体验而不敢上班。",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表26分、阴性量表22分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
       {
         "id": "referential_delusions",
-        "label": "精神病性障碍待分型（关系妄想）",
+        "label": "精神病性障碍待分型",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -2428,7 +2675,14 @@
     "interview": {
       "speaker": "同事",
       "text": "上个月我在车站碰到她，她说车上有人在说她，连着两班都没上。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合精神病性障碍待分型（关系妄想）病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_19e11556",
@@ -2493,12 +2747,18 @@
         "result": "未见颅内占位、出血及明显异常",
         "displayName": "头颅计算机断层扫描（头颅 CT）",
         "timeCost": 25
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表26分、阴性量表28分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
       {
         "id": "schizophrenia",
-        "label": "精神分裂症（急性期）",
+        "label": "精神分裂症",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -2560,7 +2820,7 @@
       "auxExamsOnArrival": "血常规、电解质、血糖、甲状腺功能未见明显异常；头颅 CT 未见颅内占位及出血。",
       "preArrivalImpression": "急性精神病性障碍，需排除器质性及物质所致精神障碍",
       "arrivalPlanNote": "精神科会诊，保护性约束及监护，排除器质性疾病后予抗精神病药物控制兴奋躁动",
-      "recordSignedBy": "急诊医师（系统）",
+      "recordSignedBy": "急诊医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "血常规、电解质、血糖、甲状腺功能未见明显异常；头颅 CT 未见颅内占位及出血。"
     },
@@ -2608,7 +2868,18 @@
         "aripiprazole",
         "lorazepam"
       ]
-    ]
+    ],
+    "interview": {
+      "speaker": "弟弟",
+      "text": "前几天他连着三晚没合眼，把家里窗帘全拉死说楼下有人盯梢，昨晚摔碎茶几时力气大得三个人拉不住。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合精神分裂症（急性期）病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "ext_psychiatry_1eaaf0bb",
@@ -2667,6 +2938,18 @@
         "result": "前期回避交往，近期话多并主动频繁与人打招呼",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "ymrs",
+        "result": "YMRS总分24分，情绪高涨/易激惹、睡眠需求减少及言语活动增多明显。",
+        "displayName": "杨氏躁狂评定量表（YMRS）",
+        "timeCost": 10
+      },
+      {
+        "id": "tdm_lithium_valproate",
+        "result": "当前未见明确碳酸锂或丙戊酸维持用药记录，基线血药浓度阴性（双相障碍，当前考虑躁狂发作启药前留样，建议达稳态5–7天复查）。",
+        "displayName": "心境稳定剂血药浓度（血锂 / 丙戊酸）",
+        "timeCost": 20
       }
     ],
     "diagnosisOptions": [
@@ -2763,7 +3046,14 @@
     "interview": {
       "speaker": "同学",
       "text": "这周她把我们几个人的记录都揽过去了，我说按原来分工就好，她一下就火了。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.nhs.uk/mental-health/conditions/cyclothymia/"
+    ],
+    "medicationNote": "结合双相障碍，当前考虑躁狂发作当前发作相别，优先选用心境稳定剂或具循证依据的非典型抗精神病药，注意监测血药浓度及代谢指标，避免单用抗抑郁药诱发转相。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_1f34c0cf",
@@ -2815,6 +3105,12 @@
         "id": "psych_thought",
         "result": "认为部分癌症早期表现与自身相符",
         "displayName": "思维内容与过程评估",
+        "timeCost": 5
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分14分（中度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
         "timeCost": 5
       }
     ],
@@ -2913,8 +3209,20 @@
       "bromazepam",
       "etizolam",
       "tofisopam",
-      "propranolol"
-    ]
+      "propranolol",
+      "clobazam"
+    ],
+    "interview": {
+      "speaker": "女儿",
+      "text": "我妈这半年天天对着手机搜各种体检词，每次刚劝完她放心点，隔一小时又要去照镜子看嘴角那颗黑点。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合焦虑综合征，亚型待评估核心焦虑与躯体症状，长期维持以一线SSRI/SNRI为主；苯二氮䓬类仅限短期急性期辅助控制症状，注意避免依赖。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_237ec913",
@@ -2973,6 +3281,12 @@
         "result": "甲状腺功能未见明显异常",
         "displayName": "促甲状腺激素（TSH）",
         "timeCost": 20
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表25分、阴性量表25分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -3037,7 +3351,7 @@
       "auxExamsOnArrival": "颅脑 CT 未见明显异常；血常规、电解质、甲状腺功能未见明显异常。",
       "preArrivalImpression": "精神障碍待查：精神分裂症？躁狂发作？",
       "arrivalPlanNote": "精神科急诊评估，防冲动伤人，完善头颅 CT 及实验室检查排除器质性病因，给予抗精神病药物治疗。",
-      "recordSignedBy": "急诊/精神科医师（系统）",
+      "recordSignedBy": "急诊/精神科医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "颅脑 CT 未见明显异常；血常规、电解质、甲状腺功能未见明显异常。"
     },
@@ -3084,7 +3398,18 @@
         "risperidone",
         "lorazepam"
       ]
-    ]
+    ],
+    "interview": {
+      "speaker": "父亲",
+      "text": "以前他做事还挺踏实，这三个月突然辞工在家画些看不懂的符号，昨晚还举着扫把说自己能指挥雷雨。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合精神分裂症病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "ext_psychiatry_23d29a35",
@@ -3143,6 +3468,12 @@
         "result": "电解质大致正常",
         "displayName": "电解质面板（电解质）",
         "timeCost": 20
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分14分（中度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
@@ -3208,7 +3539,7 @@
       "auxExamsOnArrival": "心电图、血常规、电解质及甲状腺功能未见明显异常。",
       "preArrivalImpression": "焦虑障碍待查，广场恐惧症？",
       "arrivalPlanNote": "完善心电图、甲功等排除器质性疾病，心理评估后启动 SSRI 及 CBT",
-      "recordSignedBy": "急诊医师（系统）",
+      "recordSignedBy": "急诊医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "心电图、血常规、电解质及甲状腺功能未见明显异常。"
     },
@@ -3238,7 +3569,18 @@
       "propranolol",
       "pregabalin",
       "lorazepam"
-    ]
+    ],
+    "interview": {
+      "speaker": "伴侣",
+      "text": "在家里好好的，可只要约她去超市排队或者逛商场，走到门口就开始捂着胸口往回退，非要我全程牵着手。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合广场恐惧症核心焦虑与躯体症状，长期维持以一线SSRI/SNRI为主；苯二氮䓬类仅限短期急性期辅助控制症状，注意避免依赖。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "ext_psychiatry_266480ed",
@@ -3303,12 +3645,18 @@
         "result": "血糖正常",
         "displayName": "血糖（Glu）",
         "timeCost": 5
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分12分（中度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
       {
         "id": "panic_disorder",
-        "label": "惊恐障碍（惊恐发作）",
+        "label": "惊恐障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -3366,7 +3714,7 @@
       "auxExamsOnArrival": "心电图示窦性心律、未见缺血性改变；肌钙蛋白阴性；甲状腺功能及电解质正常；血糖正常。",
       "preArrivalImpression": "胸闷待查：急性冠脉综合征？惊恐发作？",
       "arrivalPlanNote": "心电监护，完善心电图、心肌损伤标志物、甲状腺功能及电解质排除器质性病因；确诊后予SSRI长期治疗及心理干预。",
-      "recordSignedBy": "急诊医师（系统）",
+      "recordSignedBy": "急诊医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "心电图示窦性心律、未见缺血性改变；肌钙蛋白阴性；甲状腺功能及电解质正常；血糖正常。"
     },
@@ -3395,7 +3743,18 @@
       "hydroxyzine",
       "propranolol",
       "pregabalin"
-    ]
+    ],
+    "interview": {
+      "speaker": "女儿",
+      "text": "那天她下公交时扶着站牌蹲在地上喘，急诊抽血心电图都正常，可现在只要提到出门坐车就手心冒凉汗。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合惊恐障碍（惊恐发作）核心焦虑与躯体症状，长期维持以一线SSRI/SNRI为主；苯二氮䓬类仅限短期急性期辅助控制症状，注意避免依赖。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_26f63589",
@@ -3453,6 +3812,12 @@
         "id": "psych_cognition",
         "result": "自觉脑子反应不好",
         "displayName": "定向、注意与记忆评估",
+        "timeCost": 5
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分17分（中重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
         "timeCost": 5
       }
     ],
@@ -3557,12 +3922,20 @@
       "doxepin",
       "trimipramine",
       "maprotiline",
-      "moclobemide"
+      "moclobemide",
+      "nefazodone"
     ],
     "interview": {
       "speaker": "朋友",
       "text": "连着两个周末她都没来散步，打电话问她，她说连换衣服都嫌累。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合抑郁发作严重度与伴随症状，优先选用一线SSRI/SNRI足量足疗程治疗；若疗效不佳或存在禁忌，可考虑非一线抗抑郁药或增效策略。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_27066bc8",
@@ -3614,6 +3987,12 @@
         "id": "cbc",
         "result": "血常规大致正常",
         "displayName": "血常规（CBC）",
+        "timeCost": 15
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表29分、阴性量表23分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
         "timeCost": 15
       }
     ],
@@ -3678,7 +4057,7 @@
       "auxExamsOnArrival": "头颅CT未见明显异常；甲状腺功能及血常规大致正常",
       "preArrivalImpression": "首发精神病性障碍：精神分裂症？器质性精神障碍？",
       "arrivalPlanNote": "收住精神科，完善头颅影像、甲状腺功能及毒物筛查；启动抗精神病药物治疗，防冲动及自伤",
-      "recordSignedBy": "精神科医师（系统）",
+      "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "头颅CT未见明显异常；甲状腺功能及血常规大致正常"
     },
@@ -3715,7 +4094,18 @@
       "zuclopenthixol",
       "levomepromazine",
       "penfluridol"
-    ]
+    ],
+    "interview": {
+      "speaker": "母亲",
+      "text": "这学期老师说他课间总独自贴着墙坐，回家总怀疑楼道脚步声在针对他，连快递放门口都不敢打开门拿。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合精神分裂症病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_29ba1ed3",
@@ -3780,6 +4170,18 @@
         "result": "少眠不疲劳、过度社交，后来睡眠中断、疲乏、曾自杀未遂",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "ymrs",
+        "result": "YMRS总分6分，目前未见典型急性躁狂升高，仍需纵向追踪情绪波动。",
+        "displayName": "杨氏躁狂评定量表（YMRS）",
+        "timeCost": 10
+      },
+      {
+        "id": "tdm_lithium_valproate",
+        "result": "当前未见明确碳酸锂或丙戊酸维持用药记录，基线血药浓度阴性（双相I型障碍启药前留样，建议达稳态5–7天复查）。",
+        "displayName": "心境稳定剂血药浓度（血锂 / 丙戊酸）",
+        "timeCost": 20
       }
     ],
     "diagnosisOptions": [
@@ -3882,7 +4284,14 @@
     "interview": {
       "speaker": "配偶",
       "text": "前阵子他一个晚上约了好几拨人吃饭，昨天我问他晚饭吃什么，他想了半天又让我定。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.nhs.uk/mental-health/conditions/cyclothymia/"
+    ],
+    "medicationNote": "结合双相I型障碍当前发作相别，优先选用心境稳定剂或具循证依据的非典型抗精神病药，注意监测血药浓度及代谢指标，避免单用抗抑郁药诱发转相。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_2b86c564",
@@ -3953,6 +4362,18 @@
         "result": "社交退缩、坐立不安；曾一个月内非意愿减重超过5%",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分13分（中度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
+        "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表20分、阴性量表28分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -4064,7 +4485,14 @@
     "interview": {
       "speaker": "配偶",
       "text": "去年有段时间他还能下楼说笑，回家照样把以前的检查单摊一桌让我再看。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合分裂情感性障碍，抑郁型病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_2bae099e",
@@ -4116,6 +4544,12 @@
         "id": "psych_history",
         "result": "病程2年2个月，无持续缓解期。",
         "displayName": "发作与用药史访谈",
+        "timeCost": 5
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分20分（重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
         "timeCost": 5
       }
     ],
@@ -4202,8 +4636,20 @@
       "mianserin",
       "tianeptine",
       "moclobemide",
-      "milnacipran"
-    ]
+      "milnacipran",
+      "nefazodone"
+    ],
+    "interview": {
+      "speaker": "女儿",
+      "text": "我爸去世早就七八年了，我妈前些年还常去跳广场舞，这两年多却一天天提不起劲，总说自己没用什么也干不好。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合持续性抑郁障碍严重度与伴随症状，优先选用一线SSRI/SNRI足量足疗程治疗；若疗效不佳或存在禁忌，可考虑非一线抗抑郁药或增效策略。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_2c90d200",
@@ -4268,6 +4714,12 @@
         "result": "未报告明显幻觉",
         "displayName": "知觉评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS访谈记录：固定灾难信念难以动摇；可配合访谈，未记录缄默、违拗或姿势保持。本病例未设定分量表数值。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -4362,7 +4814,14 @@
     "interview": {
       "speaker": "同事",
       "text": "昨天他还按时交了报表，午饭时却说下个月的排班肯定用不上了。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合妄想障碍病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_3203bb6b",
@@ -4414,6 +4873,12 @@
         "id": "psych_thought",
         "result": "面谈中的思维逻辑较好。",
         "displayName": "思维内容与过程评估",
+        "timeCost": 5
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分18分（重度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
         "timeCost": 5
       }
     ],
@@ -4504,7 +4969,14 @@
     "interview": {
       "speaker": "母亲",
       "text": "上周他想自己去买本子，走到柜台又退回来，让我替他问价。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合社交焦虑障碍核心焦虑与躯体症状，长期维持以一线SSRI/SNRI为主；苯二氮䓬类仅限短期急性期辅助控制症状，注意避免依赖。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_333711a7",
@@ -4556,6 +5028,12 @@
         "id": "psych_cognition",
         "result": "上课注意力不集中，成绩明显下降",
         "displayName": "定向、注意与记忆评估",
+        "timeCost": 5
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分21分（重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
         "timeCost": 5
       }
     ],
@@ -4638,12 +5116,20 @@
       "mirtazapine",
       "venlafaxine",
       "duloxetine",
-      "bupropion"
+      "bupropion",
+      "nefazodone"
     ],
     "interview": {
       "speaker": "同学",
       "text": "上次她来上体育课，我给她留了球拍，她一直坐在场边，放学也没等我们就走了。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合青少年抑郁发作待评估严重度与伴随症状，优先选用一线SSRI/SNRI足量足疗程治疗；若疗效不佳或存在禁忌，可考虑非一线抗抑郁药或增效策略。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_3c5ace2d",
@@ -4708,6 +5194,24 @@
         "result": "语速快难打断，睡眠需要下降，同时启动许多项目，后有主动性下降",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表24分、阴性量表24分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
+      },
+      {
+        "id": "ymrs",
+        "result": "YMRS总分27分，情绪高涨/易激惹、睡眠需求减少及言语活动增多明显。",
+        "displayName": "杨氏躁狂评定量表（YMRS）",
+        "timeCost": 10
+      },
+      {
+        "id": "tdm_lithium_valproate",
+        "result": "当前未见明确碳酸锂或丙戊酸维持用药记录，基线血药浓度阴性（分裂情感性障碍，双相型启药前留样，建议达稳态5–7天复查）。",
+        "displayName": "心境稳定剂血药浓度（血锂 / 丙戊酸）",
+        "timeCost": 20
       }
     ],
     "diagnosisOptions": [
@@ -4803,7 +5307,14 @@
     "interview": {
       "speaker": "姐姐",
       "text": "有阵子她作息都跟平时一样了，可每天视频时还让我先把房间转一圈给她看，说怕旁边有人看着她。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合分裂情感性障碍，双相型病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_3d00d6eb",
@@ -4849,6 +5360,12 @@
         "id": "psych_mood",
         "result": "听见相似声音会紧张不安",
         "displayName": "情绪与情感评估",
+        "timeCost": 5
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分16分（重度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
         "timeCost": 5
       }
     ],
@@ -4931,7 +5448,18 @@
       "amitriptyline",
       "imipramine",
       "phenelzine"
-    ]
+    ],
+    "interview": {
+      "speaker": "工友",
+      "text": "只要工地附近响起尖锐的刹车或金属撞击声，他整个人瞬间僵住冒冷汗，好半天回不过神来，夜里也常惊醒。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.ptsd.va.gov/professional/treat/essentials/acute_stress_disorder.asp"
+    ],
+    "medicationNote": "结合创伤后应激障碍创伤后侵入与高警觉症状，首选一线SSRI/SNRI，伴显著噩梦或睡眠障碍时可辅用哌唑嗪等非一线药物。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_3f61c80d",
@@ -4990,6 +5518,12 @@
         "result": "窦性心律，大致正常",
         "displayName": "心电图（ECG）",
         "timeCost": 10
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分15分（中重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
@@ -5053,7 +5587,7 @@
       "auxExamsOnArrival": "急诊查甲状腺功能、血常规、电解质均未见明显异常；心电图大致正常。",
       "preArrivalImpression": "抑郁状态待查；需排除甲状腺功能减退、痴呆等。",
       "arrivalPlanNote": "精神科会诊，评估抑郁程度及自杀风险；完善甲功、血常规、电解质、心电图；予SSRI抗抑郁及心理治疗，门诊随访。",
-      "recordSignedBy": "急诊医师（系统）",
+      "recordSignedBy": "急诊医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "急诊查甲状腺功能、血常规、电解质均未见明显异常；心电图大致正常。"
     },
@@ -5076,8 +5610,20 @@
       "vilazodone",
       "mianserin",
       "tianeptine",
-      "moclobemide"
-    ]
+      "moclobemide",
+      "nefazodone"
+    ],
+    "interview": {
+      "speaker": "儿子",
+      "text": "上个月她还能顺畅记起街坊生日，最近却常说饭吃不下去、晚上醒着发愁，连老邻居串门都躲在里屋不见。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合抑郁发作严重度与伴随症状，优先选用一线SSRI/SNRI足量足疗程治疗；若疗效不佳或存在禁忌，可考虑非一线抗抑郁药或增效策略。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_40647b47",
@@ -5136,6 +5682,12 @@
         "result": "行为紊乱",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "mmse_moca",
+        "result": "MMSE 30/30、MoCA 28/30，未见明显器质性认知功能缺损。",
+        "displayName": "认知筛查量表（MMSE / MoCA）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -5218,7 +5770,19 @@
       "propranolol",
       "ns_iv",
       "haloperidol"
-    ]
+    ],
+    "interview": {
+      "speaker": "妻子",
+      "text": "他每天晚饭都得喝掉一瓶高度白酒，前两天被叫走配合问话没沾酒，昨晚就开始浑身发抖、乱抓被子喊叫。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.nice.org.uk/guidance/cg115/chapter/Recommendations",
+      "https://www.nice.org.uk/guidance/cg100/chapter/recommendations"
+    ],
+    "medicationNote": "结合酒精戒断性谵妄戒断风险与肝功能状态，急性戒断期首选苯二氮䓬类并补充维生素B1，维持戒酒期按适应证选用防复饮药物。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_4176230e",
@@ -5265,6 +5829,12 @@
         "result": "针对该信念反复至各级信访机构及公安局投诉。",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表23分、阴性量表19分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -5359,7 +5929,14 @@
     "interview": {
       "speaker": "弟弟",
       "text": "上个月家里聚餐，他带了整袋材料，让我们挨个看十几年前的签名。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合持续性妄想障碍（被害型，疑似）病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_4478950e",
@@ -5418,6 +5995,12 @@
         "result": "窦性心律，未见明显异常",
         "displayName": "心电图（ECG）",
         "timeCost": 10
+      },
+      {
+        "id": "psg",
+        "result": "PSG示入睡潜伏期延长至约51分钟，睡眠效率下降至75%，夜间微觉醒次数增多，AHI正常。",
+        "displayName": "多导睡眠监测（PSG）",
+        "timeCost": 30
       }
     ],
     "diagnosisOptions": [
@@ -5481,7 +6064,7 @@
       "auxExamsOnArrival": "血常规、血糖、甲状腺功能、心电图均未见明显异常。",
       "preArrivalImpression": "慢性失眠障碍？需排除继发性失眠。",
       "arrivalPlanNote": "门诊完善睡眠及情绪评估，行睡眠卫生教育和认知行为治疗；必要时短期助眠，避免长期依赖。",
-      "recordSignedBy": "门诊医师（系统）",
+      "recordSignedBy": "门诊医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "血常规、血糖、甲状腺功能、心电图均未见明显异常。"
     },
@@ -5511,8 +6094,20 @@
       "mirtazapine",
       "agomelatine",
       "mianserin",
-      "hydroxyzine"
-    ]
+      "hydroxyzine",
+      "flunitrazepam"
+    ],
+    "interview": {
+      "speaker": "配偶",
+      "text": "他夜里经常两三点睁眼瞪着天花板，既不抽烟也不喝浓茶，早上起来说太阳穴发紧、开车都不敢开太快。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.nice.org.uk/guidance/ng215/chapter/recommendations"
+    ],
+    "medicationNote": "结合慢性失眠障碍入睡及维持障碍特点，优先非苯二氮䓬类或DORA类一线助眠药，苯二氮䓬类及镇静性抗抑郁药作为非一线短期审慎选用。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_459bb82c",
@@ -5565,6 +6160,12 @@
         "result": "独处、自语、吵闹，曾打人，个人卫生差，常用手势表达需求",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表21分、阴性量表19分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -5669,7 +6270,14 @@
     "interview": {
       "speaker": "弟弟",
       "text": "这个月我得把干净衣服递到他手里，光说让他换，他能穿着旧衣服坐一上午。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合精神分裂症，突出阴性症状及紊乱行为病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_45f9e590",
@@ -5722,12 +6330,18 @@
         "result": "就诊时精神紧张。",
         "displayName": "情绪与情感评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表28分、阴性量表22分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
       {
         "id": "delusional_infestation",
-        "label": "妄想性寄生虫病（疑似）",
+        "label": "妄想性寄生虫病",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -5812,7 +6426,14 @@
     "interview": {
       "speaker": "妹妹",
       "text": "昨晚吃饭她又放下碗让我看发缝，刚坐回去就说那感觉移到脸上了。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合妄想性寄生虫病（疑似）病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_488f8c7c",
@@ -5877,6 +6498,18 @@
         "result": "自觉健忘并有注意力下降",
         "displayName": "定向、注意与记忆评估",
         "timeCost": 5
+      },
+      {
+        "id": "ymrs",
+        "result": "YMRS总分6分，目前未见典型急性躁狂升高，仍需纵向追踪情绪波动。",
+        "displayName": "杨氏躁狂评定量表（YMRS）",
+        "timeCost": 10
+      },
+      {
+        "id": "tdm_lithium_valproate",
+        "result": "当前未见明确碳酸锂或丙戊酸维持用药记录，基线血药浓度阴性（双相II型障碍启药前留样，建议达稳态5–7天复查）。",
+        "displayName": "心境稳定剂血药浓度（血锂 / 丙戊酸）",
+        "timeCost": 20
       }
     ],
     "diagnosisOptions": [
@@ -5974,7 +6607,14 @@
     "interview": {
       "speaker": "编辑",
       "text": "半年前她常半夜发新提纲，稿子照交。这月连上次改到哪一段都要我提醒。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.nhs.uk/mental-health/conditions/cyclothymia/"
+    ],
+    "medicationNote": "结合双相II型障碍当前发作相别，优先选用心境稳定剂或具循证依据的非典型抗精神病药，注意监测血药浓度及代谢指标，避免单用抗抑郁药诱发转相。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_4ab8bbf6",
@@ -6039,6 +6679,18 @@
         "result": "抑郁期曾记忆及注意力下降",
         "displayName": "定向、注意与记忆评估",
         "timeCost": 5
+      },
+      {
+        "id": "ymrs",
+        "result": "YMRS总分9分，目前未见典型急性躁狂升高，仍需纵向追踪情绪波动。",
+        "displayName": "杨氏躁狂评定量表（YMRS）",
+        "timeCost": 10
+      },
+      {
+        "id": "tdm_lithium_valproate",
+        "result": "当前未见明确碳酸锂或丙戊酸维持用药记录，基线血药浓度阴性（双相II型障碍启药前留样，建议达稳态5–7天复查）。",
+        "displayName": "心境稳定剂血药浓度（血锂 / 丙戊酸）",
+        "timeCost": 20
       }
     ],
     "diagnosisOptions": [
@@ -6132,7 +6784,14 @@
     "interview": {
       "speaker": "同事",
       "text": "前几个月他连会议纪要都得我催，这几周早会前就发来好几套方案，手头的活也照常交。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.nhs.uk/mental-health/conditions/cyclothymia/"
+    ],
+    "medicationNote": "结合双相II型障碍当前发作相别，优先选用心境稳定剂或具循证依据的非典型抗精神病药，注意监测血药浓度及代谢指标，避免单用抗抑郁药诱发转相。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_4b1481c9",
@@ -6184,6 +6843,12 @@
         "id": "psych_behavior",
         "result": "近期有多次自杀行为，被家人发现送院",
         "displayName": "言语、行为与精神运动评估",
+        "timeCost": 5
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分16分（中重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
         "timeCost": 5
       }
     ],
@@ -6284,12 +6949,20 @@
       "flupentixol_melitracen",
       "lithium",
       "nortriptyline",
-      "moclobemide"
+      "moclobemide",
+      "nefazodone"
     ],
     "interview": {
       "speaker": "姐姐",
       "text": "这几天她把自己吃饭坐车花的钱单列出来，一笔笔跟我说家里本可以省下来。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合抑郁发作严重度与伴随症状，优先选用一线SSRI/SNRI足量足疗程治疗；若疗效不佳或存在禁忌，可考虑非一线抗抑郁药或增效策略。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_4bc5512b",
@@ -6342,12 +7015,18 @@
         "result": "不由自主回想创伤；早醒后难以再睡",
         "displayName": "发作与用药史访谈",
         "timeCost": 5
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分14分（中度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
       {
         "id": "dx_d018_0",
-        "label": "创伤后应激障碍（待临床确认）",
+        "label": "创伤后应激障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -6404,7 +7083,7 @@
       "auxExamsOnArrival": "未提供",
       "preArrivalImpression": "创伤回忆反复侵入并伴自伤，需完成精神科评估",
       "arrivalPlanNote": "先评估自伤医学伤情及当前自杀、自伤风险，必要时急诊留观或住院。稳定后安排创伤聚焦心理治疗；舍曲林不是急性自伤处置。",
-      "recordSignedBy": "精神科值班医师（系统）",
+      "recordSignedBy": "精神科值班医师",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D018:gpt5:l004）。",
       "fictionalFields": [
         "pastHistory",
@@ -6432,7 +7111,14 @@
     "interview": {
       "speaker": "同事",
       "text": "上周交班时她说那一幕又浮出来了，中途出去坐了好一阵才回来。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.ptsd.va.gov/professional/treat/essentials/acute_stress_disorder.asp"
+    ],
+    "medicationNote": "结合创伤后应激障碍（待临床确认）创伤后侵入与高警觉症状，首选一线SSRI/SNRI，伴显著噩梦或睡眠障碍时可辅用哌唑嗪等非一线药物。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_4c6fb64a",
@@ -6503,6 +7189,24 @@
         "result": "躁狂期容易被周围细小刺激分散注意",
         "displayName": "定向、注意与记忆评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表20分、阴性量表28分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
+      },
+      {
+        "id": "ymrs",
+        "result": "YMRS总分9分，目前未见典型急性躁狂升高，仍需纵向追踪情绪波动。",
+        "displayName": "杨氏躁狂评定量表（YMRS）",
+        "timeCost": 10
+      },
+      {
+        "id": "tdm_lithium_valproate",
+        "result": "当前未见明确碳酸锂或丙戊酸维持用药记录，基线血药浓度阴性（双相I型障碍伴精神病性特征启药前留样，建议达稳态5–7天复查）。",
+        "displayName": "心境稳定剂血药浓度（血锂 / 丙戊酸）",
+        "timeCost": 20
       }
     ],
     "diagnosisOptions": [
@@ -6598,7 +7302,14 @@
     "interview": {
       "speaker": "哥哥",
       "text": "上个月开始他常半夜打来讲新计划，有一回还催我跟他旁边的人打招呼，视频里只有他自己。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合双相I型障碍伴精神病性特征病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_4de63d43",
@@ -6656,7 +7367,7 @@
     "diagnosisOptions": [
       {
         "id": "dx_d022_0",
-        "label": "神经性贪食症（待临床确认）",
+        "label": "神经性贪食症",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -6713,7 +7424,7 @@
       "auxExamsOnArrival": "未提供",
       "preArrivalImpression": "暴食后以过量运动补偿，需完成精神科评估",
       "arrivalPlanNote": "评估运动相关损伤和医学稳定性，安排进食障碍专门心理治疗及营养支持；氟西汀可辅助，不用于取代心理治疗。",
-      "recordSignedBy": "精神科值班医师（系统）",
+      "recordSignedBy": "精神科值班医师",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D022:gpt5:l006）。",
       "fictionalFields": [
         "pastHistory",
@@ -6739,7 +7450,14 @@
     "interview": {
       "speaker": "朋友",
       "text": "这个月有两回聚餐后她说肚子不舒服，我想陪她坐会儿，她却急着赶去运动。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.nice.org.uk/guidance/ng69/chapter/recommendations"
+    ],
+    "medicationNote": "结合神经性贪食症（待临床确认）进食节律与电解质安全，在结构化心理治疗基础上按适应证规范选用一线药物，避免增加代谢或惊厥风险的药物。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_56844b12",
@@ -6786,6 +7504,12 @@
         "result": "按特定顺序或角度反复摆放物件，难以停止。",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "ybocs",
+        "result": "Y-BOCS总分20分（强迫思维10分、强迫行为10分），症状明显占用日常时间。",
+        "displayName": "耶鲁-布朗强迫量表（Y-BOCS）",
+        "timeCost": 10
       }
     ],
     "diagnosisOptions": [
@@ -6865,7 +7589,18 @@
       "duloxetine",
       "mirtazapine",
       "desvenlafaxine"
-    ]
+    ],
+    "interview": {
+      "speaker": "女友",
+      "text": "他连吃饭时筷子歪半厘米都要重新摆好几次，出门前整理电脑桌面能耗掉半个多小时，急得满头汗也停不下来。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合强迫症特点，首选高剂量足疗程一线SSRI，疗效不足时可切换氯米帕明或SNRI等非一线方案并联合心理治疗。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_5aff454d",
@@ -6912,6 +7647,12 @@
         "result": "需重复确认门锁和燃气才能离开，影响工作和生活",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "ybocs",
+        "result": "Y-BOCS总分26分（强迫思维13分、强迫行为13分），症状明显占用日常时间。",
+        "displayName": "耶鲁-布朗强迫量表（Y-BOCS）",
+        "timeCost": 10
       }
     ],
     "diagnosisOptions": [
@@ -7000,7 +7741,14 @@
     "interview": {
       "speaker": "室友",
       "text": "这周有三天我都走到楼下了，他又折回去看门，最后只好让我先走。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合强迫障碍特点，首选高剂量足疗程一线SSRI，疗效不足时可切换氯米帕明或SNRI等非一线方案并联合心理治疗。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_6014f66b",
@@ -7053,6 +7801,12 @@
         "result": "血常规未见明显异常",
         "displayName": "血常规（CBC）",
         "timeCost": 15
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分19分（重度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
@@ -7117,7 +7871,7 @@
       "auxExamsOnArrival": "甲状腺功能正常；心电图示窦性心动过速；血常规未见明显异常。",
       "preArrivalImpression": "焦虑障碍？抑郁障碍？自杀风险待评估",
       "arrivalPlanNote": "精神科会诊，评估自杀风险及需住院，完善甲功等排除躯体疾病，予抗焦虑及抗抑郁治疗。",
-      "recordSignedBy": "精神科医师（系统）",
+      "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "甲状腺功能正常；心电图示窦性心动过速；血常规未见明显异常。"
     },
@@ -7154,8 +7908,20 @@
       "etizolam",
       "tofisopam",
       "propranolol",
-      "lorazepam"
-    ]
+      "lorazepam",
+      "clobazam"
+    ],
+    "interview": {
+      "speaker": "丈夫",
+      "text": "术后复查医生说恢复得不错，但她晚上常盯着天花板发抖，前几天还偷偷收起药盒说了几句让人后怕的话。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合广泛性焦虑障碍核心焦虑与躯体症状，长期维持以一线SSRI/SNRI为主；苯二氮䓬类仅限短期急性期辅助控制症状，注意避免依赖。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "ext_psychiatry_61dcc5bc",
@@ -7271,7 +8037,7 @@
       "auxExamsOnArrival": "脑电图未见癫痫样放电；甲状腺功能正常；头颅MRI未见明显结构异常。",
       "preArrivalImpression": "孤独症谱系障碍待查（阿斯伯格综合征？）",
       "arrivalPlanNote": "完善发育行为及智力评估，以行为干预、社交训练及家长教育为主，必要时小剂量利培酮控制激越或刻板行为，定期随访。",
-      "recordSignedBy": "精神科医师（系统）",
+      "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "脑电图未见癫痫样放电；甲状腺功能正常；头颅MRI未见明显结构异常。"
     },
@@ -7282,7 +8048,18 @@
     "secondaryDrugIds": [
       "guanfacine",
       "clonidine"
-    ]
+    ],
+    "interview": {
+      "speaker": "母亲",
+      "text": "他在家把积木排成一长条谁碰就尖叫，喊他名字很少抬头看我，但平时认字说话倒是比同龄小孩早一些。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.nice.org.uk/guidance/cg128/chapter/recommendations"
+    ],
+    "medicationNote": "针对阿斯伯格综合征以教育康复与行为支持为主，药物仅用于明确伴随目标症状或营养支持，避免无指征使用强镇静药。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_6b4969b4",
@@ -7335,6 +8112,12 @@
         "result": "窦性心动过速",
         "displayName": "心电图（ECG）",
         "timeCost": 10
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分19分（重度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
@@ -7399,7 +8182,7 @@
       "auxExamsOnArrival": "甲状腺摄碘率3h 20%、24h 45%；TSH、FT4 正常；心电图窦性心动过速",
       "preArrivalImpression": "心悸待查：甲亢？神经官能症？",
       "arrivalPlanNote": "排除甲状腺器质性病变，评估焦虑及睡眠，予对症治疗",
-      "recordSignedBy": "门诊医师（系统）",
+      "recordSignedBy": "门诊医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "甲状腺摄碘率3h 20%、24h 45%；TSH、FT4 正常；心电图窦性心动过速"
     },
@@ -7431,7 +8214,18 @@
       "propranolol",
       "metoprolol",
       "lorazepam"
-    ]
+    ],
+    "interview": {
+      "speaker": "丈夫",
+      "text": "家里和单位其实没出什么大事，但她这几年睡得很浅，一点动静就吓醒，稍微沟通两句就开始心口发慌发火。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合神经官能症核心焦虑与躯体症状，长期维持以一线SSRI/SNRI为主；苯二氮䓬类仅限短期急性期辅助控制症状，注意避免依赖。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "ext_psychiatry_6d989080",
@@ -7478,6 +8272,12 @@
         "result": "频繁照镜、对比体型、研究后续操作，回避身体易暴露的活动。",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "ybocs",
+        "result": "Y-BOCS总分26分（强迫思维13分、强迫行为13分），症状明显占用日常时间。",
+        "displayName": "耶鲁-布朗强迫量表（Y-BOCS）",
+        "timeCost": 10
       }
     ],
     "diagnosisOptions": [
@@ -7555,7 +8355,18 @@
     "secondaryDrugIds": [
       "venlafaxine",
       "duloxetine"
-    ]
+    ],
+    "interview": {
+      "speaker": "闺蜜",
+      "text": "她身材明明很匀称，可每次聚会都穿宽大外套遮得严严实实，手机里存了几十家医美和健身增肌的对比图。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合躯体变形障碍特点，首选高剂量足疗程一线SSRI，疗效不足时可切换氯米帕明或SNRI等非一线方案并联合心理治疗。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_6fb03c1a",
@@ -7608,6 +8419,12 @@
         "result": "拒食、缄默、不动、明显违拗",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "受缄默、违拗或姿势保持限制，访谈条目多数无法引出，仅能记录外显行为观察项。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -7700,7 +8517,14 @@
     "interview": {
       "speaker": "母亲",
       "text": "上周她还会喊我一起吃早饭，这几天我把碗放到跟前，过一阵回来连筷子都没挪过。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合精神分裂症复发伴紧张症表现病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_70181829",
@@ -7753,6 +8577,12 @@
         "result": "扮鬼脸、恶作剧，时有当众调情。",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表29分、阴性量表19分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -7859,7 +8689,14 @@
     "interview": {
       "speaker": "同学",
       "text": "上周排练时她讲了半天都没讲到自己那页，最后我们只好换人。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合精神分裂症（原题青春型；解体症状突出，初诊待核）病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_70bb5f18",
@@ -7906,6 +8743,12 @@
         "result": "自述心情尚好，求诊主要为解决睡眠",
         "displayName": "情绪与情感评估",
         "timeCost": 5
+      },
+      {
+        "id": "psg",
+        "result": "PSG示入睡潜伏期延长至约64分钟，睡眠效率下降至67%，夜间微觉醒次数增多，AHI正常。",
+        "displayName": "多导睡眠监测（PSG）",
+        "timeCost": 30
       }
     ],
     "diagnosisOptions": [
@@ -7997,8 +8840,20 @@
       "mirtazapine",
       "agomelatine",
       "mianserin",
-      "hydroxyzine"
-    ]
+      "hydroxyzine",
+      "flunitrazepam"
+    ],
+    "interview": {
+      "speaker": "妻子",
+      "text": "他白天情绪挺乐观的，就是半夜两三点还睁着眼数羊，早起上班路上总揉太阳穴，连午休也补不上一觉。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.nice.org.uk/guidance/ng215/chapter/recommendations"
+    ],
+    "medicationNote": "结合慢性失眠障碍入睡及维持障碍特点，优先非苯二氮䓬类或DORA类一线助眠药，苯二氮䓬类及镇静性抗抑郁药作为非一线短期审慎选用。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_716ed923",
@@ -8057,12 +8912,24 @@
         "result": "正常，用药前基线评估",
         "displayName": "心电图（ECG）",
         "timeCost": 10
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分21分（重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
+        "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表22分、阴性量表22分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
       {
         "id": "severe_depression",
-        "label": "重度抑郁发作（伴精神病性症状及自杀风险）",
+        "label": "重度抑郁发作",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -8121,7 +8988,7 @@
       "auxExamsOnArrival": "甲状腺功能、血常规、电解质基本正常；心电图正常；躯体检查未见异常",
       "preArrivalImpression": "抑郁状态伴自杀风险，需排除器质性疾病及双相障碍",
       "arrivalPlanNote": "收入精神科封闭病房 24 小时监护防自杀；启动 SSRI 抗抑郁治疗并辅以心理治疗，评估 ECT 指征",
-      "recordSignedBy": "精神科医师（系统）",
+      "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "甲状腺功能、血常规、电解质基本正常；心电图正常；躯体检查未见异常"
     },
@@ -8144,7 +9011,8 @@
       "risperidone",
       "aripiprazole",
       "vortioxetine",
-      "escitalopram"
+      "escitalopram",
+      "nefazodone"
     ],
     "effectiveRegimens": [
       [
@@ -8259,7 +9127,18 @@
         "mirtazapine",
         "aripiprazole"
       ]
-    ]
+    ],
+    "interview": {
+      "speaker": "母亲",
+      "text": "她这两个月饭量少了一大半，凌晨四点就坐床上哭，前几天要不是我进门及时，她差点干出傻事。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合重度抑郁发作（伴精神病性症状及自杀风险）严重度与伴随症状，优先选用一线SSRI/SNRI足量足疗程治疗；若疗效不佳或存在禁忌，可考虑非一线抗抑郁药或增效策略。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "ext_psychiatry_7262e82b",
@@ -8318,6 +9197,18 @@
         "result": "烦躁不安",
         "displayName": "情绪与情感评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表24分、阴性量表26分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
+      },
+      {
+        "id": "mmse_moca",
+        "result": "MMSE 28/30、MoCA 26/30，总体认知功能在正常范围。",
+        "displayName": "认知筛查量表（MMSE / MoCA）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -8408,7 +9299,14 @@
     "interview": {
       "speaker": "家属",
       "text": "昨晚他把我叫起来好几回，让我去看看墙角有什么。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合重度酒精戒断伴幻视，警惕谵妄病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_72f435f7",
@@ -8467,6 +9365,12 @@
         "result": "因恐惧而不敢出门",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表29分、阴性量表25分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -8559,7 +9463,14 @@
     "interview": {
       "speaker": "球友",
       "text": "这周我去接他，他只肯隔着门跟我说话。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合兴奋剂所致精神病性障碍病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_73e00d2a",
@@ -8605,6 +9516,12 @@
         "id": "psych_cognition",
         "result": "担忧时在工作与家务中难以维持注意。",
         "displayName": "定向、注意与记忆评估",
+        "timeCost": 5
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分12分（中度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
         "timeCost": 5
       }
     ],
@@ -8704,8 +9621,20 @@
       "etizolam",
       "tofisopam",
       "propranolol",
-      "prazosin"
-    ]
+      "prazosin",
+      "clobazam"
+    ],
+    "interview": {
+      "speaker": "伴侣",
+      "text": "她下班后脑子像开了关不掉的广播，一会儿担心明天的报表一会儿怕爸妈生病，肩膀硬得像石头一样。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合广泛性焦虑障碍核心焦虑与躯体症状，长期维持以一线SSRI/SNRI为主；苯二氮䓬类仅限短期急性期辅助控制症状，注意避免依赖。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_7939362d",
@@ -8821,7 +9750,7 @@
       "auxExamsOnArrival": "急诊血常规、甲状腺功能正常；头颅CT未见急性异常。",
       "preArrivalImpression": "记忆障碍待查：分离性遗忘可能性大，需排除器质性脑病及癫痫。",
       "arrivalPlanNote": "心理治疗为主，可试行催眠、暗示治疗；必要时抗抑郁对症，评估自伤风险，门诊随访。",
-      "recordSignedBy": "精神科医师（系统）",
+      "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "急诊血常规、甲状腺功能正常；头颅CT未见急性异常。"
     },
@@ -8843,7 +9772,18 @@
       "lorazepam",
       "hydroxyzine",
       "vortioxetine"
-    ]
+    ],
+    "interview": {
+      "speaker": "妹妹",
+      "text": "那天大吵一架睡着后，醒来她连自己生过孩子都忘了，不过做饭叠衣这些平时干惯的活儿倒是样样顺手。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合分离性遗忘核心焦虑与躯体症状，长期维持以一线SSRI/SNRI为主；苯二氮䓬类仅限短期急性期辅助控制症状，注意避免依赖。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_7ad1c7b4",
@@ -8890,6 +9830,12 @@
         "result": "反复照镜子、与他人对比，曾反复就诊接受美容处理。",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "ybocs",
+        "result": "Y-BOCS总分26分（强迫思维13分、强迫行为13分），症状明显占用日常时间。",
+        "displayName": "耶鲁-布朗强迫量表（Y-BOCS）",
+        "timeCost": 10
       }
     ],
     "diagnosisOptions": [
@@ -8967,7 +9913,18 @@
     "secondaryDrugIds": [
       "venlafaxine",
       "duloxetine"
-    ]
+    ],
+    "interview": {
+      "speaker": "表姐",
+      "text": "他这几年光是跑美容诊所咨询就花了不少积蓄，刚做完项目开心两天，转头又拿着放大镜挑鼻子眼睛的毛病。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合躯体变形障碍特点，首选高剂量足疗程一线SSRI，疗效不足时可切换氯米帕明或SNRI等非一线方案并联合心理治疗。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_86b252b2",
@@ -9014,6 +9971,12 @@
         "result": "以固定次数跨过门槛或改变位置；缩短仪式引发明显紧张。",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "ybocs",
+        "result": "Y-BOCS总分26分（强迫思维13分、强迫行为13分），症状明显占用日常时间。",
+        "displayName": "耶鲁-布朗强迫量表（Y-BOCS）",
+        "timeCost": 10
       }
     ],
     "diagnosisOptions": [
@@ -9093,7 +10056,18 @@
       "duloxetine",
       "mirtazapine",
       "desvenlafaxine"
-    ]
+    ],
+    "interview": {
+      "speaker": "女儿",
+      "text": "我妈关店门前要来回拉卷帘门好几次，还非得数着步子进屋，她自己也烦得直叹气，就是忍不住不去确认。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合强迫症特点，首选高剂量足疗程一线SSRI，疗效不足时可切换氯米帕明或SNRI等非一线方案并联合心理治疗。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_88a31506",
@@ -9139,6 +10113,12 @@
         "id": "psych_mood",
         "result": "突然出现强烈恐惧与大祸临头感",
         "displayName": "情绪与情感评估",
+        "timeCost": 5
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分14分（中度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
         "timeCost": 5
       }
     ],
@@ -9230,7 +10210,18 @@
       "hydroxyzine",
       "propranolol",
       "pregabalin"
-    ]
+    ],
+    "interview": {
+      "speaker": "室友",
+      "text": "她在玄关突然抓住我胳膊说喘不上气，浑身抖得像筛糠，我还以为她低血糖了，结果喝完水过几分钟又恢复了。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合惊恐发作核心焦虑与躯体症状，长期维持以一线SSRI/SNRI为主；苯二氮䓬类仅限短期急性期辅助控制症状，注意避免依赖。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_8c05a6e4",
@@ -9289,6 +10280,18 @@
         "result": "阴性",
         "displayName": "人绒毛膜促性腺激素（HCG）",
         "timeCost": 10
+      },
+      {
+        "id": "ymrs",
+        "result": "YMRS总分29分，情绪高涨/易激惹、睡眠需求减少及言语活动增多明显。",
+        "displayName": "杨氏躁狂评定量表（YMRS）",
+        "timeCost": 10
+      },
+      {
+        "id": "tdm_lithium_valproate",
+        "result": "当前未见明确碳酸锂或丙戊酸维持用药记录，基线血药浓度阴性（双相障碍，目前为躁狂发作启药前留样，建议达稳态5–7天复查）。",
+        "displayName": "心境稳定剂血药浓度（血锂 / 丙戊酸）",
+        "timeCost": 20
       }
     ],
     "diagnosisOptions": [
@@ -9353,7 +10356,7 @@
       "auxExamsOnArrival": "甲状腺功能（TSH、FT4）正常；电解质、肝肾功能及 HCG 未见明显异常。",
       "preArrivalImpression": "情绪障碍待查：双相情感障碍？甲亢所致精神障碍？",
       "arrivalPlanNote": "收入精神科病房，完善甲状腺功能及代谢筛查，评估躁狂严重度与安全风险，予心境稳定剂和抗精神病药，慎用抗抑郁药。",
-      "recordSignedBy": "精神科医师（系统）",
+      "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "甲状腺功能（TSH、FT4）正常；电解质、肝肾功能及 HCG 未见明显异常。"
     },
@@ -9381,7 +10384,18 @@
       "valproate",
       "divalproex",
       "magnesium_valproate"
-    ]
+    ],
+    "interview": {
+      "speaker": "闺蜜",
+      "text": "前阵子她天天躲在被窝里哭，这礼拜却忽然像换了个人，半夜三点还在群里语音连发几十条聊创业计划。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.nhs.uk/mental-health/conditions/cyclothymia/"
+    ],
+    "medicationNote": "结合双相障碍，目前为躁狂发作当前发作相别，优先选用心境稳定剂或具循证依据的非典型抗精神病药，注意监测血药浓度及代谢指标，避免单用抗抑郁药诱发转相。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "ext_psychiatry_8cff52bb",
@@ -9433,6 +10447,12 @@
         "id": "cbc",
         "result": "血常规大致正常",
         "displayName": "血常规（CBC）",
+        "timeCost": 15
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表28分、阴性量表16分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
         "timeCost": 15
       }
     ],
@@ -9497,7 +10517,7 @@
       "auxExamsOnArrival": "脑电图未见异常放电；甲状腺功能正常；血常规大致正常。",
       "preArrivalImpression": "精神分裂症谱系障碍？假性幻觉",
       "arrivalPlanNote": "收住精神科，安全看护，评估自杀风险，予非典型抗精神病药治疗，观察幻觉及药物不良反应。",
-      "recordSignedBy": "精神科医师（系统）",
+      "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "脑电图未见异常放电；甲状腺功能正常；血常规大致正常。"
     },
@@ -9534,7 +10554,18 @@
       "zuclopenthixol",
       "levomepromazine",
       "penfluridol"
-    ]
+    ],
+    "interview": {
+      "speaker": "室友",
+      "text": "她在宿舍里有时候会突然捂住肚子低声嘀咕“别吵了”，我仔细听周围根本安静得很，问她怎么了又不肯细说。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合假性幻觉病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_8e5d977a",
@@ -9593,6 +10624,18 @@
         "result": "没有食物等刺激时偶有异常味觉。",
         "displayName": "知觉评估",
         "timeCost": 5
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分17分（中重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
+        "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表20分、阴性量表22分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -9788,7 +10831,18 @@
         "mirtazapine",
         "aripiprazole"
       ]
-    ]
+    ],
+    "interview": {
+      "speaker": "丈夫",
+      "text": "各科体检单都厚厚一叠说没查出毛病，可她每天天没亮就坐着叹气，饭桌上一动筷子就说嘴里泛着怪味。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合重性抑郁障碍伴精神病性症状严重度与伴随症状，优先选用一线SSRI/SNRI足量足疗程治疗；若疗效不佳或存在禁忌，可考虑非一线抗抑郁药或增效策略。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "ext_psychiatry_8ebe9e93",
@@ -9841,6 +10895,12 @@
         "result": "因担心触发这类念头而回避厨房和家务",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "ybocs",
+        "result": "Y-BOCS总分26分（强迫思维13分、强迫行为13分），症状明显占用日常时间。",
+        "displayName": "耶鲁-布朗强迫量表（Y-BOCS）",
+        "timeCost": 10
       }
     ],
     "diagnosisOptions": [
@@ -9929,7 +10989,14 @@
     "interview": {
       "speaker": "母亲",
       "text": "这两个月吃完饭她都把碗留在餐桌上，等我收进厨房。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合强迫障碍特点，首选高剂量足疗程一线SSRI，疗效不足时可切换氯米帕明或SNRI等非一线方案并联合心理治疗。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_8ee3cd41",
@@ -9976,6 +11043,12 @@
         "result": "头颅CT正常",
         "displayName": "头颅计算机断层扫描（头颅 CT）",
         "timeCost": 25
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表25分、阴性量表25分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -10063,7 +11136,8 @@
       "levetiracetam",
       "carbamazepine",
       "oxcarbazepine",
-      "lamotrigine"
+      "lamotrigine",
+      "clobazam"
     ],
     "effectiveRegimens": [
       [
@@ -10090,7 +11164,18 @@
         "aripiprazole",
         "valproate"
       ]
-    ]
+    ],
+    "interview": {
+      "speaker": "妻子",
+      "text": "他十几岁有过几回突然倒地抽搐，后来结婚后总无端怀疑我，上次突然发疯说院子里埋了人把拖拉机全砸了。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合癫痫相关精神障碍病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_8f17d604",
@@ -10149,6 +11234,12 @@
         "result": "头颅 CT 未见明显异常",
         "displayName": "头颅计算机断层扫描（头颅 CT）",
         "timeCost": 25
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表27分、阴性量表19分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -10213,7 +11304,7 @@
       "auxExamsOnArrival": "血常规、电解质、甲状腺功能、头颅 CT 未见明显异常",
       "preArrivalImpression": "精神病性障碍待查：精神分裂症？",
       "arrivalPlanNote": "精神科住院评估，排除器质性及物质所致精神障碍，评估抗精神病治疗",
-      "recordSignedBy": "精神科医师（系统）",
+      "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "血常规、电解质、甲状腺功能、头颅 CT 未见明显异常"
     },
@@ -10251,7 +11342,18 @@
       "zuclopenthixol",
       "levomepromazine",
       "penfluridol"
-    ]
+    ],
+    "interview": {
+      "speaker": "姐姐",
+      "text": "他去年起把家里路由器拔了，还拿锡纸包住床头，非说头皮底下藏了东西，谁劝他去查查他就翻脸。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合精神分裂症病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "ext_psychiatry_93edfc4d",
@@ -10304,12 +11406,18 @@
         "result": "多数夜晚入睡延迟；创伤事件具体性质未提供",
         "displayName": "发作与用药史访谈",
         "timeCost": 5
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分15分（重度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
       {
         "id": "dx_d018_0",
-        "label": "创伤后应激障碍（待临床确认）",
+        "label": "创伤后应激障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -10366,7 +11474,7 @@
       "auxExamsOnArrival": "未提供",
       "preArrivalImpression": "接触工作线索时心慌出汗，需完成精神科评估",
       "arrivalPlanNote": "核对创伤暴露和当前危险驾驶风险；优先创伤聚焦心理治疗。经共享决策及常规筛查后，舍曲林可作为药物选项。",
-      "recordSignedBy": "精神科值班医师（系统）",
+      "recordSignedBy": "精神科值班医师",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D018:gpt5:l001）。",
       "fictionalFields": [
         "personalHistory",
@@ -10394,7 +11502,14 @@
     "interview": {
       "speaker": "同事",
       "text": "上周有个新案子，她看了开头就请我接手，午饭也没来。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.ptsd.va.gov/professional/treat/essentials/acute_stress_disorder.asp"
+    ],
+    "medicationNote": "结合创伤后应激障碍（待临床确认）创伤后侵入与高警觉症状，首选一线SSRI/SNRI，伴显著噩梦或睡眠障碍时可辅用哌唑嗪等非一线药物。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_9694f079",
@@ -10447,12 +11562,18 @@
         "result": "窦性心律，未见明显异常",
         "displayName": "心电图（ECG）",
         "timeCost": 10
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表25分、阴性量表23分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
       {
         "id": "schizophrenia",
-        "label": "精神分裂症（阴性症状伴锥体外系反应）",
+        "label": "精神分裂症",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -10511,7 +11632,7 @@
       "auxExamsOnArrival": "血常规、肝功能及心电图未见明显异常。",
       "preArrivalImpression": "精神分裂症，阴性症状伴锥体外系反应",
       "arrivalPlanNote": "精神科门诊评估，逐步换用非典型抗精神病药，监测锥体外系症状及代谢指标。",
-      "recordSignedBy": "精神科医师（系统）",
+      "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "血常规、肝功能及心电图未见明显异常。"
     },
@@ -10534,7 +11655,18 @@
       "benztropine",
       "biperiden",
       "amantadine"
-    ]
+    ],
+    "interview": {
+      "speaker": "母亲",
+      "text": "以前他吃那阵子旧药后倒是安分了，没再乱说话，可最近两手端碗都直打颤，整天坐着不动话也越来越少。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合精神分裂症（阴性症状伴锥体外系反应）病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "ext_psychiatry_994d8255",
@@ -10599,6 +11731,24 @@
         "result": "多项目并行、少眠、语速快难打断；另有访谈中特别少语、应答简短的表现",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表20分、阴性量表22分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
+      },
+      {
+        "id": "ymrs",
+        "result": "YMRS总分24分，情绪高涨/易激惹、睡眠需求减少及言语活动增多明显。",
+        "displayName": "杨氏躁狂评定量表（YMRS）",
+        "timeCost": 10
+      },
+      {
+        "id": "tdm_lithium_valproate",
+        "result": "当前未见明确碳酸锂或丙戊酸维持用药记录，基线血药浓度阴性（分裂情感性障碍，双相型启药前留样，建议达稳态5–7天复查）。",
+        "displayName": "心境稳定剂血药浓度（血锂 / 丙戊酸）",
+        "timeCost": 20
       }
     ],
     "diagnosisOptions": [
@@ -10695,7 +11845,14 @@
     "interview": {
       "speaker": "伴侣",
       "text": "有阵子他晚上已经能按时睡了，白天还是天天追问我跟谁见面。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合分裂情感性障碍，双相型病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_99b5bfb7",
@@ -10747,7 +11904,7 @@
     "diagnosisOptions": [
       {
         "id": "dx_d022_0",
-        "label": "神经性贪食症（待临床确认）",
+        "label": "神经性贪食症",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -10804,7 +11961,7 @@
       "auxExamsOnArrival": "未提供",
       "preArrivalImpression": "失控暴食后催吐与过量运动，需完成精神科评估",
       "arrivalPlanNote": "评估催吐后的容量、电解质和心电图风险；安排进食障碍专门心理治疗及营养支持，氟西汀可作为辅助选择。",
-      "recordSignedBy": "精神科值班医师（系统）",
+      "recordSignedBy": "精神科值班医师",
       "sourceNote": "教学模拟病例，非真实病历；改编自 MentalBench（Hoyun Song 等，CC BY 4.0，MentalBench:type1:D022:gpt5:l004）。",
       "fictionalFields": [
         "personalHistory",
@@ -10830,7 +11987,14 @@
     "interview": {
       "speaker": "妻子",
       "text": "上个月有几回吃完晚饭他还在厨房吃，后来连约好的电影也不去看了。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.nice.org.uk/guidance/ng69/chapter/recommendations"
+    ],
+    "medicationNote": "结合神经性贪食症（待临床确认）进食节律与电解质安全，在结构化心理治疗基础上按适应证规范选用一线药物，避免增加代谢或惊厥风险的药物。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_9a3d2bb9",
@@ -10882,6 +12046,12 @@
         "id": "cbc",
         "result": "未见明显异常",
         "displayName": "血常规（CBC）",
+        "timeCost": 15
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表28分、阴性量表26分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
         "timeCost": 15
       }
     ],
@@ -10947,7 +12117,7 @@
       "auxExamsOnArrival": "血常规、甲状腺功能、脑电图未见明显异常，暂排除器质性精神障碍。",
       "preArrivalImpression": "精神分裂症？青春型？",
       "arrivalPlanNote": "精神科病房收治，评估自杀及冲动风险，予抗精神病药系统治疗并加强看护。",
-      "recordSignedBy": "精神科医师（系统）",
+      "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "血常规、甲状腺功能、脑电图未见明显异常"
     },
@@ -10969,7 +12139,18 @@
       "sulpiride",
       "haloperidol",
       "perphenazine"
-    ]
+    ],
+    "interview": {
+      "speaker": "叔叔",
+      "text": "这半年他经常无缘无故傻笑，说话东拉西扯接不上茬，有时把玩具叠满一桌子，突然又冲门外喊有坏人。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合青春型精神分裂症病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "ext_psychiatry_a0f38b34",
@@ -11022,12 +12203,24 @@
         "result": "认为同事蔑视自己，伴自杀想法；信念的确信度未提供。",
         "displayName": "思维内容与过程评估",
         "timeCost": 5
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分16分（中重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
+        "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表30分、阴性量表24分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
       {
         "id": "psychotic_depression",
-        "label": "抑郁发作伴精神病性症状（疑似）",
+        "label": "抑郁发作伴精神病性症状",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -11224,7 +12417,14 @@
     "interview": {
       "speaker": "同事",
       "text": "这两周他吃午饭总坐到最远那张桌子，昨天还问我们是不是在说他。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合抑郁发作伴精神病性症状（疑似）严重度与伴随症状，优先选用一线SSRI/SNRI足量足疗程治疗；若疗效不佳或存在禁忌，可考虑非一线抗抑郁药或增效策略。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "ext_psychiatry_a9275dce",
@@ -11277,6 +12477,12 @@
         "result": "停止上班，紧闭门窗，拒食配偶所做饭菜且有攻击行为",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表28分、阴性量表18分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -11384,7 +12590,14 @@
     "interview": {
       "speaker": "妻子",
       "text": "前天我把饭端上桌，他就回屋关门，晚上只吃了自己拆封的饼干。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合精神分裂症，突出被害妄想病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_a9431dd7",
@@ -11449,6 +12662,24 @@
         "result": "躁动、语声大且难打断；抑郁期入睡困难、动作与应答慢、低能量",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表30分、阴性量表20分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
+      },
+      {
+        "id": "ymrs",
+        "result": "YMRS总分7分，目前未见典型急性躁狂升高，仍需纵向追踪情绪波动。",
+        "displayName": "杨氏躁狂评定量表（YMRS）",
+        "timeCost": 10
+      },
+      {
+        "id": "tdm_lithium_valproate",
+        "result": "当前未见明确碳酸锂或丙戊酸维持用药记录，基线血药浓度阴性（双相I型障碍伴精神病性特征启药前留样，建议达稳态5–7天复查）。",
+        "displayName": "心境稳定剂血药浓度（血锂 / 丙戊酸）",
+        "timeCost": 20
       }
     ],
     "diagnosisOptions": [
@@ -11544,7 +12775,14 @@
     "interview": {
       "speaker": "妹妹",
       "text": "这几个星期她天还没亮就给我发一串语音，我回第一条时她已经说到别的事了。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合双相I型障碍伴精神病性特征病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_aabbd318",
@@ -11597,6 +12835,12 @@
         "result": "窦性心律，未见明显异常",
         "displayName": "心电图（ECG）",
         "timeCost": 10
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表19分、阴性量表27分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -11660,7 +12904,7 @@
       "auxExamsOnArrival": "血常规、甲状腺功能、心电图未见明显异常。",
       "preArrivalImpression": "抑郁状态，罪恶妄想？自杀未遂",
       "arrivalPlanNote": "精神科住院，评估自杀风险并防自杀，抗抑郁治疗及心理干预",
-      "recordSignedBy": "精神科医师（系统）",
+      "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "血常规、甲状腺功能、心电图未见明显异常。"
     },
@@ -11794,7 +13038,18 @@
         "mirtazapine",
         "aripiprazole"
       ]
-    ]
+    ],
+    "interview": {
+      "speaker": "同事",
+      "text": "他平时工作一向踏实本分，这阵子却反复跑到单位办公室要求扣工资检讨，家里人说他最近晚上偷偷哭过。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合罪恶妄想病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_b0e03929",
@@ -11853,6 +13108,12 @@
         "result": "明显快感缺失，对既往喜欢的活动失去兴趣",
         "displayName": "情绪与情感评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表23分、阴性量表23分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -11952,7 +13213,14 @@
     "interview": {
       "speaker": "丈夫",
       "text": "半年前她就不再去唱歌了，那时还没听她提起那个人。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合精神分裂症病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_b955012d",
@@ -12011,6 +13279,12 @@
         "result": "游离甲状腺素正常",
         "displayName": "游离甲状腺素（FT4）",
         "timeCost": 20
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分18分（重度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
@@ -12076,7 +13350,7 @@
       "auxExamsOnArrival": "头颅MRI未见异常；心电图窦性心律；甲状腺功能正常",
       "preArrivalImpression": "焦虑状态，躯体形式障碍待排",
       "arrivalPlanNote": "心理科门诊评估，完善焦虑抑郁量表，排除甲亢及心脏疾病后规范抗焦虑治疗",
-      "recordSignedBy": "精神科医师（系统）",
+      "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "头颅MRI未见异常；心电图窦性心律；甲状腺功能正常"
     },
@@ -12113,8 +13387,20 @@
       "etizolam",
       "tofisopam",
       "propranolol",
-      "lorazepam"
-    ]
+      "lorazepam",
+      "clobazam"
+    ],
+    "interview": {
+      "speaker": "女儿",
+      "text": "我妈最近老说太阳穴发胀、手心发凉，稍微有点家务事就急得来回踱步，连追了多年的电视剧都看不进去。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合广泛性焦虑障碍核心焦虑与躯体症状，长期维持以一线SSRI/SNRI为主；苯二氮䓬类仅限短期急性期辅助控制症状，注意避免依赖。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "ext_psychiatry_bc096268",
@@ -12160,6 +13446,12 @@
         "id": "psych_thought",
         "result": "发作时认为生命垂危，要求紧急处理",
         "displayName": "思维内容与过程评估",
+        "timeCost": 5
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分16分（重度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
         "timeCost": 5
       }
     ],
@@ -12259,7 +13551,14 @@
     "interview": {
       "speaker": "同事",
       "text": "今天开会前他还在跟我对材料，刚坐下没多久就说喘不上气，让我陪他来医院。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合惊恐发作核心焦虑与躯体症状，长期维持以一线SSRI/SNRI为主；苯二氮䓬类仅限短期急性期辅助控制症状，注意避免依赖。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_bfb4edbb",
@@ -12381,7 +13680,7 @@
       "auxExamsOnArrival": "血浆渗透压偏低；禁水试验后尿比重1.018；垂体及鞍区CT未见异常。",
       "preArrivalImpression": "多饮多尿待查：中枢性尿崩症？肾性尿崩症？心理性多饮？",
       "arrivalPlanNote": "限水试验及电解质监测，心理评估与行为干预，必要时抗焦虑/抗抑郁治疗。",
-      "recordSignedBy": "急诊医师（系统）",
+      "recordSignedBy": "急诊医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "血浆渗透压偏低；禁水试验后尿比重1.018；垂体及鞍区CT未见异常。"
     },
@@ -12402,7 +13701,18 @@
       "agomelatine",
       "lorazepam",
       "propranolol"
-    ]
+    ],
+    "interview": {
+      "speaker": "室友",
+      "text": "她床头永远摆着两三个大号水桶，白天接水跑个不停，可半夜倒是能安静睡整觉，不怎么起来找水喝。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合心理性多饮核心焦虑与躯体症状，长期维持以一线SSRI/SNRI为主；苯二氮䓬类仅限短期急性期辅助控制症状，注意避免依赖。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_c46405e7",
@@ -12472,7 +13782,7 @@
     "diagnosisOptions": [
       {
         "id": "conversion_disorder",
-        "label": "转换障碍（癔症）",
+        "label": "转换障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -12533,7 +13843,7 @@
       "auxExamsOnArrival": "急诊血气分析示呼吸性碱中毒；血常规、电解质、心电图未见明显异常；胸片双肺野清晰，未见实变。",
       "preArrivalImpression": "急性过度通气待查：转换障碍（癔症）？支气管哮喘？肺栓塞？",
       "arrivalPlanNote": "安抚患者，指导缓慢呼吸，予以心理疏导；心电监护及指脉氧监测，排除器质性疾病；必要时短期抗焦虑治疗。",
-      "recordSignedBy": "急诊医师（系统）",
+      "recordSignedBy": "急诊医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "急诊血气分析示呼吸性碱中毒；血常规、电解质、心电图未见明显异常；胸片双肺野清晰，未见实变。"
     },
@@ -12555,7 +13865,18 @@
       "hydroxyzine",
       "etizolam",
       "bromazepam"
-    ]
+    ],
+    "interview": {
+      "speaker": "妹妹",
+      "text": "饭桌上争了几句以后她脸涨得通红，一口气接一口气大口喘，急诊听诊说肺里挺干净，越多人围着她喘得越凶。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合转换障碍（癔症）核心焦虑与躯体症状，长期维持以一线SSRI/SNRI为主；苯二氮䓬类仅限短期急性期辅助控制症状，注意避免依赖。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_c8e63ba7",
@@ -12607,6 +13928,12 @@
         "id": "psych_thought",
         "result": "持续感觉自己不够好，难以想象未来改善。",
         "displayName": "思维内容与过程评估",
+        "timeCost": 5
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分19分（中重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
         "timeCost": 5
       }
     ],
@@ -12693,8 +14020,20 @@
       "mianserin",
       "tianeptine",
       "moclobemide",
-      "milnacipran"
-    ]
+      "milnacipran",
+      "nefazodone"
+    ],
+    "interview": {
+      "speaker": "儿子",
+      "text": "这几年她一个人住其实挺清净，可一点小事就能红眼眶，看会儿报纸就喊累，以前爱约的茶友也不联系了。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合持续性抑郁障碍严重度与伴随症状，优先选用一线SSRI/SNRI足量足疗程治疗；若疗效不佳或存在禁忌，可考虑非一线抗抑郁药或增效策略。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_ca1c5144",
@@ -12759,6 +14098,12 @@
         "result": "明显易激怒",
         "displayName": "情绪与情感评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表24分、阴性量表20分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -12855,7 +14200,14 @@
     "interview": {
       "speaker": "哥哥",
       "text": "这次住院前几天他半夜打来电话，一口气说要把全家的生意都接过去。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合分裂情感性障碍病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_ca82d962",
@@ -12902,6 +14254,12 @@
         "result": "反复洗手、长时间淋浴、反复清洁家庭及个人物品。",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "ybocs",
+        "result": "Y-BOCS总分24分（强迫思维12分、强迫行为12分），症状明显占用日常时间。",
+        "displayName": "耶鲁-布朗强迫量表（Y-BOCS）",
+        "timeCost": 10
       }
     ],
     "diagnosisOptions": [
@@ -12981,7 +14339,18 @@
       "duloxetine",
       "mirtazapine",
       "desvenlafaxine"
-    ]
+    ],
+    "interview": {
+      "speaker": "妻子",
+      "text": "他每次进门都要在浴室冲满半小时，擦完门把手又要重洗，早上上班几乎天天迟到，自己苦恼得直搓手。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合强迫症特点，首选高剂量足疗程一线SSRI，疗效不足时可切换氯米帕明或SNRI等非一线方案并联合心理治疗。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_cfd25e44",
@@ -13033,6 +14402,12 @@
         "id": "psych_behavior",
         "result": "失眠，反复做相关噩梦并惊醒",
         "displayName": "言语、行为与精神运动评估",
+        "timeCost": 5
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分19分（重度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
         "timeCost": 5
       }
     ],
@@ -13123,7 +14498,14 @@
     "interview": {
       "speaker": "姐姐",
       "text": "上周有好几个晚上我听见她惊醒，过了很久去看，床头灯还亮着。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.ptsd.va.gov/professional/treat/essentials/acute_stress_disorder.asp"
+    ],
+    "medicationNote": "结合创伤后应激障碍创伤后侵入与高警觉症状，首选一线SSRI/SNRI，伴显著噩梦或睡眠障碍时可辅用哌唑嗪等非一线药物。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_d09500ed",
@@ -13170,12 +14552,18 @@
         "result": "血常规未见异常",
         "displayName": "血常规（CBC）",
         "timeCost": 15
+      },
+      {
+        "id": "ybocs",
+        "result": "Y-BOCS总分22分（强迫思维11分、强迫行为11分），症状明显占用日常时间。",
+        "displayName": "耶鲁-布朗强迫量表（Y-BOCS）",
+        "timeCost": 10
       }
     ],
     "diagnosisOptions": [
       {
         "id": "ocd",
-        "label": "强迫症（强迫检查）",
+        "label": "强迫症",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -13233,7 +14621,7 @@
       "auxExamsOnArrival": "血常规、甲状腺功能正常，未见器质性病变依据。",
       "preArrivalImpression": "强迫状态待查：强迫症？",
       "arrivalPlanNote": "心理评估，SSRI治疗联合认知行为治疗，门诊随访",
-      "recordSignedBy": "精神科医师（系统）",
+      "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "血常规、甲状腺功能正常"
     },
@@ -13251,7 +14639,18 @@
       "duloxetine",
       "mirtazapine",
       "desvenlafaxine"
-    ]
+    ],
+    "interview": {
+      "speaker": "母亲",
+      "text": "她做一张数学卷子要反复验算到半夜两点，自己也说早就算对了，可只要不重算一遍就急得直掉眼泪。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合强迫症（强迫检查）特点，首选高剂量足疗程一线SSRI，疗效不足时可切换氯米帕明或SNRI等非一线方案并联合心理治疗。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_d14ecfef",
@@ -13304,6 +14703,18 @@
         "result": "曾有自杀观念，亦出现夸大内容。",
         "displayName": "思维内容与过程评估",
         "timeCost": 5
+      },
+      {
+        "id": "ymrs",
+        "result": "YMRS总分28分，情绪高涨/易激惹、睡眠需求减少及言语活动增多明显。",
+        "displayName": "杨氏躁狂评定量表（YMRS）",
+        "timeCost": 10
+      },
+      {
+        "id": "tdm_lithium_valproate",
+        "result": "当前未见明确碳酸锂或丙戊酸维持用药记录，基线血药浓度阴性（双相障碍，目前躁狂发作启药前留样，建议达稳态5–7天复查）。",
+        "displayName": "心境稳定剂血药浓度（血锂 / 丙戊酸）",
+        "timeCost": 20
       }
     ],
     "diagnosisOptions": [
@@ -13400,7 +14811,14 @@
     "interview": {
       "speaker": "家属",
       "text": "这一个月早上起来，桌上常有好几个版本，他还在从头改。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.nhs.uk/mental-health/conditions/cyclothymia/"
+    ],
+    "medicationNote": "结合双相障碍，目前躁狂发作当前发作相别，优先选用心境稳定剂或具循证依据的非典型抗精神病药，注意监测血药浓度及代谢指标，避免单用抗抑郁药诱发转相。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_d45349e7",
@@ -13464,6 +14882,12 @@
         "id": "bp",
         "result": "130/90mmHg",
         "displayName": "血压测量（BP）",
+        "timeCost": 5
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分17分（重度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
         "timeCost": 5
       }
     ],
@@ -13529,7 +14953,7 @@
       "auxExamsOnArrival": "血常规未见异常；心电图示窦性心律；电解质、甲状腺功能未见异常。",
       "preArrivalImpression": "乏力、心悸待查：贫血？心律失常？甲状腺功能异常？",
       "arrivalPlanNote": "完善血常规、心电图、电解质及甲状腺功能检查，排除器质性疾病后考虑神经官能症，予心理疏导及对症治疗。",
-      "recordSignedBy": "门诊医师（系统）",
+      "recordSignedBy": "门诊医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "血常规未见异常；心电图示窦性心律；电解质、甲状腺功能未见异常。"
     },
@@ -13562,7 +14986,18 @@
       "propranolol",
       "metoprolol",
       "lorazepam"
-    ]
+    ],
+    "interview": {
+      "speaker": "配偶",
+      "text": "她做完结扎一年来总喊胸闷发晕，晚上常常睡不好觉，社区量血压稍微高一点点但医生说问题不大。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合神经官能症核心焦虑与躯体症状，长期维持以一线SSRI/SNRI为主；苯二氮䓬类仅限短期急性期辅助控制症状，注意避免依赖。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "ext_psychiatry_d5eca731",
@@ -13621,6 +15056,12 @@
         "result": "窦性心律，大致正常",
         "displayName": "心电图（ECG）",
         "timeCost": 10
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分16分（中重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
@@ -13685,7 +15126,7 @@
       "auxExamsOnArrival": "急诊血常规、电解质、肝肾功能、甲状腺功能及心电图未见明显异常。",
       "preArrivalImpression": "重度抑郁发作？双相情感障碍？",
       "arrivalPlanNote": "精神科收治，防自杀监护，首选SSRI（艾司西酞普兰），避免三环类；心理治疗及家属宣教。",
-      "recordSignedBy": "急诊医师（系统）",
+      "recordSignedBy": "急诊医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "急诊血常规、电解质、肝肾功能、甲状腺功能及心电图未见明显异常。"
     },
@@ -13713,8 +15154,20 @@
       "tianeptine",
       "moclobemide",
       "dextromethorphan_bupropion",
-      "reboxetine"
-    ]
+      "reboxetine",
+      "nefazodone"
+    ],
+    "interview": {
+      "speaker": "母亲",
+      "text": "这一个月她回家关门就躺着，昨天整理抽屉时我翻到碎玻璃片吓坏了，她另外还有青光眼一直要注意避开眼压升高的药。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合重度抑郁发作严重度与伴随症状，优先选用一线SSRI/SNRI足量足疗程治疗；若疗效不佳或存在禁忌，可考虑非一线抗抑郁药或增效策略。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_dc9e1a11",
@@ -13767,6 +15220,18 @@
         "result": "话多、言行紊乱，住院后不服管理且有冲动伤人",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "ymrs",
+        "result": "YMRS总分30分，情绪高涨/易激惹、睡眠需求减少及言语活动增多明显。",
+        "displayName": "杨氏躁狂评定量表（YMRS）",
+        "timeCost": 10
+      },
+      {
+        "id": "tdm_lithium_valproate",
+        "result": "当前未见明确碳酸锂或丙戊酸维持用药记录，基线血药浓度阴性（双相I型障碍，躁狂发作启药前留样，建议达稳态5–7天复查）。",
+        "displayName": "心境稳定剂血药浓度（血锂 / 丙戊酸）",
+        "timeCost": 20
       }
     ],
     "diagnosisOptions": [
@@ -13864,7 +15329,14 @@
     "interview": {
       "speaker": "母亲",
       "text": "入院前那几天他一会儿要重新摆家具，一会儿又要整理书架，最后东西全堆在客厅。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.nhs.uk/mental-health/conditions/cyclothymia/"
+    ],
+    "medicationNote": "结合双相I型障碍，躁狂发作当前发作相别，优先选用心境稳定剂或具循证依据的非典型抗精神病药，注意监测血药浓度及代谢指标，避免单用抗抑郁药诱发转相。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_de06fcb2",
@@ -13910,6 +15382,18 @@
         "id": "ft4",
         "result": "游离T4升高；同次甲功游离T3亦升高",
         "displayName": "游离甲状腺素（FT4）",
+        "timeCost": 20
+      },
+      {
+        "id": "ymrs",
+        "result": "YMRS总分26分，情绪高涨/易激惹、睡眠需求减少及言语活动增多明显。",
+        "displayName": "杨氏躁狂评定量表（YMRS）",
+        "timeCost": 10
+      },
+      {
+        "id": "tdm_lithium_valproate",
+        "result": "当前未见明确碳酸锂或丙戊酸维持用药记录，基线血药浓度阴性（躁狂综合征伴甲状腺功能亢进，病因待鉴别启药前留样，建议达稳态5–7天复查）。",
+        "displayName": "心境稳定剂血药浓度（血锂 / 丙戊酸）",
         "timeCost": 20
       }
     ],
@@ -14029,7 +15513,14 @@
     "interview": {
       "speaker": "朋友",
       "text": "上周出门她连每个人买什么都要安排，我没照她说的选，她当场就急了。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.nhs.uk/mental-health/conditions/cyclothymia/"
+    ],
+    "medicationNote": "结合躁狂综合征伴甲状腺功能亢进，病因待鉴别当前发作相别，优先选用心境稳定剂或具循证依据的非典型抗精神病药，注意监测血药浓度及代谢指标，避免单用抗抑郁药诱发转相。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_dfe3a2e3",
@@ -14088,6 +15579,24 @@
         "result": "睡眠差、不肯住院",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分14分（中度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
+        "timeCost": 5
+      },
+      {
+        "id": "ymrs",
+        "result": "YMRS总分10分，目前未见典型急性躁狂升高，仍需纵向追踪情绪波动。",
+        "displayName": "杨氏躁狂评定量表（YMRS）",
+        "timeCost": 10
+      },
+      {
+        "id": "tdm_lithium_valproate",
+        "result": "当前未见明确碳酸锂或丙戊酸维持用药记录，基线血药浓度阴性（双相情感障碍，当前抑郁发作启药前留样，建议达稳态5–7天复查）。",
+        "displayName": "心境稳定剂血药浓度（血锂 / 丙戊酸）",
+        "timeCost": 20
       }
     ],
     "diagnosisOptions": [
@@ -14185,7 +15694,14 @@
     "interview": {
       "speaker": "父亲",
       "text": "这周他晾几件衣服要来回好几趟，昨晚还一直跟我说对不起。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.nhs.uk/mental-health/conditions/cyclothymia/"
+    ],
+    "medicationNote": "结合双相情感障碍，当前抑郁发作当前发作相别，优先选用心境稳定剂或具循证依据的非典型抗精神病药，注意监测血药浓度及代谢指标，避免单用抗抑郁药诱发转相。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_e01e82db",
@@ -14243,7 +15759,7 @@
     "diagnosisOptions": [
       {
         "id": "cenesthopathy",
-        "label": "内感不适（躯体形式障碍）",
+        "label": "内感不适",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -14301,7 +15817,7 @@
       "auxExamsOnArrival": "心电图未见缺血性改变；腹部超声未见明显异常；血常规正常；外院胃镜未见异常。",
       "preArrivalImpression": "胸腹部不适查因：冠心病？胃癌？躯体形式障碍待排",
       "arrivalPlanNote": "完善必要检查后转精神心理科评估，避免过度检查",
-      "recordSignedBy": "精神科医师（系统）",
+      "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "心电图未见缺血性改变；腹部超声未见明显异常；血常规正常；外院胃镜未见异常。"
     },
@@ -14328,7 +15844,18 @@
       "flupentixol_melitracen",
       "trazodone",
       "vortioxetine"
-    ]
+    ],
+    "interview": {
+      "speaker": "丈夫",
+      "text": "她从胃肠科看到心内科，胃镜和冠脉检查都做遍了还是说身体里窜着股气，吃饭和逛街的心情全给搅黄了。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合内感不适（躯体形式障碍）核心焦虑与躯体症状，长期维持以一线SSRI/SNRI为主；苯二氮䓬类仅限短期急性期辅助控制症状，注意避免依赖。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_e0985421",
@@ -14375,6 +15902,12 @@
         "result": "正常，未见甲状腺功能减退",
         "displayName": "促甲状腺激素（TSH）",
         "timeCost": 20
+      },
+      {
+        "id": "mmse_moca",
+        "result": "MMSE 24/30、MoCA 21/30，延迟回忆、注意计算或执行功能存在明确受损。",
+        "displayName": "认知筛查量表（MMSE / MoCA）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -14439,7 +15972,7 @@
       "auxExamsOnArrival": "精神心理评估 IQ 60；脑电图、甲状腺功能未见异常。",
       "preArrivalImpression": "智力障碍待查，需排除孤独症谱系障碍及甲状腺功能减退",
       "arrivalPlanNote": "完善心理教育评估与适应行为评定，转介特殊教育和心理支持，家庭与学校共同干预",
-      "recordSignedBy": "精神科医师（系统）",
+      "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "精神心理评估 IQ 60；脑电图、甲状腺功能未见异常。",
       "reviewAnswer": [
@@ -14472,7 +16005,14 @@
         "label": "仅制定到校打卡计划，按出勤率复查",
         "correct": false
       }
-    ]
+    ],
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.nice.org.uk/guidance/cg128/chapter/recommendations"
+    ],
+    "medicationNote": "针对智力障碍以教育康复与行为支持为主，药物仅用于明确伴随目标症状或营养支持，避免无指征使用强镇静药。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "ext_psychiatry_e1c0af1c",
@@ -14537,6 +16077,12 @@
         "result": "未见显著情绪症状",
         "displayName": "情绪与情感评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表28分、阴性量表20分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -14631,7 +16177,14 @@
     "interview": {
       "speaker": "朋友",
       "text": "上周我们照常去吃饭，他聊工作挺自然，散场后又花了一个多小时跟我琢磨那条动态。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合妄想障碍病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_e8543d13",
@@ -14683,6 +16236,12 @@
         "id": "psych_behavior",
         "result": "频繁噩梦、回避交通事故新闻，不敢再开车",
         "displayName": "言语、行为与精神运动评估",
+        "timeCost": 5
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分11分（中度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
         "timeCost": 5
       }
     ],
@@ -14765,7 +16324,18 @@
       "amitriptyline",
       "imipramine",
       "phenelzine"
-    ]
+    ],
+    "interview": {
+      "speaker": "母亲",
+      "text": "那场车祸到现在两个月了，只要电视里一闪过公路画面她立刻关机躲回卧室，晚上经常冒着冷汗从梦里惊醒。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.ptsd.va.gov/professional/treat/essentials/acute_stress_disorder.asp"
+    ],
+    "medicationNote": "结合创伤后应激障碍创伤后侵入与高警觉症状，首选一线SSRI/SNRI，伴显著噩梦或睡眠障碍时可辅用哌唑嗪等非一线药物。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_eaa928d3",
@@ -14823,6 +16393,12 @@
         "id": "psych_behavior",
         "result": "兴趣下降，整夜难眠",
         "displayName": "言语、行为与精神运动评估",
+        "timeCost": 5
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分16分（中重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
         "timeCost": 5
       }
     ],
@@ -14911,8 +16487,20 @@
       "mianserin",
       "milnacipran",
       "tianeptine",
-      "flupentixol_melitracen"
-    ]
+      "flupentixol_melitracen",
+      "nefazodone"
+    ],
+    "interview": {
+      "speaker": "女儿",
+      "text": "胃手术切口恢复得挺顺利，医生说指标都在好转，可她近一个月天天背对着人抹眼泪，整宿睁着眼不睡觉。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合术后抑郁症状，严重度与病因待评估严重度与伴随症状，优先选用一线SSRI/SNRI足量足疗程治疗；若疗效不佳或存在禁忌，可考虑非一线抗抑郁药或增效策略。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_efd6fa2c",
@@ -14971,6 +16559,18 @@
         "result": "无外界刺激时听见声音议论、评论自己的行为。",
         "displayName": "知觉评估",
         "timeCost": 5
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分23分（重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
+        "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表27分、阴性量表25分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -15166,7 +16766,18 @@
         "mirtazapine",
         "aripiprazole"
       ]
-    ]
+    ],
+    "interview": {
+      "speaker": "妹妹",
+      "text": "他这阵子熬夜睡不着、工作全荒废了，总对着空气辩解什么，还坚信某个只见过一面的同事暗中给他留暗号。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合重性抑郁障碍伴精神病性症状严重度与伴随症状，优先选用一线SSRI/SNRI足量足疗程治疗；若疗效不佳或存在禁忌，可考虑非一线抗抑郁药或增效策略。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "ext_psychiatry_f1ab07f8",
@@ -15225,6 +16836,12 @@
         "result": "面部表情及手势减少、目光接触少、语调单一",
         "displayName": "情绪与情感评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表21分、阴性量表23分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -15332,7 +16949,14 @@
     "interview": {
       "speaker": "丈夫",
       "text": "半年前做饭就得我在旁边提醒下一步，最近两个月才总说身体出了大问题。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合精神分裂症病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_f2431c12",
@@ -15384,6 +17008,12 @@
         "id": "psych_behavior",
         "result": "坐立不安，早醒",
         "displayName": "言语、行为与精神运动评估",
+        "timeCost": 5
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分18分（中重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
         "timeCost": 5
       }
     ],
@@ -15489,12 +17119,20 @@
       "doxepin",
       "trimipramine",
       "maprotiline",
-      "moclobemide"
+      "moclobemide",
+      "nefazodone"
     ],
     "interview": {
       "speaker": "女儿",
       "text": "这个月她好几次天刚亮就来电话，我没接到她就接着打给我爱人。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合抑郁发作严重度与伴随症状，优先选用一线SSRI/SNRI足量足疗程治疗；若疗效不佳或存在禁忌，可考虑非一线抗抑郁药或增效策略。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_f28ef163",
@@ -15552,6 +17190,12 @@
         "id": "psych_thought",
         "result": "觉得自己没有价值，反复希望醒不过来，否认主动意图或计划。",
         "displayName": "思维内容与过程评估",
+        "timeCost": 5
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分16分（中重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
         "timeCost": 5
       }
     ],
@@ -15653,8 +17297,20 @@
       "clomipramine",
       "doxepin",
       "trimipramine",
-      "maprotiline"
-    ]
+      "maprotiline",
+      "nefazodone"
+    ],
+    "interview": {
+      "speaker": "女友",
+      "text": "以前他骑车送餐麻利得很，这半年白天动不动在沙发睡一下午，饭量倒是比以前大了不少，可整个人提不起精神。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合重性抑郁障碍严重度与伴随症状，优先选用一线SSRI/SNRI足量足疗程治疗；若疗效不佳或存在禁忌，可考虑非一线抗抑郁药或增效策略。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_f323999f",
@@ -15701,12 +17357,18 @@
         "result": "反复至多家医院检查化验。",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分18分（重度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
       {
         "id": "health_anxiety",
-        "label": "疾病焦虑障碍（疑似）",
+        "label": "疾病焦虑障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -15794,7 +17456,14 @@
     "interview": {
       "speaker": "儿子",
       "text": "上周刚从医院回来，他晚上又让我查第二天还能去哪家挂号。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合疾病焦虑障碍（疑似）核心焦虑与躯体症状，长期维持以一线SSRI/SNRI为主；苯二氮䓬类仅限短期急性期辅助控制症状，注意避免依赖。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_f3a46c52",
@@ -15852,7 +17521,7 @@
     "diagnosisOptions": [
       {
         "id": "gender_dysphoria",
-        "label": "性别不安（易性症）",
+        "label": "性别不安",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -15909,7 +17578,7 @@
       "auxExamsOnArrival": "门诊「血常规、肝功能未见异常；HIV 筛查阴性」",
       "preArrivalImpression": "性别认同障碍？",
       "arrivalPlanNote": "心理评估与支持性咨询，必要时转介性别认同多学科团队；共病情绪问题可短期抗抑郁治疗",
-      "recordSignedBy": "门诊医师（系统）",
+      "recordSignedBy": "门诊医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "门诊「血常规、肝功能未见异常；HIV 筛查阴性」"
     },
@@ -15930,7 +17599,18 @@
       "trazodone",
       "buspirone",
       "tandospirone"
-    ]
+    ],
+    "interview": {
+      "speaker": "姐姐",
+      "text": "他从小就爱穿我淘汰下来的裙子、玩洋娃娃，长大后虽然一直被家里说教，可他私下里还是很痛苦想做回自己。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合性别不安（易性症）临床表现优先选用指南推荐一线药物，若存在不耐受或疗效不足再切换非一线替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_f40413dd",
@@ -15989,6 +17669,18 @@
         "result": "无外界刺激时曾有异常味觉。",
         "displayName": "知觉评估",
         "timeCost": 5
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分13分（中度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
+        "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表24分、阴性量表26分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -16184,7 +17876,18 @@
         "mirtazapine",
         "aripiprazole"
       ]
-    ]
+    ],
+    "interview": {
+      "speaker": "妻子",
+      "text": "他最近一年多常在沙发上来回踱步，半夜猛地坐起来说做噩梦，饭桌上偶尔把白米饭吐掉说嘴里尝出奇怪的苦味。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合重性抑郁障碍伴精神病性症状严重度与伴随症状，优先选用一线SSRI/SNRI足量足疗程治疗；若疗效不佳或存在禁忌，可考虑非一线抗抑郁药或增效策略。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "ext_psychiatry_f769bd2f",
@@ -16242,6 +17945,12 @@
         "id": "psych_behavior",
         "result": "少语，失眠以早醒为主",
         "displayName": "言语、行为与精神运动评估",
+        "timeCost": 5
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分19分（中重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
         "timeCost": 5
       }
     ],
@@ -16348,12 +18057,20 @@
       "doxepin",
       "trimipramine",
       "maprotiline",
-      "moclobemide"
+      "moclobemide",
+      "nefazodone"
     ],
     "interview": {
       "speaker": "姐姐",
       "text": "上周我早上去找她，她连画本都不想打开，晚饭后倒是陪我挑了几支笔。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合抑郁发作严重度与伴随症状，优先选用一线SSRI/SNRI足量足疗程治疗；若疗效不佳或存在禁忌，可考虑非一线抗抑郁药或增效策略。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_f7959a73",
@@ -16412,6 +18129,12 @@
         "result": "大致正常，未见痫样放电",
         "displayName": "脑电图（EEG）",
         "timeCost": 30
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表20分、阴性量表26分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -16476,7 +18199,7 @@
       "auxExamsOnArrival": "血常规、甲状腺功能及头颅 CT、脑电图未见明显异常。",
       "preArrivalImpression": "青少年精神障碍待查：精神分裂症？抑郁障碍？",
       "arrivalPlanNote": "完善精神检查与器质性病因筛查，评估自伤及退缩风险，尽早启动抗精神病药物治疗及心理社会干预",
-      "recordSignedBy": "精神科医师（系统）",
+      "recordSignedBy": "精神科医师",
       "sourceNote": "公开数据集改编（medical_o1）",
       "archivedExamEvidence": "血常规、甲状腺功能及头颅 CT、脑电图未见明显异常。"
     },
@@ -16499,7 +18222,18 @@
       "haloperidol",
       "perphenazine",
       "cariprazine"
-    ]
+    ],
+    "interview": {
+      "speaker": "父亲",
+      "text": "去年起他就不肯去学校了，连最爱的篮球也不碰，房间里衣服堆成山也不洗不换，问他以后想干嘛就说无所谓。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.msdmanuals.com/professional/psychiatric-disorders/schizophrenia-and-related-disorders/brief-psychotic-disorder"
+    ],
+    "medicationNote": "结合精神分裂症病程与既往用药耐受性，首选非典型抗精神病药规范足疗程治疗；如既往疗效不足或不耐受锥体外系/代谢不良反应，可按指南切换二线或替代方案。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "multiple"
   },
   {
     "id": "ext_psychiatry_fb5ca0bf",
@@ -16558,6 +18292,18 @@
         "result": "躁动多活动、言语难打断、性欲增加；抑郁期入睡晚、动作慢，曾自杀未遂",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "ymrs",
+        "result": "YMRS总分8分，目前未见典型急性躁狂升高，仍需纵向追踪情绪波动。",
+        "displayName": "杨氏躁狂评定量表（YMRS）",
+        "timeCost": 10
+      },
+      {
+        "id": "tdm_lithium_valproate",
+        "result": "当前未见明确碳酸锂或丙戊酸维持用药记录，基线血药浓度阴性（双相I型障碍启药前留样，建议达稳态5–7天复查）。",
+        "displayName": "心境稳定剂血药浓度（血锂 / 丙戊酸）",
+        "timeCost": 20
       }
     ],
     "diagnosisOptions": [
@@ -16656,7 +18402,14 @@
     "interview": {
       "speaker": "同学",
       "text": "他兴头上时一次报了好几个活动，排练撞了时间，还说自己都能赶上。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.nhs.uk/mental-health/conditions/cyclothymia/"
+    ],
+    "medicationNote": "结合双相I型障碍当前发作相别，优先选用心境稳定剂或具循证依据的非典型抗精神病药，注意监测血药浓度及代谢指标，避免单用抗抑郁药诱发转相。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "ext_psychiatry_fe74eb2c",
@@ -16715,6 +18468,12 @@
         "result": "明显痛苦、求治心切",
         "displayName": "情绪与情感评估",
         "timeCost": 5
+      },
+      {
+        "id": "ybocs",
+        "result": "Y-BOCS总分28分（强迫思维14分、强迫行为14分），症状明显占用日常时间。",
+        "displayName": "耶鲁-布朗强迫量表（Y-BOCS）",
+        "timeCost": 10
       }
     ],
     "diagnosisOptions": [
@@ -16803,7 +18562,14 @@
     "interview": {
       "speaker": "母亲",
       "text": "今天出门前他已经穿好鞋了，又折回去洗手，原定那班车就没赶上。"
-    }
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.psychiatry.org/getmedia/2ed086b0-ec88-42ec-aa0e-f442e4af74e6/APA-DSM5TR-Update-September-2024.pdf"
+    ],
+    "medicationNote": "结合强迫障碍特点，首选高剂量足疗程一线SSRI，疗效不足时可切换氯米帕明或SNRI等非一线方案并联合心理治疗。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "psy_acute_toxic_delirium_huang",
@@ -16874,13 +18640,13 @@
       },
       {
         "id": "serotonin_toxicity",
-        "label": "5-羟色胺综合征（待排，尚不足以单独确诊）",
+        "label": "5-羟色胺综合征",
         "correct": false,
         "primaryDept": "psychiatry"
       },
       {
         "id": "hypertensive_encephalopathy",
-        "label": "高血压脑病（待排，尚不足以单独确诊）",
+        "label": "高血压脑病",
         "correct": false,
         "primaryDept": "psychiatry"
       },
@@ -16908,6 +18674,10 @@
       "pulse_oximeter"
     ],
     "handoffTip": "先监护及评估意识、通气和靶器官损伤。血清素综合征仍待排；续记中的肾脏替代治疗针对持续重度酸中毒，不作为清除毒物的证明。",
+    "wardConsultDeptIds": [
+      "nephrology",
+      "general_internal"
+    ],
     "wardPlan": {
       "requiredExamIds": [
         "renal",
@@ -16919,61 +18689,71 @@
           "id": "diazepam_iv",
           "label": "地西泮注射液",
           "group": "drug",
-          "points": 10
+          "points": 10,
+          "durationMin": 10
         },
         {
           "id": "lorazepam_iv",
-          "label": "劳拉西泮注射液（留观专用）",
+          "label": "劳拉西泮注射液",
           "group": "drug",
-          "points": 8
+          "points": 8,
+          "durationMin": 10
         },
         {
           "id": "propranolol",
           "label": "普萘洛尔",
           "group": "drug",
-          "points": 0
+          "points": 0,
+          "durationMin": 15
         },
         {
           "id": "olanzapine_im",
           "label": "奥氮平肌注",
           "group": "drug",
-          "points": 0
+          "points": 0,
+          "durationMin": 15
         },
         {
           "id": "cyproheptadine",
           "label": "赛庚啶",
           "group": "drug",
-          "points": 0
+          "points": 0,
+          "durationMin": 15
         },
         {
           "id": "chlorpromazine",
           "label": "氯丙嗪",
           "group": "drug",
-          "points": 0
+          "points": 0,
+          "durationMin": 15
         },
         {
           "id": "diazepam_po",
           "label": "口服地西泮",
           "group": "drug",
-          "points": 0
+          "points": 0,
+          "durationMin": 20
         },
         {
           "id": "lorazepam_po",
           "label": "口服劳拉西泮",
           "group": "drug",
-          "points": 0
+          "points": 0,
+          "durationMin": 20
         },
         {
           "id": "icu",
           "label": "申请 ICU 继续监护",
           "group": "care",
-          "points": 5
+          "points": 5,
+          "durationMin": 20
         },
         {
           "id": "renal_support",
           "label": "肾内科会诊，评估并启动肾脏替代治疗",
           "group": "care",
-          "points": 5
+          "points": 5,
+          "durationMin": 60
         }
       ]
     },
@@ -17018,7 +18798,15 @@
       "followupNote": "虚构病例预设的留观病程，不是玩家操作产生的转归。躁动反复，意识波动，继而少尿；复查提示急性肾损伤合并持续重度代谢性酸中毒，初步处理后仍未纠正。血清素综合征仍待排。转ICU监护，在具备气道支持条件下因躁动影响安全及监护使用地西泮，随后复评意识和通气。肾内科会诊后，因急性肾损伤合并持续重度酸中毒启动肾脏替代治疗；动态复查血气、尿量及电解质。本次治疗目的是纠正酸中毒，不代表已清除可疑毒物。普萘洛尔因反复喘息、哮喘未排除暂缓；患者有间歇嗜睡，本次未用奥氮平，不将肌注奥氮平与注射地西泮并用。以上后续医嘱不作为首诊自动得分项。",
       "sourceNote": "虚构教学病例，非真实患者；数值为游戏设定。参考：AHA急性期血压管理声明；血清素毒性综述（PMID: 38926083）；KDIGO急性肾损伤指南；普萘洛尔、奥氮平药品说明书。完整链接见 docs/case-huang-chunfeng.md。"
     },
-    "sourceNote": "虚构教学病例，非真实患者；数值为游戏设定。参考：AHA急性期血压管理声明；血清素毒性综述（PMID: 38926083）；KDIGO急性肾损伤指南；普萘洛尔、奥氮平药品说明书。完整链接见 docs/case-huang-chunfeng.md。"
+    "sourceNote": "虚构教学病例，非真实患者；数值为游戏设定。参考：AHA急性期血压管理声明；血清素毒性综述（PMID: 38926083）；KDIGO急性肾损伤指南；普萘洛尔、奥氮平药品说明书。完整链接见 docs/case-huang-chunfeng.md。",
+    "interview": {
+      "speaker": "家属",
+      "text": "晚上他跟朋友碰面喝过不明冲剂还翻出家里的旧药片，没过半小时就说墙上的画扭来扭去，拉都拉不住往外跑。"
+    },
+    "referenceUrls": [
+      "https://www.who.int/publications/i/item/9789240077263",
+      "https://www.nice.org.uk/guidance/cg103/chapter/Recommendations"
+    ]
   },
   {
     "id": "exp_psy_adhd_lost_handoffs",
@@ -17082,7 +18870,7 @@
     "diagnosisOptions": [
       {
         "id": "d_38c8d85c163868",
-        "label": "注意缺陷多动障碍（注意缺陷为主）",
+        "label": "注意缺陷多动障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -17142,12 +18930,21 @@
       "methylphenidate"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
-    "effectiveDrugIds": [],
+    "decoyDrugIds": [
+      "olanzapine",
+      "diazepam",
+      "donepezil"
+    ],
+    "effectiveDrugIds": [
+      "dexmethylphenidate",
+      "amphetamine_salts"
+    ],
     "secondaryDrugIds": [
       "lisdexamfetamine",
       "atomoxetine",
-      "guanfacine"
+      "guanfacine",
+      "viloxazine",
+      "clonidine"
     ],
     "formalChart": {
       "demographics": "女，10岁；教学模拟病例。",
@@ -17192,7 +18989,9 @@
       "https://www.nice.org.uk/guidance/ng87"
     ],
     "handoffTip": "任务组织和持续注意受损跨场景、早期持续且不局限阅读，评估需多来源；没有发作性意识中断。",
-    "medicationReview": "儿童发育专科复核跨场景受损及既有支持效果；次选情境模拟既往方案不适用或效果不足。"
+    "medicationReview": "儿童发育专科复核跨场景受损及既有支持效果；次选情境模拟既往方案不适用或效果不足。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_adhd_station_switch",
@@ -17280,7 +19079,7 @@
       },
       {
         "id": "d_2b9fd53394de75",
-        "label": "注意缺陷多动障碍（多动冲动为主）",
+        "label": "注意缺陷多动障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       }
@@ -17311,12 +19110,21 @@
       "methylphenidate"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
-    "effectiveDrugIds": [],
+    "decoyDrugIds": [
+      "haloperidol",
+      "lorazepam",
+      "memantine"
+    ],
+    "effectiveDrugIds": [
+      "dexmethylphenidate",
+      "amphetamine_salts"
+    ],
     "secondaryDrugIds": [
       "lisdexamfetamine",
       "atomoxetine",
-      "guanfacine"
+      "guanfacine",
+      "viloxazine",
+      "clonidine"
     ],
     "formalChart": {
       "demographics": "男，8岁；教学模拟病例。",
@@ -17361,7 +19169,9 @@
       "https://www.nice.org.uk/guidance/ng87"
     ],
     "handoffTip": "长期跨场景活动过多和功能影响突出；非短暂心境相位，离座动作也不同于抽动。",
-    "medicationReview": "儿童发育专科复核跨场景受损及既有支持效果；次选情境模拟既往方案不适用或效果不足。"
+    "medicationReview": "儿童发育专科复核跨场景受损及既有支持效果；次选情境模拟既往方案不适用或效果不足。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_adhd_group_tools",
@@ -17443,7 +19253,7 @@
       },
       {
         "id": "d_2b9fd53394de75",
-        "label": "注意缺陷多动障碍（多动冲动为主）",
+        "label": "注意缺陷多动障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -17480,12 +19290,21 @@
       "methylphenidate"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
-    "effectiveDrugIds": [],
+    "decoyDrugIds": [
+      "quetiapine",
+      "estazolam",
+      "donepezil"
+    ],
+    "effectiveDrugIds": [
+      "dexmethylphenidate",
+      "amphetamine_salts"
+    ],
     "secondaryDrugIds": [
       "lisdexamfetamine",
       "atomoxetine",
-      "guanfacine"
+      "guanfacine",
+      "viloxazine",
+      "clonidine"
     ],
     "formalChart": {
       "demographics": "男，12岁；教学模拟病例。",
@@ -17530,7 +19349,9 @@
       "https://www.nice.org.uk/guidance/ng87"
     ],
     "handoffTip": "会理解并希望遵守规则但难抑制反应，早期跨场景且有影响，不等于持久对抗或故意侵犯。",
-    "medicationReview": "儿童发育专科复核跨场景受损及既有支持效果；次选情境模拟既往方案不适用或效果不足。"
+    "medicationReview": "儿童发育专科复核跨场景受损及既有支持效果；次选情境模拟既往方案不适用或效果不足。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_adhd_calendar",
@@ -17606,7 +19427,7 @@
       },
       {
         "id": "d_536205fccf5d9d",
-        "label": "注意缺陷多动障碍（混合表现）",
+        "label": "注意缺陷多动障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -17654,12 +19475,21 @@
       "methylphenidate"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
-    "effectiveDrugIds": [],
+    "decoyDrugIds": [
+      "risperidone",
+      "alprazolam",
+      "lithium"
+    ],
+    "effectiveDrugIds": [
+      "dexmethylphenidate",
+      "amphetamine_salts"
+    ],
     "secondaryDrugIds": [
       "lisdexamfetamine",
       "atomoxetine",
-      "guanfacine"
+      "guanfacine",
+      "viloxazine",
+      "clonidine"
     ],
     "formalChart": {
       "demographics": "女，15岁；教学模拟病例。",
@@ -17704,7 +19534,9 @@
       "https://www.nice.org.uk/guidance/ng87"
     ],
     "handoffTip": "在焦虑之前已有儿童期跨场景注意和冲动难题；兴趣情境可集中并不排除。",
-    "medicationReview": "儿童发育专科复核跨场景受损及既有支持效果；次选情境模拟既往方案不适用或效果不足。"
+    "medicationReview": "儿童发育专科复核跨场景受损及既有支持效果；次选情境模拟既往方案不适用或效果不足。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_tic_quiet_reading",
@@ -17985,11 +19817,23 @@
       "aripiprazole"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
-    "effectiveDrugIds": [],
+    "decoyDrugIds": [
+      "methylphenidate",
+      "sertraline",
+      "donepezil"
+    ],
+    "effectiveDrugIds": [
+      "clonidine",
+      "guanfacine"
+    ],
     "secondaryDrugIds": [
       "risperidone",
-      "tiapride"
+      "tiapride",
+      "haloperidol",
+      "pimozide",
+      "tetrabenazine",
+      "fluphenazine",
+      "sulpiride"
     ],
     "formalChart": {
       "demographics": "女，13岁；教学模拟病例。",
@@ -18034,7 +19878,9 @@
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC8940878/"
     ],
     "handoffTip": "多种运动和发声抽动自儿童期持续逾一年，即使非同时出现也有鉴别价值。",
-    "medicationReview": "抽动已影响排练与学校参与，专科结合行为干预效果、本人意愿和不良反应复核。"
+    "medicationReview": "抽动已影响排练与学校参与，专科结合行为干预效果、本人意愿和不良反应复核。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_asd_bus_maps",
@@ -18429,7 +20275,7 @@
       },
       {
         "id": "d_4b7c3006871ab2",
-        "label": "特定学习障碍（阅读受损）",
+        "label": "特定学习障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -18728,6 +20574,12 @@
         "id": "psych_thought",
         "result": "主要担忧照护者在自己离开时遇险；不是怕同学评价，也没有反复检查仪式。",
         "displayName": "思维内容与过程评估",
+        "timeCost": 5
+      },
+      {
+        "id": "gad7",
+        "result": "患者为未成年人，成人GAD-7仅供参考（估算参考分13分），建议结合儿童青少年焦虑量表复核。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
         "timeCost": 5
       }
     ],
@@ -19041,6 +20893,12 @@
         "result": "虚构检验报告显示TSH在本院参考范围内",
         "displayName": "促甲状腺激素（TSH）",
         "timeCost": 20
+      },
+      {
+        "id": "mmse_moca",
+        "result": "MMSE 23/30、MoCA 19/30，延迟回忆、注意计算或执行功能存在明确受损。",
+        "displayName": "认知筛查量表（MMSE / MoCA）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -19106,12 +20964,18 @@
       "donepezil"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
+    "decoyDrugIds": [
+      "haloperidol",
+      "trihexyphenidyl",
+      "alprazolam"
+    ],
     "effectiveDrugIds": [
       "galantamine",
       "rivastigmine"
     ],
-    "secondaryDrugIds": [],
+    "secondaryDrugIds": [
+      "memantine"
+    ],
     "formalChart": {
       "demographics": "女，73岁；教学模拟病例。",
       "chiefComplaintFormal": "一年来反复遗忘新交代的事务",
@@ -19153,7 +21017,9 @@
       "https://www.nice.org.uk/guidance/ng97"
     ],
     "handoffTip": "新学习受损在先，且已越过独立复杂日常活动的界线；稳定注意与渐进速度不支持急性谵妄。",
-    "medicationReview": "记忆门诊复核轻中度功能受损、照护者记录和耐受性，配合日常生活支持。"
+    "medicationReview": "记忆门诊复核轻中度功能受损、照护者记录和耐受性，配合日常生活支持。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_old_ferry",
@@ -19212,6 +21078,12 @@
         "result": "双侧内侧颞叶容积减小，未发现与症状相匹配的新梗死",
         "displayName": "磁共振成像（MRI）",
         "timeCost": 30
+      },
+      {
+        "id": "mmse_moca",
+        "result": "MMSE 20/30、MoCA 17/30，延迟回忆、注意计算或执行功能存在明确受损。",
+        "displayName": "认知筛查量表（MMSE / MoCA）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -19272,12 +21144,18 @@
       "donepezil"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
+    "decoyDrugIds": [
+      "chlorpromazine",
+      "amitriptyline",
+      "diazepam"
+    ],
     "effectiveDrugIds": [
       "galantamine",
       "rivastigmine"
     ],
-    "secondaryDrugIds": [],
+    "secondaryDrugIds": [
+      "memantine"
+    ],
     "formalChart": {
       "demographics": "男，78岁；教学模拟病例。",
       "chiefComplaintFormal": "熟悉街区多次找错出口，逐渐加重两年",
@@ -19319,7 +21197,9 @@
       "https://www.nice.org.uk/guidance/ng97"
     ],
     "handoffTip": "空间定向和新学习渐进下降，影响外出安全与复杂功能，影像只能支持不能单独确诊。",
-    "medicationReview": "记忆门诊复核轻中度功能受损、照护者记录和耐受性，配合日常生活支持。"
+    "medicationReview": "记忆门诊复核轻中度功能受损、照护者记录和耐受性，配合日常生活支持。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_old_chess",
@@ -19377,6 +21257,12 @@
         "id": "cbc",
         "result": "血红蛋白及白细胞计数未提示明显异常",
         "displayName": "血常规（CBC）",
+        "timeCost": 15
+      },
+      {
+        "id": "mmse_moca",
+        "result": "MMSE 19/30、MoCA 14/30，延迟回忆、注意计算或执行功能存在明确受损。",
+        "displayName": "认知筛查量表（MMSE / MoCA）",
         "timeCost": 15
       }
     ],
@@ -19438,12 +21324,18 @@
       "donepezil"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
+    "decoyDrugIds": [
+      "olanzapine",
+      "trihexyphenidyl",
+      "zolpidem"
+    ],
     "effectiveDrugIds": [
       "galantamine",
       "rivastigmine"
     ],
-    "secondaryDrugIds": [],
+    "secondaryDrugIds": [
+      "memantine"
+    ],
     "formalChart": {
       "demographics": "男，76岁；教学模拟病例。",
       "chiefComplaintFormal": "新近交谈遗忘和复盘困难三年",
@@ -19485,7 +21377,9 @@
       "https://www.nice.org.uk/guidance/ng97"
     ],
     "handoffTip": "熟练技能可以相对保留，但新记忆困难已实质影响日常独立性。",
-    "medicationReview": "记忆门诊复核轻中度功能受损、照护者记录和耐受性，配合日常生活支持。"
+    "medicationReview": "记忆门诊复核轻中度功能受损、照护者记录和耐受性，配合日常生活支持。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_old_seamstress",
@@ -19544,6 +21438,12 @@
         "result": "本例报告游离甲状腺素在参考范围内",
         "displayName": "游离甲状腺素（FT4）",
         "timeCost": 20
+      },
+      {
+        "id": "mmse_moca",
+        "result": "MMSE 22/30、MoCA 17/30，延迟回忆、注意计算或执行功能存在明确受损。",
+        "displayName": "认知筛查量表（MMSE / MoCA）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -19604,12 +21504,18 @@
       "donepezil"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
+    "decoyDrugIds": [
+      "risperidone",
+      "amitriptyline",
+      "lorazepam"
+    ],
     "effectiveDrugIds": [
       "galantamine",
       "rivastigmine"
     ],
-    "secondaryDrugIds": [],
+    "secondaryDrugIds": [
+      "memantine"
+    ],
     "formalChart": {
       "demographics": "女，70岁；教学模拟病例。",
       "chiefComplaintFormal": "物品错放及家务步骤遗漏二年半",
@@ -19651,7 +21557,9 @@
       "https://www.nice.org.uk/guidance/ng97"
     ],
     "handoffTip": "渐进的情节记忆损害和功能代偿失败一致，不能用单纯搬家或正常老化解释。",
-    "medicationReview": "记忆门诊复核轻中度功能受损、照护者记录和耐受性，配合日常生活支持。"
+    "medicationReview": "记忆门诊复核轻中度功能受损、照护者记录和耐受性，配合日常生活支持。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_old_ledger",
@@ -19710,6 +21618,12 @@
         "result": "当日静息复测血压仍偏高，提示需继续协调随访",
         "displayName": "血压测量（BP）",
         "timeCost": 5
+      },
+      {
+        "id": "mmse_moca",
+        "result": "MMSE 20/30、MoCA 16/30，延迟回忆、注意计算或执行功能存在明确受损。",
+        "displayName": "认知筛查量表（MMSE / MoCA）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -19890,6 +21804,12 @@
         "result": "本例糖化血红蛋白高于既定随访目标",
         "displayName": "糖化血红蛋白（HbA1c）",
         "timeCost": 20
+      },
+      {
+        "id": "mmse_moca",
+        "result": "MMSE 17/30、MoCA 12/30，延迟回忆、注意计算或执行功能存在明确受损。",
+        "displayName": "认知筛查量表（MMSE / MoCA）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -19919,7 +21839,7 @@
       },
       {
         "id": "d_e06a78649c602c",
-        "label": "正常压力脑积水（待排）",
+        "label": "正常压力脑积水",
         "correct": false,
         "primaryDept": "psychiatry"
       }
@@ -20045,6 +21965,12 @@
         "result": "电解质面板未见可解释本次慢性波动的异常",
         "displayName": "电解质面板（电解质）",
         "timeCost": 20
+      },
+      {
+        "id": "mmse_moca",
+        "result": "MMSE 18/30、MoCA 14/30，延迟回忆、注意计算或执行功能存在明确受损。",
+        "displayName": "认知筛查量表（MMSE / MoCA）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -20105,12 +22031,18 @@
       "rivastigmine"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
+    "decoyDrugIds": [
+      "haloperidol",
+      "chlorpromazine",
+      "trihexyphenidyl"
+    ],
     "effectiveDrugIds": [
       "donepezil"
     ],
     "secondaryDrugIds": [
-      "galantamine"
+      "galantamine",
+      "memantine",
+      "pimavanserin"
     ],
     "formalChart": {
       "demographics": "男，76岁；教学模拟病例。",
@@ -20178,7 +22110,9 @@
       ],
       "examPrompt": "等待知觉评估、定向、注意与记忆评估回报"
     },
-    "medicationReview": "认知专科复核波动、知觉与运动表现，次选情境仅模拟两种常用方案均不耐受后的评估。"
+    "medicationReview": "认知专科复核波动、知觉与运动表现，次选情境仅模拟两种常用方案均不耐受后的评估。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_old_professor",
@@ -20237,6 +22171,12 @@
         "result": "额叶和前颞区容积减小，须结合功能变化作分型",
         "displayName": "磁共振成像（MRI）",
         "timeCost": 30
+      },
+      {
+        "id": "mmse_moca",
+        "result": "MMSE 20/30、MoCA 17/30，延迟回忆、注意计算或执行功能存在明确受损。",
+        "displayName": "认知筛查量表（MMSE / MoCA）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -20392,6 +22332,12 @@
         "result": "甲状腺筛查未见提示明显甲状腺功能异常的结果",
         "displayName": "促甲状腺激素（TSH）",
         "timeCost": 20
+      },
+      {
+        "id": "mmse_moca",
+        "result": "MMSE 17/30、MoCA 13/30，延迟回忆、注意计算或执行功能存在明确受损。",
+        "displayName": "认知筛查量表（MMSE / MoCA）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -20547,6 +22493,12 @@
         "result": "未见明显急性电解质异常",
         "displayName": "电解质面板（电解质）",
         "timeCost": 20
+      },
+      {
+        "id": "mmse_moca",
+        "result": "MMSE 24/30、MoCA 20/30，延迟回忆、注意计算或执行功能存在明确受损。",
+        "displayName": "认知筛查量表（MMSE / MoCA）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -20702,6 +22654,12 @@
         "result": "未见足以解释症状的明显甲状腺功能异常",
         "displayName": "促甲状腺激素（TSH）",
         "timeCost": 20
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分16分（中重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
@@ -20767,12 +22725,31 @@
       "sertraline"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
+    "decoyDrugIds": [
+      "amitriptyline",
+      "haloperidol",
+      "trihexyphenidyl"
+    ],
     "effectiveDrugIds": [
-      "escitalopram"
+      "escitalopram",
+      "citalopram",
+      "duloxetine",
+      "venlafaxine",
+      "desvenlafaxine",
+      "vortioxetine"
     ],
     "secondaryDrugIds": [
-      "mirtazapine"
+      "mirtazapine",
+      "bupropion",
+      "agomelatine",
+      "fluoxetine",
+      "fluvoxamine",
+      "trazodone",
+      "vilazodone",
+      "milnacipran",
+      "tianeptine",
+      "moclobemide",
+      "mianserin"
     ],
     "formalChart": {
       "demographics": "男，71岁；教学模拟病例。",
@@ -20816,7 +22793,9 @@
       "https://www.nice.org.uk/guidance/ng222"
     ],
     "handoffTip": "情绪及动力下降先于并贯穿认知主诉，但也应随访剩余认知损害，不以情绪解释排除共病。",
-    "medicationReview": "老年专科复核情绪及认知变化、合并用药、跌倒及低钠风险，复评认知功能。"
+    "medicationReview": "老年专科复核情绪及认知变化、合并用药、跌倒及低钠风险，复评认知功能。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_old_garden",
@@ -20875,6 +22854,12 @@
         "result": "白细胞计数升高，和小腿感染线索并行评估",
         "displayName": "血常规（CBC）",
         "timeCost": 15
+      },
+      {
+        "id": "mmse_moca",
+        "result": "MMSE 17/30、MoCA 12/30，延迟回忆、注意计算或执行功能存在明确受损。",
+        "displayName": "认知筛查量表（MMSE / MoCA）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -20892,7 +22877,7 @@
       },
       {
         "id": "d_dc53913310f612",
-        "label": "谵妄（叠加在既往认知下降之上）",
+        "label": "谵妄",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -21056,6 +23041,12 @@
         "result": "认为自己制定的验收办法理所当然；能讨论交付成本，无违背自愿的闯入性想法。",
         "displayName": "思维内容与过程评估",
         "timeCost": 5
+      },
+      {
+        "id": "ybocs",
+        "result": "Y-BOCS总分22分（强迫思维11分、强迫行为11分），症状明显占用日常时间。",
+        "displayName": "耶鲁-布朗强迫量表（Y-BOCS）",
+        "timeCost": 10
       }
     ],
     "diagnosisOptions": [
@@ -21067,7 +23058,7 @@
       },
       {
         "id": "d_a3329c1a5ced9e",
-        "label": "强迫型人格障碍（强迫性人格特质）",
+        "label": "强迫型人格障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -21211,12 +23202,18 @@
         "result": "可即时回忆预约和家人分工；能解释拒绝委托的理由，不因记忆错误反复核对。",
         "displayName": "定向、注意与记忆评估",
         "timeCost": 5
+      },
+      {
+        "id": "ybocs",
+        "result": "Y-BOCS总分28分（强迫思维14分、强迫行为14分），症状明显占用日常时间。",
+        "displayName": "耶鲁-布朗强迫量表（Y-BOCS）",
+        "timeCost": 10
       }
     ],
     "diagnosisOptions": [
       {
         "id": "d_a3329c1a5ced9e",
-        "label": "强迫型人格障碍（强迫性人格特质）",
+        "label": "强迫型人格障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -21371,6 +23368,12 @@
         "result": "提到返工时恼怒，之后能继续交谈；无持续欣快、明显睡眠需要减少或急性惊恐。",
         "displayName": "情绪与情感评估",
         "timeCost": 5
+      },
+      {
+        "id": "ybocs",
+        "result": "Y-BOCS总分18分（强迫思维9分、强迫行为9分），症状明显占用日常时间。",
+        "displayName": "耶鲁-布朗强迫量表（Y-BOCS）",
+        "timeCost": 10
       }
     ],
     "diagnosisOptions": [
@@ -21400,7 +23403,7 @@
       },
       {
         "id": "d_a3329c1a5ced9e",
-        "label": "强迫型人格障碍（强迫性人格特质）",
+        "label": "强迫型人格障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       }
@@ -21549,7 +23552,7 @@
       },
       {
         "id": "d_46c9e04899da4c",
-        "label": "边缘型人格障碍（边缘型模式）",
+        "label": "边缘型人格障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -21698,7 +23701,7 @@
       },
       {
         "id": "d_46c9e04899da4c",
-        "label": "边缘型人格障碍（边缘型模式）",
+        "label": "边缘型人格障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -21852,7 +23855,7 @@
       },
       {
         "id": "d_46c9e04899da4c",
-        "label": "边缘型人格障碍（边缘型模式）",
+        "label": "边缘型人格障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -22001,7 +24004,7 @@
     "diagnosisOptions": [
       {
         "id": "d_e034196faa1ea1",
-        "label": "回避型人格障碍（持久回避与负性自我评价）",
+        "label": "回避型人格障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -22180,7 +24183,7 @@
       },
       {
         "id": "d_9aee64edec4ccb",
-        "label": "依赖型人格障碍（持久过度依赖）",
+        "label": "依赖型人格障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       }
@@ -22329,7 +24332,7 @@
       },
       {
         "id": "d_d3641cccf6f952",
-        "label": "偏执型人格障碍（持久不信任特质）",
+        "label": "偏执型人格障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -22478,7 +24481,7 @@
       },
       {
         "id": "d_58537d02ee5f5f",
-        "label": "分裂样人格障碍（持久疏离特质）",
+        "label": "分裂样人格障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -23407,6 +25410,12 @@
         "result": "接谈定向稳定，集中时可完整复述医嘱。",
         "displayName": "定向、注意与记忆评估",
         "timeCost": 5
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分16分（重度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
@@ -23588,6 +25597,12 @@
         "result": "可回顾旅行路线和新安排；无进行性意识变化。",
         "displayName": "定向、注意与记忆评估",
         "timeCost": 5
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分17分（重度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
@@ -23768,6 +25783,12 @@
         "id": "psych_mood",
         "result": "情感麻木与警觉并存，未发现此前长时间的低落。",
         "displayName": "情绪与情感评估",
+        "timeCost": 5
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分14分（中度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
         "timeCost": 5
       }
     ],
@@ -24634,11 +26655,19 @@
       "acamprosate"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
+    "decoyDrugIds": [
+      "alprazolam",
+      "zolpidem",
+      "haloperidol"
+    ],
     "effectiveDrugIds": [
       "naltrexone"
     ],
-    "secondaryDrugIds": [],
+    "secondaryDrugIds": [
+      "nalmefene",
+      "disulfiram",
+      "topiramate"
+    ],
     "formalChart": {
       "demographics": "男，43岁；教学模拟病例。",
       "chiefComplaintFormal": "一年间反复失约，难以减少饮酒",
@@ -24681,7 +26710,9 @@
       "https://www.nice.org.uk/guidance/cg115"
     ],
     "handoffTip": "长期控制失败、行为优先和明知有害仍持续，远比肝酶或一次喝多少重要。",
-    "medicationReview": "模拟完成戒断风险处置后的长期防复发阶段，结合心理支持，专科复核肝肾功能和阿片暴露。"
+    "medicationReview": "模拟完成戒断风险处置后的长期防复发阶段，结合心理支持，专科复核肝肾功能和阿片暴露。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_garden_stall",
@@ -24800,11 +26831,19 @@
       "acamprosate"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
+    "decoyDrugIds": [
+      "diazepam",
+      "estazolam",
+      "olanzapine"
+    ],
     "effectiveDrugIds": [
       "naltrexone"
     ],
-    "secondaryDrugIds": [],
+    "secondaryDrugIds": [
+      "nalmefene",
+      "disulfiram",
+      "topiramate"
+    ],
     "formalChart": {
       "demographics": "女，58岁；教学模拟病例。",
       "chiefComplaintFormal": "自称为止手抖而反复饮酒",
@@ -24847,7 +26886,9 @@
       "https://www.nice.org.uk/guidance/cg115"
     ],
     "handoffTip": "疾病严重程度不能由此刻是否震颤决定；反复失控及戒断史解释了行为变化，并影响转介安全。",
-    "medicationReview": "模拟完成戒断风险处置后的长期防复发阶段，结合心理支持，专科复核肝肾功能和阿片暴露。"
+    "medicationReview": "模拟完成戒断风险处置后的长期防复发阶段，结合心理支持，专科复核肝肾功能和阿片暴露。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_editing_deadline",
@@ -25122,11 +27163,18 @@
       "buprenorphine_naloxone"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
+    "decoyDrugIds": [
+      "alprazolam",
+      "morphine_inj",
+      "haloperidol"
+    ],
     "effectiveDrugIds": [
       "methadone"
     ],
-    "secondaryDrugIds": [],
+    "secondaryDrugIds": [
+      "naltrexone",
+      "clonidine"
+    ],
     "formalChart": {
       "demographics": "男，34岁；教学模拟病例。",
       "chiefComplaintFormal": "难以控制使用止痛类物质一年余",
@@ -25169,7 +27217,9 @@
       "https://www.nice.org.uk/guidance/ta114"
     ],
     "handoffTip": "持续失控和职业损害支持使用障碍，不等于当前急性中毒，也不能把所有镇痛治疗中的依赖判为成瘾。",
-    "medicationReview": "仅模拟成瘾专科维持治疗方案复核，先核对既往治疗、当前暴露和随访保障，不代表现场给药。"
+    "medicationReview": "仅模拟成瘾专科维持治疗方案复核，先核对既往治疗、当前暴露和随访保障，不代表现场给药。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_locker_suspicion",
@@ -25228,6 +27278,12 @@
         "result": "可准确报出日期、仓库班组和来院过程；筛查未发现明显意识波动。",
         "displayName": "定向、注意与记忆评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表21分、阴性量表23分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -25917,10 +27973,16 @@
       "varenicline"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
+    "decoyDrugIds": [
+      "lorazepam",
+      "haloperidol",
+      "donepezil"
+    ],
     "effectiveDrugIds": [],
     "secondaryDrugIds": [
-      "bupropion"
+      "bupropion",
+      "nortriptyline",
+      "clonidine"
     ],
     "formalChart": {
       "demographics": "男，56岁；教学模拟病例。",
@@ -25963,7 +28025,9 @@
       "https://www.nice.org.uk/guidance/ng209"
     ],
     "handoffTip": "躯体不适可共存，不能解释失控和持续使用；自愿选择既能保住休息时间又可提供支持的方式。",
-    "medicationReview": "戒烟门诊复核个人意愿和禁忌，结合行为支持，追踪渴求及功能变化。"
+    "medicationReview": "戒烟门诊复核个人意愿和禁忌，结合行为支持，追踪渴求及功能变化。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_exam_week_urge",
@@ -26082,10 +28146,16 @@
       "varenicline"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
+    "decoyDrugIds": [
+      "alprazolam",
+      "olanzapine",
+      "lithium"
+    ],
     "effectiveDrugIds": [],
     "secondaryDrugIds": [
-      "bupropion"
+      "bupropion",
+      "nortriptyline",
+      "clonidine"
     ],
     "formalChart": {
       "demographics": "女，21岁；教学模拟病例。",
@@ -26128,7 +28198,9 @@
       "https://www.nice.org.uk/guidance/ng209"
     ],
     "handoffTip": "症状与暂停紧密相连，短期注意困难不足以支持 ADHD；继续观察才能确认是否有独立焦虑。",
-    "medicationReview": "戒烟门诊复核个人意愿和禁忌，结合行为支持，追踪渴求及功能变化。"
+    "medicationReview": "戒烟门诊复核个人意愿和禁忌，结合行为支持，追踪渴求及功能变化。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_inventory_shift",
@@ -26498,6 +28570,12 @@
         "id": "psych_perception",
         "result": "对同伴脚步放大及空间陌生感保留怀疑，随时间缓解。",
         "displayName": "知觉评估",
+        "timeCost": 5
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分12分（中度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
         "timeCost": 5
       }
     ],
@@ -27188,11 +29266,19 @@
       "acamprosate"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
+    "decoyDrugIds": [
+      "lorazepam",
+      "zolpidem",
+      "risperidone"
+    ],
     "effectiveDrugIds": [
       "naltrexone"
     ],
-    "secondaryDrugIds": [],
+    "secondaryDrugIds": [
+      "nalmefene",
+      "disulfiram",
+      "topiramate"
+    ],
     "formalChart": {
       "demographics": "男，52岁；教学模拟病例。",
       "chiefComplaintFormal": "曾有酒精使用问题，近期渴求上升",
@@ -27235,7 +29321,9 @@
       "https://www.nice.org.uk/guidance/cg115"
     ],
     "handoffTip": "单凭渴求不能判断已恢复使用或现有戒断；识别恢复期和触发因素有助于维持功能。",
-    "medicationReview": "模拟完成戒断风险处置后的长期防复发阶段，结合心理支持，专科复核肝肾功能和阿片暴露。"
+    "medicationReview": "模拟完成戒断风险处置后的长期防复发阶段，结合心理支持，专科复核肝肾功能和阿片暴露。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_nurse_break",
@@ -27359,11 +29447,18 @@
       "buprenorphine_naloxone"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
+    "decoyDrugIds": [
+      "diazepam",
+      "morphine_inj",
+      "quetiapine"
+    ],
     "effectiveDrugIds": [
       "methadone"
     ],
-    "secondaryDrugIds": [],
+    "secondaryDrugIds": [
+      "naltrexone",
+      "clonidine"
+    ],
     "formalChart": {
       "demographics": "女，56岁；教学模拟病例。",
       "chiefComplaintFormal": "治疗中断后再现渴求与少量复用报告",
@@ -27406,7 +29501,9 @@
       "https://www.nice.org.uk/guidance/ta114"
     ],
     "handoffTip": "治疗接续中断是可干预障碍；一次复用不等于需要从零开始，且不应以惩罚方式降低求助意愿。",
-    "medicationReview": "仅模拟成瘾专科维持治疗方案复核，先核对既往治疗、当前暴露和随访保障，不代表现场给药。"
+    "medicationReview": "仅模拟成瘾专科维持治疗方案复核，先核对既往治疗、当前暴露和随访保障，不代表现场给药。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_station_stomach",
@@ -28107,7 +30204,7 @@
       },
       {
         "id": "d_3b79d7f3f7e18a",
-        "label": "疑似早期酒精戒断（定向保留）",
+        "label": "疑似早期酒精戒断",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -28146,11 +30243,27 @@
         "correct": false
       }
     ],
-    "correctDrugIds": [],
+    "correctDrugIds": [
+      "lorazepam"
+    ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
-    "effectiveDrugIds": [],
-    "secondaryDrugIds": [],
+    "decoyDrugIds": [
+      "disulfiram",
+      "bupropion",
+      "haloperidol"
+    ],
+    "effectiveDrugIds": [
+      "diazepam",
+      "oxazepam",
+      "chlordiazepoxide",
+      "vitamin_b1"
+    ],
+    "secondaryDrugIds": [
+      "clorazepate",
+      "carbamazepine",
+      "clonidine",
+      "propranolol"
+    ],
     "formalChart": {
       "demographics": "男，60岁；教学模拟病例。",
       "chiefComplaintFormal": "减少长期饮酒后震颤、失眠半天",
@@ -28187,7 +30300,10 @@
       "https://www.who.int/publications/i/item/9789240077263",
       "https://www.nice.org.uk/guidance/cg100/chapter/recommendations"
     ],
-    "handoffTip": "轻度戒断可有自主神经症状而意识、注意完整，现阶段与旧库的重度戒断谵妄不同；需监测是否进展。"
+    "handoffTip": "轻度戒断可有自主神经症状而意识、注意完整，现阶段与旧库的重度戒断谵妄不同；需监测是否进展。",
+    "medicationNote": "早期酒精戒断首选苯二氮䓬类按CIWA-Ar症状触发给药并补充维生素B1，轻中度或伴交感亢进可辅用卡马西平、可乐定或普萘洛尔。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_late_bills_medication",
@@ -28257,7 +30373,7 @@
       },
       {
         "id": "d_2a81d31b1e08ed",
-        "label": "疑似药物相关冲动控制障碍（赌博）",
+        "label": "疑似药物相关冲动控制障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -28784,11 +30900,19 @@
       "acamprosate"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
+    "decoyDrugIds": [
+      "alprazolam",
+      "estazolam",
+      "chlorpromazine"
+    ],
     "effectiveDrugIds": [
       "naltrexone"
     ],
-    "secondaryDrugIds": [],
+    "secondaryDrugIds": [
+      "nalmefene",
+      "disulfiram",
+      "topiramate"
+    ],
     "formalChart": {
       "demographics": "男，45岁；教学模拟病例。",
       "chiefComplaintFormal": "规律使用与工作伤害反复两年",
@@ -28831,7 +30955,9 @@
       "https://www.nice.org.uk/guidance/cg115"
     ],
     "handoffTip": "仍能出勤不代表功能完整，安全风险、失控和优先级变化是主要线索。保密与职业安全宜依法协商。",
-    "medicationReview": "模拟完成戒断风险处置后的长期防复发阶段，结合心理支持，专科复核肝肾功能和阿片暴露。"
+    "medicationReview": "模拟完成戒断风险处置后的长期防复发阶段，结合心理支持，专科复核肝肾功能和阿片暴露。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_memory_without_substance",
@@ -28890,6 +31016,12 @@
         "result": "聚会在一月前；此后持续症状，不符合一次短暂急性暴露经过。",
         "displayName": "发作与用药史访谈",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表28分、阴性量表28分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -28950,12 +31082,40 @@
       "aripiprazole"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
+    "decoyDrugIds": [
+      "methylphenidate",
+      "bupropion",
+      "donepezil"
+    ],
     "effectiveDrugIds": [
-      "risperidone"
+      "risperidone",
+      "amisulpride",
+      "paliperidone",
+      "quetiapine",
+      "lurasidone",
+      "ziprasidone",
+      "brexpiprazole",
+      "cariprazine",
+      "asenapine",
+      "blonanserin",
+      "perospirone",
+      "lumateperone",
+      "xanomeline_trospium"
     ],
     "secondaryDrugIds": [
-      "olanzapine"
+      "olanzapine",
+      "haloperidol",
+      "perphenazine",
+      "sulpiride",
+      "iloperidone",
+      "chlorpromazine",
+      "fluphenazine",
+      "trifluoperazine",
+      "flupentixol",
+      "zuclopenthixol",
+      "loxapine",
+      "zotepine",
+      "sertindole"
     ],
     "formalChart": {
       "demographics": "女，36岁；教学模拟病例。",
@@ -28999,7 +31159,9 @@
       "https://www.nice.org.uk/guidance/cg178"
     ],
     "handoffTip": "反复持续发作与单次已知暴露时间线分离；物质相关仍可作为待查，不应以一次观察到的使用反向确定整个病程。",
-    "medicationReview": "早期干预团队复核持续症状及物质暴露，讨论代谢风险并安排心理和家庭支持。"
+    "medicationReview": "早期干预团队复核持续症状及物质暴露，讨论代谢风险并安排心理和家庭支持。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_restrict_climbing_tryout",
@@ -29648,11 +31810,24 @@
         "correct": true
       }
     ],
-    "correctDrugIds": [],
+    "correctDrugIds": [
+      "lisdexamfetamine"
+    ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
-    "effectiveDrugIds": [],
-    "secondaryDrugIds": [],
+    "decoyDrugIds": [
+      "olanzapine",
+      "mirtazapine",
+      "lithium"
+    ],
+    "effectiveDrugIds": [
+      "fluoxetine",
+      "sertraline"
+    ],
+    "secondaryDrugIds": [
+      "topiramate",
+      "escitalopram",
+      "citalopram"
+    ],
     "formalChart": {
       "demographics": "男，36岁；教学模拟病例。",
       "chiefComplaintFormal": "失控进食四个月，事后明显困扰。",
@@ -29689,7 +31864,10 @@
       "https://www.who.int/publications/i/item/9789240077263",
       "https://www.nice.org.uk/guidance/ng69/chapter/recommendations"
     ],
-    "handoffTip": "客观量与主观失控反复出现并造成明显困扰，没有规律补偿行为，区别于贪食与正常饥饿。"
+    "handoffTip": "客观量与主观失控反复出现并造成明显困扰，没有规律补偿行为，区别于贪食与正常饥饿。",
+    "medicationNote": "中重度暴食障碍在心理治疗基础上可联合利右苯丙胺或SSRI，次选托吡酯，避免明显致体重增加药物。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_binge_after_group_meals",
@@ -29804,11 +31982,24 @@
         "correct": false
       }
     ],
-    "correctDrugIds": [],
+    "correctDrugIds": [
+      "lisdexamfetamine"
+    ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
-    "effectiveDrugIds": [],
-    "secondaryDrugIds": [],
+    "decoyDrugIds": [
+      "olanzapine",
+      "mirtazapine",
+      "lithium"
+    ],
+    "effectiveDrugIds": [
+      "fluoxetine",
+      "sertraline"
+    ],
+    "secondaryDrugIds": [
+      "topiramate",
+      "escitalopram",
+      "citalopram"
+    ],
     "formalChart": {
       "demographics": "女，27岁；教学模拟病例。",
       "chiefComplaintFormal": "反复在无人时短时间失控进食半年。",
@@ -29845,7 +32036,10 @@
       "https://www.who.int/publications/i/item/9789240077263",
       "https://www.nice.org.uk/guidance/ng69/chapter/recommendations"
     ],
-    "handoffTip": "体重可变化不大；核心是反复客观大餐和控制丧失伴明显困扰，无规律补偿。"
+    "handoffTip": "体重可变化不大；核心是反复客观大餐和控制丧失伴明显困扰，无规律补偿。",
+    "medicationNote": "中重度暴食障碍在心理治疗基础上可联合利右苯丙胺或SSRI，次选托吡酯，避免明显致体重增加药物。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_arfid_school_texture",
@@ -29933,7 +32127,7 @@
       },
       {
         "id": "d_64f2e2d83d5456",
-        "label": "特定恐惧（吞咽）但无进食功能受损",
+        "label": "特定恐惧但无进食功能受损",
         "correct": false,
         "primaryDept": "psychiatry"
       }
@@ -30065,6 +32259,12 @@
         "result": "诊室静息复测仍偏高，需结合原高血压随访",
         "displayName": "血压测量（BP）",
         "timeCost": 5
+      },
+      {
+        "id": "psg",
+        "result": "PSG示夜间呼吸暂停低通气指数（AHI）显著升高，伴间歇性血氧饱和度下降与微觉醒增多。",
+        "displayName": "多导睡眠监测（PSG）",
+        "timeCost": 30
       }
     ],
     "diagnosisOptions": [
@@ -30225,6 +32425,12 @@
         "result": "本例血红蛋白结果不支持明显贫血导致疲倦",
         "displayName": "血常规（CBC）",
         "timeCost": 15
+      },
+      {
+        "id": "psg",
+        "result": "PSG示夜间呼吸暂停低通气指数（AHI）显著升高，伴间歇性血氧饱和度下降与微觉醒增多。",
+        "displayName": "多导睡眠监测（PSG）",
+        "timeCost": 30
       }
     ],
     "diagnosisOptions": [
@@ -30380,6 +32586,12 @@
         "result": "课间困倦集中在被迫早起的日子，自选晚起后改善",
         "displayName": "言语、行为与精神运动评估",
         "timeCost": 5
+      },
+      {
+        "id": "psg",
+        "result": "PSG示夜间总睡眠结构大致完整，但入睡潜伏时间显著后移至凌晨，醒转时刻相应推迟。",
+        "displayName": "多导睡眠监测（PSG）",
+        "timeCost": 30
       }
     ],
     "diagnosisOptions": [
@@ -30535,6 +32747,12 @@
         "result": "焦虑主要在守时受影响时出现，不呈多领域长期担忧",
         "displayName": "情绪与情感评估",
         "timeCost": 5
+      },
+      {
+        "id": "psg",
+        "result": "PSG示夜间总睡眠结构大致完整，但入睡潜伏时间显著后移至凌晨，醒转时刻相应推迟。",
+        "displayName": "多导睡眠监测（PSG）",
+        "timeCost": 30
       }
     ],
     "diagnosisOptions": [
@@ -30695,6 +32913,12 @@
         "result": "白天清醒时床旁筛查未记录低值，此结果不能单独解释或排除发作",
         "displayName": "血糖（Glu）",
         "timeCost": 5
+      },
+      {
+        "id": "psg",
+        "result": "PSG排除阻塞性呼吸事件后提示入睡期快速眼动（SOREMP）线索，建议次日联合多次小睡潜伏期试验（MSLT）进一步确认。",
+        "displayName": "多导睡眠监测（PSG）",
+        "timeCost": 30
       }
     ],
     "diagnosisOptions": [
@@ -30706,7 +32930,7 @@
       },
       {
         "id": "d_2259e3454cccc0",
-        "label": "疑似发作性睡病（伴猝倒线索）",
+        "label": "疑似发作性睡病",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -30751,11 +32975,24 @@
         "correct": false
       }
     ],
-    "correctDrugIds": [],
+    "correctDrugIds": [
+      "modafinil"
+    ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
-    "effectiveDrugIds": [],
-    "secondaryDrugIds": [],
+    "decoyDrugIds": [
+      "lorazepam",
+      "zolpidem",
+      "olanzapine"
+    ],
+    "effectiveDrugIds": [
+      "armodafinil",
+      "pitolisant",
+      "solriamfetol"
+    ],
+    "secondaryDrugIds": [
+      "sodium_oxybate",
+      "amphetamine_salts"
+    ],
     "formalChart": {
       "demographics": "女，21岁；教学模拟病例。",
       "chiefComplaintFormal": "白天反复不自主入睡伴短时膝软一年",
@@ -30791,7 +33028,10 @@
     "referenceUrls": [
       "https://www.nhlbi.nih.gov/health/narcolepsy"
     ],
-    "handoffTip": "持续日间嗜睡与情绪触发短时失力、意识保留相配，但仍需要客观睡眠检查及其他原因排查。"
+    "handoffTip": "持续日间嗜睡与情绪触发短时失力、意识保留相配，但仍需要客观睡眠检查及其他原因排查。",
+    "medicationNote": "睡眠专科确诊发作性睡病伴猝倒后启动促觉醒药物治疗，合并猝倒时可考虑羟丁酸钠或匹托利生，避免镇静催眠药加重日间嗜睡。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_sleep_hall",
@@ -30850,12 +33090,18 @@
         "result": "白天可保持清醒与定向，未诉日间整段记忆缺失",
         "displayName": "定向、注意与记忆评估",
         "timeCost": 5
+      },
+      {
+        "id": "psg",
+        "result": "PSG见非快速眼动（N3深睡期）出现突然唤醒伴短暂活动，未见明显癫痫样放电。",
+        "displayName": "多导睡眠监测（PSG）",
+        "timeCost": 30
       }
     ],
     "diagnosisOptions": [
       {
         "id": "d_0765a8e9eb61d3",
-        "label": "疑似非快速眼动睡眠觉醒障碍（睡行）",
+        "label": "疑似非快速眼动睡眠觉醒障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -31005,6 +33251,12 @@
         "result": "孕期血常规未见明显贫血，单靠血象不能说明情绪成因。",
         "displayName": "血常规（CBC）",
         "timeCost": 15
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分15分（中重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
@@ -31162,6 +33414,12 @@
         "result": "孕期送检结果由产科结合孕周评估，未见可解释主要表现的明显异常。",
         "displayName": "促甲状腺激素（TSH）",
         "timeCost": 20
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分18分（重度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
@@ -31325,6 +33583,12 @@
         "result": "本次TSH无明显偏移，仍需与病程结合。",
         "displayName": "促甲状腺激素（TSH）",
         "timeCost": 20
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分15分（中重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
@@ -31385,12 +33649,28 @@
       "sertraline"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
+    "decoyDrugIds": [
+      "valproate",
+      "lithium",
+      "haloperidol"
+    ],
     "effectiveDrugIds": [
-      "paroxetine"
+      "paroxetine",
+      "zuranolone",
+      "citalopram",
+      "fluoxetine"
     ],
     "secondaryDrugIds": [
-      "escitalopram"
+      "escitalopram",
+      "venlafaxine",
+      "duloxetine",
+      "desvenlafaxine",
+      "mirtazapine",
+      "bupropion",
+      "fluvoxamine",
+      "vortioxetine",
+      "trazodone",
+      "nortriptyline"
     ],
     "formalChart": {
       "demographics": "女，30岁；教学模拟病例。",
@@ -31436,7 +33716,9 @@
       "https://sps.nhs.uk/articles/using-ssri-antidepressants-during-breastfeeding/"
     ],
     "handoffTip": "低落和兴趣减退在改善休息条件后依旧，持续远超短暂产后波动；应识别而非笼统归入育儿疲劳。",
-    "medicationReview": "围产专科复核情绪严重度、双相风险、哺乳与婴儿健康状况、本人选择及支持条件。"
+    "medicationReview": "围产专科复核情绪严重度、双相风险、哺乳与婴儿健康状况、本人选择及支持条件。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_peri_postpartum_return_shift",
@@ -31501,6 +33783,12 @@
         "result": "功能下降先于复工通知；停止爱好已有六周。",
         "displayName": "发作与用药史访谈",
         "timeCost": 5
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分16分（中重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
@@ -31512,7 +33800,7 @@
       },
       {
         "id": "d_13ba13485dfd6b",
-        "label": "产后抑郁障碍（复工期功能受损）",
+        "label": "产后抑郁障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -31561,12 +33849,28 @@
       "sertraline"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
+    "decoyDrugIds": [
+      "valproate",
+      "carbamazepine",
+      "chlorpromazine"
+    ],
     "effectiveDrugIds": [
-      "paroxetine"
+      "paroxetine",
+      "zuranolone",
+      "citalopram",
+      "fluoxetine"
     ],
     "secondaryDrugIds": [
-      "escitalopram"
+      "escitalopram",
+      "venlafaxine",
+      "duloxetine",
+      "desvenlafaxine",
+      "mirtazapine",
+      "bupropion",
+      "fluvoxamine",
+      "vortioxetine",
+      "trazodone",
+      "nortriptyline"
     ],
     "formalChart": {
       "demographics": "女，37岁；教学模拟病例。",
@@ -31612,7 +33916,9 @@
       "https://sps.nhs.uk/articles/using-ssri-antidepressants-during-breastfeeding/"
     ],
     "handoffTip": "跨情境的快感缺失先于工作触发点，单纯适应或单一躯体解释不足；综合病程及当前复查。",
-    "medicationReview": "围产专科复核情绪严重度、双相风险、哺乳与婴儿健康状况、本人选择及支持条件。"
+    "medicationReview": "围产专科复核情绪严重度、双相风险、哺乳与婴儿健康状况、本人选择及支持条件。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_peri_pmdd_timeline",
@@ -31671,6 +33977,12 @@
         "result": "门诊甲功无明显异常，但检查本身不能确认周期性诊断。",
         "displayName": "促甲状腺激素（TSH）",
         "timeCost": 20
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分14分（中度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
@@ -31731,11 +34043,23 @@
       "sertraline"
     ],
     "correctDeviceIds": [],
-    "decoyDrugIds": [],
-    "effectiveDrugIds": [
-      "fluoxetine"
+    "decoyDrugIds": [
+      "haloperidol",
+      "lithium",
+      "donepezil"
     ],
-    "secondaryDrugIds": [],
+    "effectiveDrugIds": [
+      "fluoxetine",
+      "escitalopram",
+      "citalopram",
+      "paroxetine"
+    ],
+    "secondaryDrugIds": [
+      "venlafaxine",
+      "duloxetine",
+      "desvenlafaxine",
+      "clomipramine"
+    ],
     "formalChart": {
       "demographics": "女，25岁；教学模拟病例。",
       "chiefComplaintFormal": "周期性情绪易激惹、低落影响工作8个月",
@@ -31780,7 +34104,9 @@
       "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=c9e89324-0834-4434-8168-b4f2fa1e0a08&type=display"
     ],
     "handoffTip": "经前呈规律集中而经后缓解，且超过通常轻度经前不适的功能影响，与持续症状的经前加重须区分。",
-    "medicationReview": "专科核对连续周期记录和间歇期功能恢复，排查其他心境问题并安排追踪。"
+    "medicationReview": "专科核对连续周期记录和间歇期功能恢复，排查其他心境问题并安排追踪。",
+    "requiresMedicationReview": true,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_peri_transition_sleep_heat",
@@ -32025,7 +34351,7 @@
       },
       {
         "id": "d_2618f6c589bb42",
-        "label": "疑似血清素毒性（需核实暴露）",
+        "label": "疑似血清素毒性",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -32058,14 +34384,26 @@
         "correct": false
       }
     ],
-    "correctDrugIds": [],
+    "correctDrugIds": [
+      "cyproheptadine"
+    ],
     "correctDeviceIds": [
       "monitor_multi",
       "pulse_oximeter"
     ],
-    "decoyDrugIds": [],
-    "effectiveDrugIds": [],
-    "secondaryDrugIds": [],
+    "decoyDrugIds": [
+      "sertraline",
+      "fluoxetine",
+      "venlafaxine"
+    ],
+    "effectiveDrugIds": [
+      "lorazepam",
+      "diazepam_iv"
+    ],
+    "secondaryDrugIds": [
+      "diazepam",
+      "ns_iv"
+    ],
     "formalChart": {
       "demographics": "女，17岁；教学模拟病例。",
       "chiefComplaintFormal": "大汗、手颤伴难以集中注意约3小时",
@@ -32130,7 +34468,10 @@
         }
       ],
       "examPrompt": "等待心电图（ECG）、肌酸激酶（CK）回报"
-    }
+    },
+    "medicationNote": "立即停用所有5-羟色胺能药物，予苯二氮䓬类控制激越与肌阵挛，中重度病例予赛庚啶拮抗5-HT2A受体并补液支持。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_acute_hypona_rowing",
@@ -32388,6 +34729,12 @@
         "result": "转氨酶轻度升高；单靠此结果不能解释急性波动。",
         "displayName": "肝功能（肝功）",
         "timeCost": 20
+      },
+      {
+        "id": "mmse_moca",
+        "result": "当前存在急性意识障碍/定向波动，认知筛查易受注意崩解影响，建议先行病因处理并在稳定后复测对比。",
+        "displayName": "认知筛查量表（MMSE / MoCA）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -32444,14 +34791,32 @@
         "correct": true
       }
     ],
-    "correctDrugIds": [],
+    "correctDrugIds": [
+      "diazepam_iv"
+    ],
     "correctDeviceIds": [
       "monitor_multi",
       "bp_monitor"
     ],
-    "decoyDrugIds": [],
-    "effectiveDrugIds": [],
-    "secondaryDrugIds": [],
+    "decoyDrugIds": [
+      "disulfiram",
+      "bupropion",
+      "clozapine"
+    ],
+    "effectiveDrugIds": [
+      "lorazepam",
+      "diazepam",
+      "chlordiazepoxide",
+      "oxazepam",
+      "vitamin_b1"
+    ],
+    "secondaryDrugIds": [
+      "clorazepate",
+      "clonazepam",
+      "haloperidol",
+      "tiapride",
+      "ns_iv"
+    ],
     "formalChart": {
       "demographics": "男，58岁；教学模拟病例。",
       "chiefComplaintFormal": "住院后大汗、手抖伴错认环境",
@@ -32516,7 +34881,10 @@
         }
       ],
       "examPrompt": "等待发作与用药史访谈、电解质面板（电解质）回报"
-    }
+    },
+    "medicationNote": "严重酒精戒断谵妄首选苯二氮䓬类滴定镇静并常规补充维生素B1预防韦尼克脑病，禁用双硫仑及降惊厥阈药物。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_acute_catatonic_stillness",
@@ -32586,7 +34954,7 @@
     "diagnosisOptions": [
       {
         "id": "d_7bcf8639540c15",
-        "label": "严重紧张症表现（病因待明）",
+        "label": "严重紧张症表现",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -32637,14 +35005,30 @@
         "correct": false
       }
     ],
-    "correctDrugIds": [],
+    "correctDrugIds": [
+      "lorazepam"
+    ],
     "correctDeviceIds": [
       "monitor_multi",
       "urine_monitor"
     ],
-    "decoyDrugIds": [],
-    "effectiveDrugIds": [],
-    "secondaryDrugIds": [],
+    "decoyDrugIds": [
+      "haloperidol",
+      "chlorpromazine",
+      "risperidone"
+    ],
+    "effectiveDrugIds": [
+      "diazepam_iv",
+      "diazepam",
+      "clonazepam"
+    ],
+    "secondaryDrugIds": [
+      "zolpidem",
+      "amantadine",
+      "memantine",
+      "valproate",
+      "carbamazepine"
+    ],
     "formalChart": {
       "demographics": "女，29岁；教学模拟病例。",
       "chiefComplaintFormal": "动作骤减、缄默和饮水中断2天",
@@ -32709,7 +35093,10 @@
         }
       ],
       "examPrompt": "等待言语、行为与精神运动评估、肌酸激酶（CK）回报"
-    }
+    },
+    "medicationNote": "严重紧张症首选劳拉西泮试验性及足量治疗，避免早期使用高效价抗精神病药诱发恶性综合征，次选NMDA拮抗剂或唑吡坦。",
+    "requiresMedicationReview": false,
+    "medicationSelectionMode": "single"
   },
   {
     "id": "exp_psy_acute_unknown_exposure_locker",
@@ -32803,7 +35190,7 @@
       },
       {
         "id": "d_a516ad0c416e8b",
-        "label": "不明暴露相关意识障碍（病因待查）",
+        "label": "不明暴露相关意识障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       }
@@ -33545,7 +35932,7 @@
     "diagnosisOptions": [
       {
         "id": "d_135722acfac8e8",
-        "label": "严重营养失衡相关意识及行为改变（警惕再喂养并发症）",
+        "label": "严重营养失衡相关意识及行为改变",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -33733,6 +36120,12 @@
         "result": "上午可辨认照护者，下午注意及定向明显退步。",
         "displayName": "定向、注意与记忆评估",
         "timeCost": 5
+      },
+      {
+        "id": "mmse_moca",
+        "result": "当前存在急性意识障碍/定向波动，认知筛查易受注意崩解影响，建议先行病因处理并在稳定后复测对比。",
+        "displayName": "认知筛查量表（MMSE / MoCA）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -33762,7 +36155,7 @@
       },
       {
         "id": "d_ba4e77efad55c5",
-        "label": "老年急性谵妄（疑与缺氧或感染相关）",
+        "label": "老年急性谵妄",
         "correct": true,
         "primaryDept": "psychiatry"
       }
@@ -33926,6 +36319,18 @@
         "result": "家属和生产记录支持近期骤发，尚不能确定既往躁狂发作。",
         "displayName": "发作与用药史访谈",
         "timeCost": 5
+      },
+      {
+        "id": "phq9",
+        "result": "PHQ-9总分22分（重度抑郁线索），在情绪低落、兴趣减退与精力不足条目得分较高。",
+        "displayName": "患者健康问卷-9（PHQ-9）",
+        "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表23分、阴性量表27分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -34123,7 +36528,7 @@
       },
       {
         "id": "d_9395067dbddb09",
-        "label": "急性精神危机伴显著自伤风险（病因待评估）",
+        "label": "急性精神危机伴显著自伤风险",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -34286,6 +36691,18 @@
         "result": "近期甲状腺筛查未提示显著偏离；仍需结合纵向病史。",
         "displayName": "促甲状腺激素（TSH）",
         "timeCost": 20
+      },
+      {
+        "id": "ymrs",
+        "result": "YMRS总分11分，目前未见典型急性躁狂升高，仍需纵向追踪情绪波动。",
+        "displayName": "杨氏躁狂评定量表（YMRS）",
+        "timeCost": 10
+      },
+      {
+        "id": "tdm_lithium_valproate",
+        "result": "当前未见明确碳酸锂或丙戊酸维持用药记录，基线血药浓度阴性（环性心境障碍启药前留样，建议达稳态5–7天复查）。",
+        "displayName": "心境稳定剂血药浓度（血锂 / 丙戊酸）",
+        "timeCost": 20
       }
     ],
     "diagnosisOptions": [
@@ -34442,6 +36859,18 @@
         "result": "报价过多但能接受反馈，无夸大妄想或持续冲动人格特征。",
         "displayName": "思维内容与过程评估",
         "timeCost": 5
+      },
+      {
+        "id": "ymrs",
+        "result": "YMRS总分9分，目前未见典型急性躁狂升高，仍需纵向追踪情绪波动。",
+        "displayName": "杨氏躁狂评定量表（YMRS）",
+        "timeCost": 10
+      },
+      {
+        "id": "tdm_lithium_valproate",
+        "result": "当前未见明确碳酸锂或丙戊酸维持用药记录，基线血药浓度阴性（环性心境障碍启药前留样，建议达稳态5–7天复查）。",
+        "displayName": "心境稳定剂血药浓度（血锂 / 丙戊酸）",
+        "timeCost": 20
       }
     ],
     "diagnosisOptions": [
@@ -34598,6 +37027,18 @@
         "result": "稳定间隔短于两个月，见两个情绪方向却未达完整发作。",
         "displayName": "情绪与情感评估",
         "timeCost": 5
+      },
+      {
+        "id": "ymrs",
+        "result": "YMRS总分9分，目前未见典型急性躁狂升高，仍需纵向追踪情绪波动。",
+        "displayName": "杨氏躁狂评定量表（YMRS）",
+        "timeCost": 10
+      },
+      {
+        "id": "tdm_lithium_valproate",
+        "result": "当前未见明确碳酸锂或丙戊酸维持用药记录，基线血药浓度阴性（环性心境障碍（需纵向确认）启药前留样，建议达稳态5–7天复查）。",
+        "displayName": "心境稳定剂血药浓度（血锂 / 丙戊酸）",
+        "timeCost": 20
       }
     ],
     "diagnosisOptions": [
@@ -34627,7 +37068,7 @@
       },
       {
         "id": "d_c22edc327029ff",
-        "label": "环性心境障碍（需纵向确认）",
+        "label": "环性心境障碍",
         "correct": true,
         "primaryDept": "psychiatry"
       }
@@ -34754,6 +37195,12 @@
         "result": "发作及当前定向均稳定，无急性全局意识波动。",
         "displayName": "定向、注意与记忆评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表22分、阴性量表22分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -34910,6 +37357,12 @@
         "result": "家属及观察记录未见日夜定向波动，当前复述准确。",
         "displayName": "定向、注意与记忆评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表19分、阴性量表21分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -35066,6 +37519,12 @@
         "result": "发作期间登记资料主线受扰，但定向稳定；现执行与注意恢复。",
         "displayName": "定向、注意与记忆评估",
         "timeCost": 5
+      },
+      {
+        "id": "panss",
+        "result": "PANSS阳性量表30分、阴性量表20分，提示存在明确现实检验受损或思维情感症状。",
+        "displayName": "阳性和阴性症状量表（PANSS）",
+        "timeCost": 15
       }
     ],
     "diagnosisOptions": [
@@ -35222,12 +37681,18 @@
         "result": "静息复测稳定，无持续通气异常线索。",
         "displayName": "脉搏血氧饱和度（SpO2）",
         "timeCost": 5
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分12分（中度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
       {
         "id": "d_592701c95a32fc",
-        "label": "特定恐惧症（情境型）",
+        "label": "特定恐惧症",
         "correct": true,
         "primaryDept": "psychiatry"
       },
@@ -35383,6 +37848,12 @@
         "result": "既往无症状时心电为窦性节律，不代替有非诱发晕厥时的评估。",
         "displayName": "心电图（ECG）",
         "timeCost": 10
+      },
+      {
+        "id": "gad7",
+        "result": "GAD-7总分12分（中度焦虑线索），过度担忧、紧张难松与坐立不安条目显著。",
+        "displayName": "广泛性焦虑量表-7（GAD-7）",
+        "timeCost": 5
       }
     ],
     "diagnosisOptions": [
@@ -35412,7 +37883,7 @@
       },
       {
         "id": "d_b619fbc5f1fa41",
-        "label": "特定恐惧症（血液注射损伤型）",
+        "label": "特定恐惧症",
         "correct": true,
         "primaryDept": "psychiatry"
       }

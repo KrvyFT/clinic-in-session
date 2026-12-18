@@ -335,46 +335,28 @@ impl Game {
             .enumerate()
             .filter(|(_, p)| p.status == "waiting" && (!self.exam_overtime || p.exam_followthrough))
             .map(|(i, p)| {
-                let ward = if p.exam_returning {
-                    p.exam_from_ward || p.critical || p.needs_admission
-                } else {
-                    false
-                };
-                (!p.exam_returning, p.spawn, i, ward)
+                (
+                    !p.exam_returning,
+                    p.spawn,
+                    i,
+                    p.exam_returning && p.exam_from_ward,
+                )
             })
             .collect();
         queue.sort_unstable();
         for (_, _, i, ward) in queue {
-            let from_op_exam = self.patients[i].exam_returning && !self.patients[i].exam_from_ward;
-            if let Some(slot) = self.free_slot(ward, from_op_exam) {
+            // A test is part of the same visit, not an admission or transfer order.
+            if let Some(slot) = self.free_slot(ward, false) {
                 let p = &mut self.patients[i];
-                let to_ward = slot.starts_with("wd-");
-                let escalated = from_op_exam && to_ward;
                 p.slot = slot;
                 p.status = "active".into();
-                if escalated {
-                    p.admitted = true;
-                }
-                let boosted = escalated && p.critical && !p.stabilized && p.countdown > 0;
-                if boosted {
-                    p.countdown += 120;
-                }
                 let done = std::mem::take(&mut p.exam_batch_done);
                 let prefix = if done.is_empty() {
                     String::new()
                 } else {
                     format!("检查结果已回报：{}，", done.join("、"))
                 };
-                let notice = if escalated {
-                    Some((
-                        "admit",
-                        if boosted {
-                            format!("{prefix}已转入病房续诊（存活倒计时 +2 小时）")
-                        } else {
-                            format!("{prefix}已转入病房续诊")
-                        },
-                    ))
-                } else if p.exam_returning {
+                let notice = if p.exam_returning {
                     (!done.is_empty()).then(|| ("lab", format!("{prefix}已返回续诊")))
                 } else {
                     Some(("admit", "已入格".into()))
@@ -392,6 +374,7 @@ impl Game {
             Rest,
             Arrival,
             Surgery(usize),
+            WardPlan(usize),
             Exams(usize),
             Followup(usize),
         }
@@ -419,6 +402,9 @@ impl Game {
                 .filter(|&at| at <= end)
                 .collect();
             events.extend(times.into_iter().map(|at| (at, Event::Exams(i))));
+            if p.ward_plan_due_at > 0 && p.ward_plan_due_at <= end {
+                events.push((p.ward_plan_due_at, Event::WardPlan(i)));
+            }
             if p.surgery_until > 0 && p.surgery_until <= end {
                 events.push((p.surgery_until, Event::Surgery(i)));
             }
@@ -439,6 +425,7 @@ impl Game {
                     }
                 }
                 Event::Surgery(i) => self.settle_surgery(i),
+                Event::WardPlan(i) => self.settle_ward_plan(i),
                 Event::Exams(i) => self.settle_exams(i),
                 Event::Followup(i) => {
                     if self.overtime || (self.exam_overtime && at >= self.end) {
@@ -519,6 +506,13 @@ impl Game {
             .unwrap_or((base - 10) as i64) as i32;
         p.complexity = current.min(base - 4).max(-100);
         p.severity = tier(p.complexity).max(m["currentSeverityTier"].as_i64().unwrap_or(0) as i32);
+        if p.data()["wardPlan"].is_object() {
+            // The return is a new treatment attempt. Keep the previous discharge report,
+            // but do not let an old plan lock or score the new round.
+            p.outcome.clear();
+            p.ward_plan_result = V::Null;
+            p.settled_score = 0;
+        }
         p.stabilized = false;
         p.critical = allow_critical && (m["currentCritical"] == true || p.severity >= 5);
         p.countdown = 0;
@@ -714,7 +708,10 @@ impl Game {
         if old <= self.end && self.now >= self.end && !self.exam_overtime {
             let mut count = 0;
             for p in &mut self.patients {
-                if p.status == "examining" && !p.pending_exams.is_empty() {
+                if (p.status == "examining" && !p.pending_exams.is_empty())
+                    || (p.status == "waiting" && p.exam_returning)
+                    || (p.status == "active" && p.ward_plan_due_at > 0)
+                {
                     p.exam_followthrough = true;
                     count += 1;
                 }
@@ -725,7 +722,7 @@ impl Game {
                     self.next_arrival = 0;
                 }
                 self.notify(format!(
-                    "检查延时：等待 {count} 位患者返回并完成接诊，不再接收新患者"
+                    "延时接诊：等待 {count} 位患者完成检查或留观处置，不再接收新患者"
                 ));
             }
         }
@@ -898,7 +895,7 @@ impl Patient {
                 messages.push(format!("{} 已转为危重，需立即处理", self.name));
             }
         }
-        if self.critical || self.unstable {
+        if (self.critical || self.unstable) && !self.ward_plan_complete() {
             self.deterioration -= elapsed;
             if self.deterioration <= 0. {
                 // Preserve easy's legacy grace period, without applying the higher

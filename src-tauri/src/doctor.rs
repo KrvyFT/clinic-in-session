@@ -1,5 +1,8 @@
 use super::*;
 
+pub(super) const UNSUPPORTED_ORDER_STRESS: i32 = 10;
+const UNSUPPORTED_ORDER_FINE: i32 = 12;
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 struct Entry {
     at: i32,
@@ -198,6 +201,25 @@ impl Doctor {
         // 已按恶化处罚第一种错药，避免同一药物再算一次多开。
         let extra = extra_devices + wrong_drugs.saturating_sub(1) as i32;
         self.excess(coins, at, p, extra);
+    }
+
+    pub(super) fn unsupported_order(
+        &mut self,
+        coins: &mut i32,
+        at: i32,
+        p: &Patient,
+        order: &str,
+    ) -> i32 {
+        self.adjust(UNSUPPORTED_ORDER_STRESS, 0, 0, 0);
+        let before = *coins;
+        self.record_flat(
+            coins,
+            at,
+            &p.name,
+            format!("无需{order}"),
+            -UNSUPPORTED_ORDER_FINE,
+        );
+        before - *coins
     }
 
     pub(super) fn surgery(&mut self, coins: &mut i32, at: i32, p: &Patient) {

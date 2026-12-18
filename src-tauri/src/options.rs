@@ -39,13 +39,21 @@ impl Game {
  json!({"id":o["id"],"displayName":o["label"],"description":dept,"primaryDept":o["primaryDept"],"hint":show&&o["correct"]==true})
  }).collect();
         // 同一 id 在不同病历中可能指向不同的诊断，以诊断文本汇总可开立的药品。
+        let has_drug_route = regimens::has_medication_route(c);
+        let staged = c["wardPlan"].is_object();
+        let active = p.status == "active"
+            && p.surgery_until == 0
+            && p.ward_plan_due_at == 0
+            && if staged {
+                !p.ward_plan_complete()
+            } else {
+                p.outcome != "improved"
+            };
         let mut drug = Vec::new();
-        if let Some(selected) = diagnoses.iter().find(|o| {
-            p.status == "active"
-                && o["id"] == p.diagnosis
-                && p.medication_ready()
-                && (c["expansionCategory"].is_null() || !ids(c, "correctDrugIds").is_empty())
-        }) {
+        if let Some(selected) = diagnoses
+            .iter()
+            .find(|o| active && o["id"] == p.diagnosis && p.medication_ready() && has_drug_route)
+        {
             let correct = regimens::primary_plans(p)
                 .into_iter()
                 .flatten()
@@ -59,10 +67,19 @@ impl Game {
                     common_ids.extend(ids(row, "correctDrugIds"));
                 }
             }
-            common_ids.extend(correct.iter().cloned());
-            if c["medicationReview"].is_string() {
-                common_ids.extend(ids(c, "effectiveDrugIds"));
-                common_ids.extend(ids(c, "secondaryDrugIds"));
+            common_ids.retain(|id| !regimens::restricted_drug(c, id));
+            common_ids.extend(
+                correct
+                    .iter()
+                    .filter(|id| show || !regimens::restricted_drug(c, id))
+                    .cloned(),
+            );
+            if show {
+                common_ids.extend(
+                    regimens::scored_plans(p)
+                        .into_iter()
+                        .flat_map(|plan| plan.drugs),
+                );
             }
             for id in common_ids {
                 if drug.iter().any(|d: &V| d["id"] == id) {
@@ -91,20 +108,37 @@ impl Game {
                 }
             }
         }
+        if staged && active && !p.diagnosis.is_empty() {
+            drug = drugs()
+                .iter()
+                .map(|row| {
+                    let mut option = choice(row, false);
+                    option["common"] = false.into();
+                    option
+                })
+                .collect();
+        }
         let needed = ids(c, "correctDeviceIds");
         let mut device: Vec<_> = needed
             .iter()
             .filter_map(|id| devices().iter().find(|d| d["id"] == *id))
             .map(|d| choice(d, show))
             .collect();
-        device.extend(
-            devices()
-                .iter()
-                .filter(|d| !needed.iter().any(|id| d["id"] == *id))
-                .take(5.min(6usize.saturating_sub(device.len())))
-                .map(|d| choice(d, false)),
-        );
-        if c["expansionCategory"].is_string() && needed.is_empty() {
+        if active && !needed.is_empty() {
+            device.extend(
+                devices()
+                    .iter()
+                    .filter(|d| {
+                        !matches!(
+                            d["id"].as_str(),
+                            Some("mect_device" | "rtms_device" | "light_therapy_box")
+                        )
+                    })
+                    .filter(|d| !needed.iter().any(|id| d["id"] == *id))
+                    .take(5.min(6usize.saturating_sub(device.len())))
+                    .map(|d| choice(d, false)),
+            );
+        } else {
             device.clear();
         }
         let mut surgery: Vec<_> = surgeries().iter().map(|s| choice(s, false)).collect();
@@ -118,6 +152,11 @@ impl Game {
         let explicit = authored.iter().any(|e| e["recommended"] == true);
         let mut exam = checks().clone();
         for e in &mut exam {
+            let id = e["id"].as_str().unwrap_or_default();
+            let standardized = is_standardized_scale(id);
+            let workup = counts_as_workup(c, id);
+            e["standardizedScale"] = standardized.into();
+            e["countsAsWorkup"] = workup.into();
             e["hint"] = V::Bool(
                 show && authored.iter().any(|a| {
                     a["id"] == e["id"]
@@ -160,10 +199,21 @@ impl Game {
             }
         }
         let mut result = json!({ "diagnosis":diagnosis,"drug":drug,"device":device,"surgery":surgery,"exam":exam });
+        result["treatment"] = json!({
+            "hasDrugRoute": has_drug_route,
+            "hasDeviceRoute": !needed.is_empty(),
+            "canOrderDrug": !drug.is_empty(),
+            "canOrderDevice": !device.is_empty(),
+            "canOrderConsult": staged && active && !p.diagnosis.is_empty(),
+            "requiresReview": regimens::requires_review(c),
+            "selectionMode": if regimens::single_selection(c) { "single" } else { "multiple" },
+            "missing": p.medication_missing(),
+            "note": if show { regimens::medication_note(c) } else { None }
+        });
         if c["interview"].is_object() {
             result["interviewMinutes"] = self.minutes(5).into();
         }
-        if let Some(rows) = c["carePlan"].as_array() {
+        if let Some(rows) = c["carePlan"].as_array().filter(|rows| !rows.is_empty()) {
             result["careMinutes"] = self.minutes(10).into();
             result["care"] = json!(rows
                 .iter()
@@ -171,33 +221,43 @@ impl Game {
                     "id":o["id"], "label":o["label"], "hint":show && o["correct"]==true
                 }))
                 .collect::<Vec<_>>());
+        } else {
+            result["careFallback"] = true.into();
+            result["care"] = json!([{"id":clinical::UNPLANNED_REFERRAL,"label":"安排专科评估转介","hint":false}]);
         }
         let review = &c["reassessment"];
         if let Some(rows) = review["options"].as_array() {
             let missing = p.reassessment_requirements();
-            result["reassessment"] = if missing.is_empty() && p.reassessment_result.is_null() {
+            result["reassessment"] = if !p.diagnosis.is_empty() && p.reassessment_result.is_null() {
                 let choices: Vec<_> = rows
                     .iter()
                     .map(|o| json!({"id":o["id"],"label":o["label"]}))
                     .collect();
-                json!({"missing":missing,"choices":choices,"situation":review["situation"]})
+                json!({"missing":missing,"choices":choices,"situation":missing.is_empty().then(|| &review["situation"])})
             } else {
                 json!({"missing":missing})
             };
+        } else if !c["wardPlan"].is_object() {
+            result["reassessment"] = json!({"fallback":true,"missing":[],"choices":[
+                {"id":clinical::UNPLANNED_OBSERVATION,"label":"安排留观复评"}
+            ]});
         }
         let plan = &c["wardPlan"];
         if plan.is_object() {
             let missing = p.ward_plan_requirements();
-            result["wardPlan"] = if missing.is_empty() && p.ward_plan_result.is_null() {
+            let complete = p.ward_plan_complete();
+            result["wardPlan"] = if p.ward_plan_due_at > 0 {
+                json!({"missing":missing,"complete":false,"until":p.ward_plan_due_at})
+            } else if !p.diagnosis.is_empty() && !complete {
                 let choices: Vec<_> = plan["options"]
                     .as_array()
                     .into_iter()
                     .flatten()
-                    .map(|row| json!({"id":row["id"],"label":row["label"],"group":row["group"]}))
+                    .map(|row| json!({"id":row["id"],"label":row["label"],"group":row["group"],"durationMin":row["durationMin"]}))
                     .collect();
-                json!({"situation":plan["situation"],"choices":choices,"missing":missing})
+                json!({"situation":missing.is_empty().then(|| &plan["situation"]),"choices":choices,"missing":missing,"complete":complete})
             } else {
-                json!({"missing":missing})
+                json!({"missing":missing,"complete":complete})
             };
         }
         result

@@ -109,6 +109,55 @@ pub(crate) struct ScoredPlan {
     pub(crate) tier: &'static str,
 }
 
+pub(crate) fn requires_review(case: &V) -> bool {
+    case["requiresMedicationReview"]
+        .as_bool()
+        .unwrap_or_else(|| case["medicationReview"].is_string())
+}
+
+pub(crate) fn single_selection(case: &V) -> bool {
+    match case["medicationSelectionMode"].as_str() {
+        Some("single") => true,
+        Some("multiple") => false,
+        _ => case["medicationReview"].is_string(),
+    }
+}
+
+pub(crate) fn medication_note(case: &V) -> Option<&str> {
+    case["medicationNote"]
+        .as_str()
+        .or_else(|| case["medicationReview"].as_str())
+}
+
+fn declared_rules(case: &V) -> impl Iterator<Item = &'static Rule> + '_ {
+    rules().iter().filter(|rule| {
+        rule.reviewed_for_game
+            && case["id"] == rule.case_id
+            && case["correctDiagnosisId"] == rule.diagnosis_id
+    })
+}
+
+pub(crate) fn restricted_drug(case: &V, id: &str) -> bool {
+    declared_rules(case).any(|rule| rule.drug_ids.iter().any(|drug| drug == id))
+}
+
+pub(crate) fn has_medication_route(case: &V) -> bool {
+    ["correctDrugIds", "effectiveDrugIds", "secondaryDrugIds"]
+        .into_iter()
+        .any(|key| !ids(case, key).is_empty())
+        || case["effectiveRegimens"]
+            .as_array()
+            .is_some_and(|rows| !rows.is_empty())
+        || declared_rules(case).next().is_some()
+}
+
+fn rule_ready(rule: &Rule, p: &Patient) -> bool {
+    p.medication_ready()
+        && p.correct == Some(true)
+        && p.diagnosis == rule.diagnosis_id
+        && (!rule.requires_physical || p.physical)
+}
+
 fn supported_rules(case: &V) -> Vec<&'static Rule> {
     rules()
         .iter()
@@ -122,17 +171,16 @@ pub(crate) fn primary_plans(p: &Patient) -> Vec<Vec<String>> {
     let case = p.data();
     let supported = supported_rules(case);
     let mut result = Vec::new();
-    if !supported.iter().any(|r| r.replace_legacy) {
-        result.push(ids(case, "correctDrugIds"));
+    let legacy = ids(case, "correctDrugIds");
+    if !declared_rules(case).any(|r| r.replace_legacy)
+        && !legacy.iter().any(|id| restricted_drug(case, id))
+    {
+        result.push(legacy);
     }
     result.extend(
         supported
             .into_iter()
-            .filter(|r| {
-                p.correct == Some(true)
-                    && p.diagnosis == r.diagnosis_id
-                    && (!r.requires_physical || p.physical)
-            })
+            .filter(|r| rule_ready(r, p))
             .map(|r| r.drug_ids.clone()),
     );
     result
@@ -143,19 +191,20 @@ pub(crate) fn scored_plans(p: &Patient) -> Vec<ScoredPlan> {
     let supported = supported_rules(case);
     let decoys = ids(case, "decoyDrugIds");
     let mut result = Vec::new();
-    let replaced = supported.iter().any(|r| r.replace_legacy);
-    if !replaced {
+    if has_medication_route(case) && !p.medication_ready() {
+        return result;
+    }
+    let legacy = ids(case, "correctDrugIds");
+    let replaced = declared_rules(case).any(|r| r.replace_legacy);
+    if !replaced && !legacy.iter().any(|id| restricted_drug(case, id)) {
         result.push(ScoredPlan {
-            drugs: ids(case, "correctDrugIds"),
+            drugs: legacy,
             penalty: 0,
             tier: "first_line",
         });
     }
     for r in &supported {
-        if p.correct == Some(true)
-            && p.diagnosis == r.diagnosis_id
-            && (!r.requires_physical || p.physical)
-        {
+        if rule_ready(r, p) {
             result.push(ScoredPlan {
                 drugs: r.drug_ids.clone(),
                 penalty: 0,
@@ -165,9 +214,7 @@ pub(crate) fn scored_plans(p: &Patient) -> Vec<ScoredPlan> {
     }
     // If a reviewed replacement rule gates this case on physical exam (e.g. EPS detection),
     // also require diagnosis + physical exam before activating case-level alternatives.
-    let requires_gate = supported
-        .iter()
-        .any(|r| r.replace_legacy && r.requires_physical);
+    let requires_gate = declared_rules(case).any(|r| r.replace_legacy && r.requires_physical);
     if requires_gate && !(p.correct == Some(true) && p.physical) {
         return result;
     }
@@ -179,7 +226,11 @@ pub(crate) fn scored_plans(p: &Patient) -> Vec<ScoredPlan> {
                 .flatten()
                 .filter_map(|v| v.as_str().map(str::to_owned))
                 .collect();
-            if !list.is_empty() && !list.iter().any(|id| decoys.contains(id)) {
+            if !list.is_empty()
+                && !list
+                    .iter()
+                    .any(|id| decoys.contains(id) || restricted_drug(case, id))
+            {
                 result.push(ScoredPlan {
                     drugs: list,
                     penalty: 0,
@@ -189,7 +240,7 @@ pub(crate) fn scored_plans(p: &Patient) -> Vec<ScoredPlan> {
         }
     }
     for id in ids(case, "effectiveDrugIds") {
-        if !decoys.contains(&id) {
+        if !decoys.contains(&id) && !restricted_drug(case, &id) {
             result.push(ScoredPlan {
                 drugs: vec![id],
                 penalty: 0,
@@ -198,7 +249,7 @@ pub(crate) fn scored_plans(p: &Patient) -> Vec<ScoredPlan> {
         }
     }
     for id in ids(case, "secondaryDrugIds") {
-        if !decoys.contains(&id) {
+        if !decoys.contains(&id) && !restricted_drug(case, &id) {
             result.push(ScoredPlan {
                 drugs: vec![id],
                 penalty: 10,

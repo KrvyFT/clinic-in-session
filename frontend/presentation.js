@@ -1,3 +1,25 @@
+// Simplify player-facing wording without changing source records or diagnosis IDs.
+function stripCaseNotes(value) {
+    return String(value ?? '')
+        .replace(/（(?:留观专用|情境型|虚构情境|虚构补充|预设剧情|经(?:本人)?同意|本人同意)）|【(?:虚构补充|审)】/g, '')
+        .replace(/^以下为预设教学病程，不是玩家操作自动产生的结果。\s*/, '')
+        .trim();
+}
+
+const DIAGNOSIS_COMMENTARY = new Set([
+    '待排', '尚不足以单独确诊', '病因待查', '病因待明', '病因待评估', '待评估',
+    '待临床确认', '初诊待核', '需纵向确认', '需核实暴露', '需查因', '疑似', '仅此', '原题青春型'
+]);
+
+function diagnosisDisplayText(value) {
+    return stripCaseNotes(value).replace(/（([^）]+)）|\(([^)]+)\)/g, (group, fullWidth, ascii) => {
+        const parts = (fullWidth ?? ascii).split(/[，,；;]/);
+        const retained = parts.map(part => part.trim()).filter(part => !DIAGNOSIS_COMMENTARY.has(part));
+        if (retained.length === parts.length) return group;
+        return retained.length ? '（' + retained.join('，') + '）' : '';
+    }).replace(/待排$/, '').trim();
+}
+
 function getDeptName(id) {
     const d = DEPARTMENTS.find(d => d.id === id);
     return d ? d.name : id;
@@ -108,7 +130,7 @@ function getCorrectTreatmentText(caseData) {
 
 function getCorrectDiagnosisText(caseData) {
     const option = (caseData.diagnosisOptions || []).find(item => item.correct);
-    return option ? option.label : (caseData.title || '未知诊断');
+    return option ? diagnosisDisplayText(option.label) : (caseData.title || '未知诊断');
 }
 
 function getSurgeryById(surgeryId) {
@@ -220,12 +242,12 @@ function receiptSummary(receipt) {
     return `当班净变化 ${signedPoints(receipt.ratingNet)} · 总分 ${signedPoints(receipt.scoreNet)} · 查看明细`;
 }
 
-function renderDischargeReceipt(r, report) {
+function renderDischargeReceipt(r, report, titled = false) {
     if (!r) return '';
     const row = (label, value) => `<div><span>${label}</span><span>${value}</span></div>`;
     const points = signedPoints;
     return `<section class="score-receipt">
-
+        ${titled ? '<h3>结诊结算</h3>' : ''}
         ${row('离院后负荷与床位压力变化', points(r.loadDelta))}
         ${report && r.previousRating ? row('撤销上次完整性奖惩', points(-r.previousRating)) : ''}
         ${report ? row('本次诊断完整性', points(report.ratingDelta)) : ''}
@@ -248,8 +270,8 @@ function renderDiagnosisReview(report, patient) {
     const verdict = stored ? stored.isCorrect : patient?.diagnosisCorrect;
     const result = verdict === true ? '（正确）' : verdict === false ? '（有误）' : '';
     return `
-        <div class="review-kv"><strong>你的诊断</strong>${escapeHtml(selected ? selected + result : '未开具诊断')}</div>
-        <div class="review-kv"><strong>正确诊断</strong>${escapeHtml(correct || '暂无记录')}</div>
+        <div class="review-kv diagnosis-picked ${verdict === true ? 'diagnosis-ok' : verdict === false ? 'diagnosis-missed' : ''}"><strong>你的诊断</strong>${escapeHtml(selected ? diagnosisDisplayText(selected) + result : '未开具诊断')}</div>
+        <div class="review-kv diagnosis-reference"><strong>正确诊断</strong>${escapeHtml(correct ? diagnosisDisplayText(correct) : '暂无记录')}</div>
     `;
 }
 
@@ -265,7 +287,6 @@ function renderCaseAnswer(patient) {
     return `<details class="review-chart-wrap case-answer">
         <summary>参考答案与解析</summary>
         ${rows}
-        <p class="chart-disclaimer">虚构教学病例 · 非真实诊疗建议</p>
     </details>`;
 }
 
@@ -280,7 +301,7 @@ function openCompletenessDetailModal(report, patient) {
                 <span class="completeness-row-title">${escapeHtml(item.label)}</span>
                 <span class="completeness-row-score">${item.score} / ${item.max}</span>
             </div>
-            <div class="completeness-row-detail">${escapeHtml(item.detail)}</div>
+            <div class="completeness-row-detail">${escapeHtml(stripCaseNotes(item.detail))}</div>
         </div>
     `).join('');
     const penaltiesHtml = (report.penalties && report.penalties.length > 0)
@@ -292,7 +313,7 @@ function openCompletenessDetailModal(report, patient) {
 
     showModalHTML(`
         <div class="modal-header">
-            <h2>诊断完整性明细 · ${escapeHtml(report.patientName)}</h2>
+            <h2 id="completeness-title">诊断完整性明细 · ${escapeHtml(report.patientName)}</h2>
             <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
         </div>
         <div class="modal-body">
@@ -300,20 +321,23 @@ function openCompletenessDetailModal(report, patient) {
                 <div class="completeness-score-num">${report.totalScore}<span>分</span></div>
                 <div class="completeness-summary-meta">
                     <div class="completeness-grade-badge">${escapeHtml(report.grade)}</div>
+                    ${report.rawMax === 90 ? `<div class="completeness-impact">项目合计 ${report.rawScore}/90 · 折合 ${report.baseScore}/100</div>` : ''}
                     <div class="completeness-impact">完整性奖惩 · 当班 ${ratingSign}${report.ratingDelta} / 基础分 ${scoreSign}${report.scoreDelta}</div>
                 </div>
             </div>
             ${report.repeatFinish ? '<p class="doctor-note" style="margin:6px 0 8px;">返院重结：仅更新评分，经济与压力不重复计入。</p>' : ''}
-            <div class="review-grid completeness-list">${renderDiagnosisReview(report, patient)}</div>
+            <div class="review-grid diagnosis-comparison">${renderDiagnosisReview(report, patient)}</div>
             ${renderCaseAnswer(patient)}
-            ${renderDischargeReceipt(report.receipt, report)}
+            ${renderMedicationReviewNote(patient)}
+            ${renderDischargeReceipt(report.receipt, report, true)}
             <div class="completeness-list">${breakdownHtml}</div>
             ${penaltiesHtml}
         </div>
         <div class="modal-actions">
             <button class="btn-primary" id="completenessDetailClose">知道了</button>
         </div>
-    `);
+    `, {panelClass:'completeness-panel'});
+    document.querySelector('.completeness-panel').setAttribute('aria-labelledby', 'completeness-title');
     document.getElementById('modalClose')?.addEventListener('click', closeModal);
     document.getElementById('completenessDetailClose')?.addEventListener('click', closeModal);
 }
@@ -343,7 +367,7 @@ function effectivePatientOrders(p) {
 
 function formatPendingOrderNote(p) {
     if (p.outcome === 'improved') return '';
-    const needDrugs = (p.caseData?.correctDrugIds || []).length > 0;
+    const needDrugs = p.options.treatment?.hasDrugRoute;
     const needDevs = (p.caseData?.correctDeviceIds || []).filter(Boolean);
     const devNames = needDevs.map(id => (DEVICES || []).find(d => d.id === id)?.displayName || id).join('、');
     if (p.drugsConfirmed && needDevs.length > 0 && !p.devicesConfirmed) {
@@ -356,9 +380,16 @@ function formatPendingOrderNote(p) {
     return '';
 }
 
+function renderMedicationReviewNote(patient) {
+    const c = patient?.caseData;
+    const note = c?.medicationNote ?? c?.medicationReview;
+    return note ? `<details class="review-chart-wrap"><summary>用药方案说明（游戏）</summary>
+        <p>${escapeHtml(note)}</p></details>` : '';
+}
+
 function formatTreatmentFeedback(p) {
     if (p.referral) return p.treatmentTier === 'referral'
-        ? `已完成评估转介：${p.referral}（虚构情境）`
+        ? `已完成评估转介：${p.referral}`
         : `已选转介：${p.referral}。尚未完成评估，可重新选择。`;
     if (p.outcome === 'improved') {
         const { drugs, devices } = effectivePatientOrders(p);
@@ -376,6 +407,8 @@ function formatTreatmentFeedback(p) {
         }
         return `病因治疗好转（一线/等效方案${scoreTag}）`;
     }
+    if (p.options.wardPlan && p.outcome === 'partial' && p.stabilized) return '首诊监护已完成，仍需完成留观治疗';
+    if (p.outcome === 'partial' && p.treatmentTier === 'monitoring') return '已完成监护稳定，仍需评估转介（25/45）';
     if (p.outcome === 'partial') return '治疗不完整：已包含部分有效药物/仪器，但未构成完整方案';
     if (p.outcome === 'worsened') return '治疗后病情加重';
     return '';
@@ -401,7 +434,7 @@ function renderVisitSupplement(p) {
     }
     if (p.diagnosisId) {
         const diagnosis = p.caseData.diagnosisOptions.find(d => d.id === p.diagnosisId);
-        addNote('值班医师诊断', diagnosis?.label || p.diagnosisId);
+        addNote('值班医师诊断', diagnosisDisplayText(diagnosis?.label || p.diagnosisId));
     }
     const { drugs: shownDrugs, devices: shownDevices } = effectivePatientOrders(p);
     if (shownDrugs.length) addNote('用药', displayOrders(shownDrugs, DRUGS));
@@ -421,6 +454,21 @@ function renderVisitSupplement(p) {
     }
     return `<section class="chart-supplement"><h3>本次就诊补充</h3>
         ${sections.join('') || '<p>暂无补充记录。</p>'}</section>`;
+}
+
+const CHART_PHYSICIANS = Object.freeze([
+    '沈闻笙', '许以宁', '周叙白', '顾知微', '陆清禾',
+    '林予川', '叶听澜', '程映竹', '温叙言', '梁见秋'
+]);
+
+function chartPhysician(caseId) {
+    // Stable pseudo-random assignment: all views and old saves agree for a case ID.
+    let hash = 2166136261;
+    for (const ch of String(caseId)) {
+        hash = Math.imul(hash ^ ch.codePointAt(0), 16777619);
+    }
+    hash ^= hash >>> 16;
+    return CHART_PHYSICIANS[(hash >>> 0) % CHART_PHYSICIANS.length];
 }
 
 function renderPatientChart(p, body, type = p.slotKey?.startsWith('wd-') ? 'admission' : 'outpatient', animate = false) {
@@ -453,7 +501,7 @@ function renderPatientChart(p, body, type = p.slotKey?.startsWith('wd-') ? 'admi
     fields.push(...commonFields);
     if (p.interviewed && caseData.interview) {
         chart.__interview = `${caseData.interview.speaker}：${caseData.interview.text}`;
-        fields.push(['__interview', '知情人访谈（虚构补充）']);
+        fields.push(['__interview', '知情人访谈']);
     }
     if (type === 'admission') fields.push(...admissionExtraAfterAllergy);
     fields.push(...afterAllergy);
@@ -463,7 +511,7 @@ function renderPatientChart(p, body, type = p.slotKey?.startsWith('wd-') ? 'admi
     fields.push(['arrivalTestsRecorded', '到院已完成检查'], ...ending);
     if (gameState.screen === 'shift_review') {
         fields.push(['archivedExamEvidence', '旧病历辅助检查记录']);
-        fields.push(['followupNote', '急诊病程续记（预设剧情）']);
+        fields.push(['followupNote', '急诊病程续记']);
     }
     let html = `<div class="chart-type-switch" role="group" aria-label="病历类型">
         <button data-chart-type="outpatient" class="${type === 'outpatient' ? 'selected' : ''}" aria-pressed="${type === 'outpatient'}">门急诊</button>
@@ -472,6 +520,7 @@ function renderPatientChart(p, body, type = p.slotKey?.startsWith('wd-') ? 'admi
     fields.forEach(([key, label]) => {
         let value = key === '__visitTime' ? formatTime(p.visitMinutes ?? gameState.gameMinutes) :
             key === '__deptLabel' ? getDeptName(caseData.department || gameState.department) :
+            key === 'recordSignedBy' ? chartPhysician(caseData.id ?? p.case) :
             chart[key];
         if (!value && key === 'demographics') {
             value = `${p.sex === 'female' ? '女' : '男'}，年龄 ${p.age} 岁；病史由本人或家属陈述。`;
@@ -480,14 +529,17 @@ function renderPatientChart(p, body, type = p.slotKey?.startsWith('wd-') ? 'admi
         if (key === 'demographics') value = syncDemographicsAge(value, p.age);
         else if (key === 'presentIllness' || key === 'chiefComplaintFormal') value = syncLeadingAge(value, p.age);
         if (!['__visitTime','__deptLabel','demographics','recordSignedBy'].includes(key)) value=chartText(p,value);
-        html += `<section class="chart-section"><h3>${label}</h3><p>${escapeHtml(value)}</p></section>`;
+        html += `<section class="chart-section"><h3>${label}</h3><p>${escapeHtml(stripCaseNotes(value))}</p></section>`;
     });
     if (gameState.screen === 'shift_review') html += renderCaseAnswer(p);
+    const source = chart.sourceNote || caseData.sourceNote;
     html += `${renderVisitSupplement(p)}
-    ${chart.sourceNote ? `<p class="chart-source">资料来源：${escapeHtml(chart.sourceNote)}</p>` : ''}
-    <p class="chart-disclaimer">虚构教学病例 · 非真实诊疗建议</p>`;
+    <footer class="chart-footnote">
+        ${source ? `<p>${escapeHtml(source)}</p>` : ''}
+        <p>游戏病例，仅供模拟体验，不作为诊疗建议。</p>
+    </footer>`;
     body.innerHTML = html;
-    if (gameState.settings.abbrevTipsEnabled) body.querySelectorAll('p,dt,dd').forEach(markAbbreviations);
+    if (gameState.settings.abbrevTipsEnabled) body.querySelectorAll('p:not(.chart-footnote p),dt,dd').forEach(markAbbreviations);
     body.dataset.chartType = type;
     body.querySelectorAll('[data-chart-type]').forEach(button => {
         button.addEventListener('click', () => {

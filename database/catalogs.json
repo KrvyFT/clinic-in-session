@@ -242,6 +242,33 @@
       "pinyinInitials": "bhxgl",
       "timeCost": 10,
       "harmful": false
+    },
+    {
+      "id": "mect_device",
+      "displayName": "无抽搐电休克治疗仪（MECT）",
+      "purpose": "在麻醉肌松监护下用于重度抑郁伴高自杀风险、紧张症及难治性精神障碍的物理治疗",
+      "category": "精神物理治疗",
+      "pinyinInitials": "wccdxkzly",
+      "timeCost": 30,
+      "harmful": false
+    },
+    {
+      "id": "rtms_device",
+      "displayName": "重复经颅磁刺激治疗仪（rTMS）",
+      "purpose": "无创神经调控治疗，用于抑郁障碍、强迫症及药物疗效不足者的辅助物理治疗",
+      "category": "精神物理治疗",
+      "pinyinInitials": "cfjlccjzly",
+      "timeCost": 25,
+      "harmful": false
+    },
+    {
+      "id": "light_therapy_box",
+      "displayName": "强光治疗灯（光照治疗）",
+      "purpose": "用于季节性抑郁、睡眠-觉醒时相延迟障碍及围产期抑郁的非药物辅助治疗",
+      "category": "精神物理治疗",
+      "pinyinInitials": "qgzld",
+      "timeCost": 20,
+      "harmful": false
     }
   ],
   "surgeries": [
@@ -557,6 +584,190 @@
       "enFull": "International Normalized Ratio",
       "meaning": "抗凝监测的标准化凝血指标。",
       "usage": "华法林等监测【审】。"
+    },
+    {
+      "id": "ssri",
+      "abbreviation": "SSRI",
+      "zhFull": "选择性5-羟色胺再摄取抑制剂",
+      "enFull": "Selective Serotonin Reuptake Inhibitor",
+      "meaning": "精神科最常用的一线抗抑郁与抗焦虑药物类别。",
+      "usage": "广泛用于抑郁障碍、强迫症、焦虑障碍、PTSD及PMDD【审】。"
+    },
+    {
+      "id": "snri",
+      "abbreviation": "SNRI",
+      "zhFull": "5-羟色胺和去甲肾上腺素再摄取抑制剂",
+      "enFull": "Serotonin-Norepinephrine Reuptake Inhibitor",
+      "meaning": "同时抑制5-HT与NE再摄取的抗抑郁抗焦虑药物。",
+      "usage": "用于抑郁障碍、广泛性焦虑、伴躯体疼痛症状等【审】。"
+    },
+    {
+      "id": "adhd",
+      "abbreviation": "ADHD",
+      "zhFull": "注意缺陷多动障碍",
+      "enFull": "Attention-Deficit/Hyperactivity Disorder",
+      "meaning": "起病于儿童期的神经发育障碍，表现为注意缺陷和/或多动冲动。",
+      "usage": "需跨场景评估功能受损，结合行为干预与药物治疗【审】。"
+    },
+    {
+      "id": "ocd",
+      "abbreviation": "OCD",
+      "zhFull": "强迫障碍（强迫症）",
+      "enFull": "Obsessive-Compulsive Disorder",
+      "meaning": "以反复侵入性强迫思维和/或强迫行为为特征的精神障碍。",
+      "usage": "首选高剂量SSRI联合暴露与反应阻止治疗（ERP）【审】。"
+    },
+    {
+      "id": "ptsd",
+      "abbreviation": "PTSD",
+      "zhFull": "创伤后应激障碍",
+      "enFull": "Post-Traumatic Stress Disorder",
+      "meaning": "经历严重创伤事件后出现的侵入性再体验、回避与高警觉障碍。",
+      "usage": "首选创伤聚焦心理治疗及一线SSRI/SNRI【审】。"
+    },
+    {
+      "id": "gad",
+      "abbreviation": "GAD",
+      "zhFull": "广泛性焦虑障碍",
+      "enFull": "Generalized Anxiety Disorder",
+      "meaning": "持续至少6个月的过度、难以控制的广泛担忧及躯体紧张。",
+      "usage": "首选SSRI/SNRI、普瑞巴林及CBT【审】。"
+    },
+    {
+      "id": "mdd",
+      "abbreviation": "MDD",
+      "zhFull": "重性抑郁障碍",
+      "enFull": "Major Depressive Disorder",
+      "meaning": "以持续心境低落、兴趣丧失及精力减退为核心的心境障碍。",
+      "usage": "需评估自杀风险与双相病史，规范足量足疗程治疗【审】。"
+    },
+    {
+      "id": "pmdd",
+      "abbreviation": "PMDD",
+      "zhFull": "经前烦躁障碍",
+      "enFull": "Premenstrual Dysphoric Disorder",
+      "meaning": "严格与黄体期同步、月经来潮后缓解的重度情绪及躯体症状障碍。",
+      "usage": "需连续两周期前瞻性日记确认，一线可用SSRI【审】。"
+    },
+    {
+      "id": "eps",
+      "abbreviation": "EPS",
+      "zhFull": "锥体外系反应",
+      "enFull": "Extrapyramidal Symptoms",
+      "meaning": "多巴胺D2受体阻断引起的肌张力障碍、静坐不能、帕金森样症状等。",
+      "usage": "常见于抗精神病药治疗，需减量/换药或辅用抗胆碱药/普萘洛尔【审】。"
+    },
+    {
+      "id": "nms",
+      "abbreviation": "NMS",
+      "zhFull": "抗精神病药恶性综合征",
+      "enFull": "Neuroleptic Malignant Syndrome",
+      "meaning": "抗精神病药诱发的罕见致死性急症，表现为高热、肌强直、意识改变与CK显著升高。",
+      "usage": "立即停用致病药并予监护支持、苯二氮䓬类、溴隐亭或丹曲林【审】。"
+    },
+    {
+      "id": "td",
+      "abbreviation": "TD",
+      "zhFull": "迟发性运动障碍",
+      "enFull": "Tardive Dyskinesia",
+      "meaning": "长期使用多巴胺受体阻断剂后出现的口面舌或肢体不自主舞蹈样运动。",
+      "usage": "需评估换用低风险药物或使用VMAT2抑制剂（缬苯那嗪/氘丁苯那嗪）【审】。"
+    },
+    {
+      "id": "mmse",
+      "abbreviation": "MMSE",
+      "zhFull": "简易精神状态检查",
+      "enFull": "Mini-Mental State Examination",
+      "meaning": "评估定向、记忆、注意计算、语言与视空间能力的经典认知筛查量表。",
+      "usage": "用于痴呆、轻度认知障碍与谵妄的床旁筛查与随访【审】。"
+    },
+    {
+      "id": "moca",
+      "abbreviation": "MoCA",
+      "zhFull": "蒙特利尔认知评估",
+      "enFull": "Montreal Cognitive Assessment",
+      "meaning": "对轻度认知障碍（MCI）及执行功能受损较MMSE更敏感的认知量表。",
+      "usage": "常用于早期阿尔茨海默病、血管性及路易体认知障碍评估【审】。"
+    },
+    {
+      "id": "hamd",
+      "abbreviation": "HAMD",
+      "zhFull": "汉密尔顿抑郁量表",
+      "enFull": "Hamilton Depression Rating Scale",
+      "meaning": "临床他评抑郁严重度及疗效变化的标准量表。",
+      "usage": "用于抑郁发作严重度分级与抗抑郁治疗疗效评估【审】。"
+    },
+    {
+      "id": "hama",
+      "abbreviation": "HAMA",
+      "zhFull": "汉密尔顿焦虑量表",
+      "enFull": "Hamilton Anxiety Rating Scale",
+      "meaning": "评估精神性焦虑与躯体性焦虑严重度的临床他评量表。",
+      "usage": "用于焦虑障碍初评及抗焦虑药物随访评估【审】。"
+    },
+    {
+      "id": "panss",
+      "abbreviation": "PANSS",
+      "zhFull": "阳性和阴性症状量表",
+      "enFull": "Positive and Negative Syndrome Scale",
+      "meaning": "系统评估精神分裂症阳性症状、阴性症状及一般精神病理的量表。",
+      "usage": "用于精神病性障碍基线评估与抗精神病药疗效追踪【审】。"
+    },
+    {
+      "id": "ymrs",
+      "abbreviation": "YMRS",
+      "zhFull": "杨氏躁狂评定量表",
+      "enFull": "Young Mania Rating Scale",
+      "meaning": "临床他评躁狂发作严重度的标准量表。",
+      "usage": "用于双相躁狂/轻躁狂发作的严重度评估与疗效监测【审】。"
+    },
+    {
+      "id": "ybocs",
+      "abbreviation": "Y-BOCS",
+      "zhFull": "耶鲁-布朗强迫量表",
+      "enFull": "Yale-Brown Obsessive Compulsive Scale",
+      "meaning": "评估强迫思维与强迫行为严重度的金标准他评量表。",
+      "usage": "用于强迫症严重度分级与药物/心理疗效随访【审】。"
+    },
+    {
+      "id": "cbt",
+      "abbreviation": "CBT",
+      "zhFull": "认知行为治疗",
+      "enFull": "Cognitive Behavioral Therapy",
+      "meaning": "通过识别修正负性认知与行为模式改善情绪及症状的结构化心理治疗。",
+      "usage": "抑郁、焦虑、失眠（CBT-I）、强迫及进食障碍的一线心理治疗【审】。"
+    },
+    {
+      "id": "ect",
+      "abbreviation": "ECT",
+      "zhFull": "电抽搐治疗",
+      "enFull": "Electroconvulsive Therapy",
+      "meaning": "通过短暂可控电流诱发治疗性脑电发作的物理治疗技术。",
+      "usage": "用于严重自杀风险抑郁、紧张症、难治性抑郁或难治性精神病【审】。"
+    },
+    {
+      "id": "mect",
+      "abbreviation": "MECT",
+      "zhFull": "无抽搐电休克治疗（改良电抽搐治疗）",
+      "enFull": "Modified Electroconvulsive Therapy",
+      "meaning": "在静脉麻醉和肌松条件下实施的改良电抽搐治疗，安全性显著提高。",
+      "usage": "临床常规替代传统ECT用于重度抑郁、紧张症及急性危机【审】。"
+    },
+    {
+      "id": "rtms",
+      "abbreviation": "rTMS",
+      "zhFull": "重复经颅磁刺激",
+      "enFull": "Repetitive Transcranial Magnetic Stimulation",
+      "meaning": "利用脉冲磁场无创调节大脑皮层神经兴奋性的神经调控技术。",
+      "usage": "用于抑郁障碍、难治性抑郁及强迫症的辅助或替代物理治疗【审】。"
+    },
+    {
+      "id": "psg",
+      "abbreviation": "PSG",
+      "zhFull": "多导睡眠监测",
+      "enFull": "Polysomnography",
+      "meaning": "同步记录脑电、眼电、肌电、呼吸及血氧的夜间睡眠诊断金标准。",
+      "usage": "用于阻塞性睡眠呼吸暂停、发作性睡病及异态睡眠确诊【审】。"
     }
   ]
 }

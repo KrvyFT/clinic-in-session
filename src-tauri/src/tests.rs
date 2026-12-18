@@ -1,14 +1,14 @@
 use super::*;
 #[test]
 fn all_exams() {
-    assert_eq!((cases().len(), checks().len()), (220, 66));
+    assert_eq!((cases().len(), checks().len()), (220, 74));
     assert_eq!(
         cases()
             .iter()
             .take(108)
             .map(|c| c["exams"].as_array().unwrap().len())
             .sum::<usize>(),
-        384
+        512
     );
     assert_eq!(
         cases()
@@ -16,7 +16,7 @@ fn all_exams() {
             .take(108)
             .map(|c| workup_results(c).as_object().unwrap().len())
             .sum::<usize>(),
-        6685
+        7421
     );
     for c in cases() {
         for item in checks() {
@@ -72,7 +72,26 @@ fn fictional_huang_chunfeng_case_loads_and_scores_initial_monitoring() {
     g.apply(&json!({"kind":"device","i":0,"choices":c["correctDeviceIds"]}))
         .unwrap();
     assert!(g.patients[0].stabilized);
-    assert_eq!(g.patients[0].outcome, "improved");
+    assert_eq!(g.patients[0].outcome, "partial");
+    assert_eq!(g.patients[0].settled_score, 25);
+    assert_eq!(g.stats.correct_treatments, 0);
+    let options = g.options(&g.patients[0]);
+    assert_eq!(options["treatment"]["canOrderDrug"], true);
+    assert_eq!(options["treatment"]["canOrderDevice"], true);
+    assert_eq!(options["treatment"]["canOrderConsult"], true);
+    for (kind, id) in [
+        ("drug", "sertraline"),
+        ("device", "defib"),
+        ("consult", "dermatology"),
+    ] {
+        g.apply(&json!({"kind":kind,"i":0,"choices":[id]})).unwrap();
+    }
+    assert_eq!(g.patients[0].ward_order_penalty, 9);
+    g.apply(&json!({"kind":"consult","i":0,"choices":["nephrology"]}))
+        .unwrap();
+    assert!(g.patients[0].consulted);
+    assert_eq!(g.stats.correct_treatments, 0);
+    assert_eq!(g.patients[0].ward_order_penalty, 9);
 }
 
 #[test]
@@ -111,18 +130,111 @@ fn huang_followup_scores_only_after_evidence_and_does_not_stack_sedatives() {
         .unwrap();
         g.apply(&order("device", cases()[idx]["correctDeviceIds"].clone()))
             .unwrap();
-        assert!(g.apply(&order("ward_plan", json!(orders))).is_err());
+        g.apply(&order("ward_plan", json!(orders))).unwrap();
+        assert!(g.patients[0].ward_plan_result.is_null());
         g.apply(&order("admit", json!([]))).unwrap();
         g.apply(&order("exam", json!(["renal", "abg"]))).unwrap();
         assert!(g.apply(&order("ward_plan", json!(orders))).is_err());
+        assert!(g.patients[0].ward_plan_result.is_null());
         g.apply(&json!({"kind":"standby","minutes":30})).unwrap();
         g = Game::load(&serde_json::to_string(&g).unwrap()).unwrap();
         assert!(g.apply(&order("ward_plan", json!(["invalid"]))).is_err());
-        g.apply(&order("ward_plan", json!(orders))).unwrap();
-        assert!(g.apply(&order("ward_plan", json!(orders))).is_err());
-        g = Game::load(&serde_json::to_string(&g).unwrap()).unwrap();
+        if orders.is_empty() {
+            assert!(g.apply(&order("ward_plan", json!(orders))).is_err());
+        } else {
+            let start = g.now;
+            let bed = g.patients[0].slot.clone();
+            g.apply(&order("ward_plan", json!(orders))).unwrap();
+            assert_eq!(g.now, start);
+            let due = g.patients[0].ward_plan_due_at;
+            assert_eq!(
+                due - start,
+                if orders.contains(&"renal_support") {
+                    60
+                } else {
+                    10
+                }
+            );
+            assert!(g.patients[0].ward_plan_result.is_null());
+            assert_eq!(g.stats.correct_treatments, 0);
+            assert!(g.apply(&order("discharge", json!([]))).is_err());
+            assert!(g.apply(&order("transfer", json!([]))).is_err());
+            assert!(g.apply(&json!({"kind":"finish"})).is_err());
+            assert_ne!(g.free_slot(true, false).as_deref(), Some(bed.as_str()));
+            let mut handoff = g.clone();
+            handoff.now = due - 6;
+            handoff.end = due - 4;
+            handoff.next_arrival = 0;
+            handoff.advance(15, true);
+            assert!(handoff.exam_overtime);
+            assert!(handoff.patients[0].exam_followthrough);
+            assert_eq!(handoff.patients[0].slot, bed);
+            handoff.advance(15, true);
+            assert_eq!(handoff.patients[0].ward_plan_due_at, 0);
+            assert_eq!(handoff.phase, "game");
+
+            g = Game::load(&serde_json::to_string(&g).unwrap()).unwrap();
+            g.now = due - 1;
+            assert_eq!(g.patients[0].slot, bed);
+            assert_eq!(g.patients[0].ward_plan_due_at, due);
+            g.advance(1, true);
+            assert_eq!(g.patients[0].ward_plan_due_at, 0);
+            assert_eq!(g.patients[0].slot, bed);
+            assert_eq!(g.stats.correct_treatments, i32::from(expected >= 43));
+            let rejected = orders.contains(&"propranolol")
+                || (orders.contains(&"diazepam_iv") && orders.contains(&"lorazepam_iv"));
+            assert_eq!(g.patients[0].ward_order_penalty > 0, rejected);
+        }
+        if expected >= 43 {
+            assert!(g.apply(&order("ward_plan", json!(orders))).is_err());
+            let p = &mut g.patients[0];
+            p.deterioration = 1.0;
+            p.severity = 3;
+            let complexity = p.complexity;
+            g.apply(&json!({"kind":"standby","minutes":30})).unwrap();
+            assert_eq!(
+                (g.patients[0].severity, g.patients[0].complexity),
+                (3, complexity)
+            );
+            assert_eq!(g.patients[0].countdown, 0);
+        } else {
+            let mut retry = g.clone();
+            assert!(retry.options(&retry.patients[0])["wardPlan"]["choices"].is_array());
+            retry
+                .apply(&order(
+                    "ward_plan",
+                    json!(["diazepam_iv", "icu", "renal_support"]),
+                ))
+                .unwrap();
+            retry.now = retry.patients[0].ward_plan_due_at - 1;
+            retry.advance(1, true);
+            assert_eq!(retry.patients[0].settled_score, 45);
+        }
         g.apply(&order("discharge", json!([]))).unwrap();
         assert_eq!(g.patients[0].report["breakdown"][0]["score"], expected);
+        assert_eq!(g.patients[0].monitor["shouldDeteriorate"], expected < 43);
+        if expected < 43 {
+            // Force the return roll and verify this new encounter has an actionable restart.
+            g.patients[0].monitor["returnRoll"] = json!(0.0);
+            g.patients[0].monitor["deteriorationRatePerMin"] = json!(3.0);
+            g.now += 5;
+            g.tick_discharged(0, 5);
+            assert_eq!(g.patients[0].returns, 1);
+            assert!(g.patients[0].ward_plan_result.is_null());
+            assert!(g.patients[0].outcome.is_empty());
+            g.apply(&order("device", cases()[idx]["correctDeviceIds"].clone()))
+                .unwrap();
+            assert!(g.patients[0].stabilized);
+            g.apply(&order("admit", json!([]))).unwrap();
+            g.apply(&order(
+                "ward_plan",
+                json!(["diazepam_iv", "icu", "renal_support"]),
+            ))
+            .unwrap();
+            g.now = g.patients[0].ward_plan_due_at - 1;
+            g.advance(1, true);
+            assert_eq!(g.patients[0].settled_score, 45);
+        }
     }
 }
 
@@ -601,7 +713,7 @@ fn helpful_extra_drugs_add_bonus_without_penalty_while_unrelated_drugs_penalize(
     let (bad_total, bad_extras, bad_helpful, bad_coins, bad_text) =
         run(&["buspirone", "bupropion"]);
     assert_eq!((bad_extras, bad_helpful), (1, 0));
-    assert_eq!(bad_total, base_total - 3);
+    assert_eq!((base_total, bad_total), (67, 63));
     assert!(bad_coins < base_coins);
     assert!(bad_text.contains("含多余用药"), "{bad_text}");
 }
@@ -642,7 +754,7 @@ fn all_case_alternatives_are_valid_and_scored_by_tier() {
             g.spawn(idx);
             g.apply(&json!({"kind":"diagnosis","i":0,"choices":[c["correctDiagnosisId"]]}))
                 .unwrap();
-            if c["medicationReview"].is_string() {
+            if regimens::requires_review(c) {
                 g.apply(&care_action("interview", json!([]))).unwrap();
                 g.apply(&care_action("physical", json!([]))).unwrap();
             }
@@ -656,8 +768,8 @@ fn all_case_alternatives_are_valid_and_scored_by_tier() {
                     .unwrap();
             }
             assert_eq!(g.patients[0].outcome, "improved", "{}", c["id"]);
-            let physical = if g.patients[0].physical { 10 } else { 0 };
-            let expected_coins = (25 + physical + expected_tx) / 5 + 5;
+            let score_out_of_100 = ((25 + expected_tx) * 100 + 45) / 90;
+            let expected_coins = score_out_of_100 / 5 + 5;
             assert_eq!(g.coins, expected_coins, "{}", c["id"]);
             g.patients[0].slot = "op-01".into();
             g.apply(&json!({"kind":"discharge","i":0})).unwrap();
@@ -674,7 +786,7 @@ fn all_case_alternatives_are_valid_and_scored_by_tier() {
             try_plan(vec![d.clone()], 35);
         }
     }
-    assert_eq!(with_alternatives, 106 + 23);
+    assert_eq!(with_alternatives, 136);
 
     // 病例 0（焦虑障碍）：effective（escitalopram）与一线同分 45；secondary（buspirone）低 10 分 = 35。
     for (drug, expected_tx, expected_tier) in [
@@ -973,10 +1085,10 @@ mod doctor {
 
     #[test]
     fn complete_plans_pay_equal_drug_bonus_and_scaled_score() {
-        for (drugs, total) in [
-            (vec!["sertraline", "lorazepam"], 27),
-            (vec!["escitalopram"], 27),
-            (vec!["buspirone"], 25),
+        for (drugs, total, discharge_bonus) in [
+            (vec!["sertraline", "lorazepam"], 27, 15),
+            (vec!["escitalopram"], 27, 15),
+            (vec!["buspirone"], 24, 8),
         ] {
             let mut g = shift();
             act(&mut g, "physical", &[]);
@@ -993,7 +1105,7 @@ mod doctor {
                 .apply(&json!({"kind":"drug","i":0,"choices":drugs}))
                 .is_err());
             act(&mut g, "discharge", &[]);
-            assert_eq!(coins(&g), total + 15);
+            assert_eq!(coins(&g), total + discharge_bonus);
         }
     }
 
@@ -1025,12 +1137,12 @@ mod doctor {
             .to_owned();
         act(&mut g, "drug", &["sertraline", "lorazepam", "bupropion"]);
         act(&mut g, "device", &["bp_monitor", &extra]);
-        // 25 + 20 + (45 - 3) = 87，奖励 17 + 5，额外无关药品和仪器各扣 3。
-        assert_eq!(coins(&g), 16);
+        // 87/90 折为 97 分：奖励 19 + 5，额外无关药品和仪器各扣 3。
+        assert_eq!(coins(&g), 18);
         act(&mut g, "surgery", &["burr_hole_drainage"]);
         g.finish(true);
-        assert_eq!(coins(&g), 13);
-        assert_eq!(g.view()["doctor"]["net"], 13);
+        assert_eq!(coins(&g), 15);
+        assert_eq!(g.view()["doctor"]["net"], 15);
     }
 
     #[test]
@@ -1058,7 +1170,7 @@ mod doctor {
             }
             assert_eq!(g.patients[i].outcome, "improved");
             if i == 0 {
-                assert_eq!(coins(&g), 23);
+                assert_eq!(coins(&g), 24);
                 act(&mut g, "discharge", &[]);
                 g.patients[0].monitor = json!({"active":false});
                 g.patients[0].followup = g.now + 5;
@@ -1066,7 +1178,7 @@ mod doctor {
                 g = Game::load(&serde_json::to_string(&g).unwrap()).unwrap();
             }
         }
-        assert_eq!(coins(&g), 33);
+        assert_eq!(coins(&g), 34);
     }
 
     #[test]
@@ -1562,7 +1674,7 @@ fn care_catalog_preserves_existing_cases_and_labels_added_history() {
 }
 
 #[test]
-fn care_referral_uses_evidence_and_pays_once_without_medication_bonus() {
+fn care_referral_is_direct_and_pays_once_without_medication_bonus() {
     let mut g = care_game(92);
     let good = care_action("care", json!(["school_support"]));
     let interview = care_action("interview", json!([]));
@@ -1571,11 +1683,22 @@ fn care_referral_uses_evidence_and_pays_once_without_medication_bonus() {
         legacy["patients"][0].as_object_mut().unwrap().remove(key);
     }
     g = Game::load(&legacy.to_string()).unwrap();
-    assert!(g.apply(&good).is_err());
+    let mut direct = g.clone();
+    direct.apply(&good).unwrap();
+    assert!(!direct.patients[0].interviewed);
+    assert_eq!(direct.patients[0].correct, None);
+    assert_eq!(direct.patients[0].settled_score, 45);
+    assert!(direct.apply(&good).is_err());
+    direct.apply(&care_action("discharge", json!([]))).unwrap();
+    assert_eq!(direct.patients[0].report["breakdown"][1]["score"], 0);
+
     g.apply(&interview).unwrap();
     assert_eq!(g.now, 485);
     assert!(g.apply(&interview).is_err());
-    assert!(g.apply(&good).is_err());
+    let mut interview_only = g.clone();
+    interview_only.apply(&good).unwrap();
+    assert_eq!(interview_only.patients[0].correct, None);
+
     g = Game::load(&serde_json::to_string(&g).unwrap()).unwrap();
     g.apply(&care_action(
         "diagnosis",
@@ -1592,7 +1715,7 @@ fn care_referral_uses_evidence_and_pays_once_without_medication_bonus() {
     g.apply(&good).unwrap();
     assert_eq!(g.stats.correct_treatments, 1);
     assert_eq!(g.patients[0].settled_score, 45);
-    assert_eq!(g.coins, 14);
+    assert_eq!(g.coins, 15);
     assert!(!serde_json::to_string(&g.doctor)
         .unwrap()
         .contains("有效用药"));
@@ -1602,7 +1725,40 @@ fn care_referral_uses_evidence_and_pays_once_without_medication_bonus() {
         .is_err());
     g.apply(&care_action("discharge", json!([]))).unwrap();
     assert_eq!(g.patients[0].report["breakdown"][0]["label"], "评估转介");
-    assert!(care_game(0).apply(&interview).is_err());
+    let mut first = care_game(0);
+    first.apply(&interview).unwrap();
+    let now = first.now;
+    assert!(first.apply(&interview).is_err());
+    assert_eq!(first.now, now);
+}
+
+#[test]
+fn observation_choices_are_available_after_wrong_diagnosis_without_awarding_points() {
+    for (case, key, kind, answer) in [
+        (1, "reassessment", "reassess", "compare_baseline"),
+        (107, "wardPlan", "ward_plan", "diazepam_iv"),
+    ] {
+        let mut g = care_game(case);
+        assert!(g.options(&g.patients[0])[key]["choices"].is_null());
+        let wrong = g.options(&g.patients[0])["diagnosis"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|row| row["id"] != cases()[case]["correctDiagnosisId"])
+            .unwrap()["id"]
+            .clone();
+        g.apply(&care_action("diagnosis", json!([wrong]))).unwrap();
+        assert_eq!(g.patients[0].correct, Some(false));
+        let view = g.options(&g.patients[0]);
+        assert!(view[key]["choices"].as_array().is_some());
+        assert!(view[key]["situation"].is_null());
+        let before = g.stats.completeness_score;
+        g.apply(&care_action(kind, json!([answer]))).unwrap();
+        assert_eq!(g.stats.completeness_score, before);
+        assert!(g.patients[0].reassessment_result.is_null());
+        assert!(g.patients[0].ward_plan_result.is_null());
+        assert!(g.options(&g.patients[0])[key]["choices"].is_array());
+    }
 }
 
 #[test]
@@ -1619,7 +1775,8 @@ fn care_reassessment_waits_for_reports_and_can_cross_one_normal_handoff() {
     ] {
         g.apply(&care_action(kind, choices)).unwrap();
     }
-    assert!(g.apply(&decision).is_err());
+    g.apply(&decision).unwrap();
+    assert!(g.patients[0].reassessment_result.is_null());
     g.apply(&care_action("exam", json!(["cmp", "glu"])))
         .unwrap();
     g.apply(&json!({"kind":"standby","minutes":30})).unwrap();
@@ -1682,7 +1839,7 @@ fn care_switching_paths_keeps_only_the_successful_final_orders() {
         .unwrap();
     assert_eq!(medication.patients[0].outcome, "improved");
     assert!(medication.patients[0].referral.is_empty());
-    assert_eq!(medication.coins, 19);
+    assert_eq!(medication.coins, 20);
     for drugs in [json!(["mecobalamin"]), json!(["sertraline"])] {
         let mut referral = start.clone();
         referral.apply(&care_action("drug", drugs)).unwrap();
@@ -1908,6 +2065,11 @@ fn each_case_can_complete_its_authored_flow() {
                 action(&mut g, "device", json!(devices));
             }
         }
+        if c["wardPlan"].is_object() {
+            assert!(g.patients[0].ward_monitor_ready());
+            assert_eq!(g.stats.correct_treatments, 0);
+            continue; // The timed stages are verified independently.
+        }
         assert_eq!(g.patients[0].outcome, "improved", "{}", c["id"]);
         assert!(g.coins > 0);
         if c["needsAdmission"] == true && !g.patients[0].slot.starts_with("wd-") {
@@ -1957,9 +2119,18 @@ fn expansion_reports_and_medication_paths() {
         let mut g = care_game(i);
         g.apply(&care_action("diagnosis", json!([c["correctDiagnosisId"]])))
             .unwrap();
-        assert!(g
-            .apply(&care_action("drug", c["correctDrugIds"].clone()))
-            .is_err());
+        if regimens::requires_review(c) {
+            let before = serde_json::to_value(&g).unwrap();
+            assert!(g
+                .apply(&care_action("drug", c["correctDrugIds"].clone()))
+                .is_err());
+            assert_eq!(serde_json::to_value(&g).unwrap(), before);
+        } else {
+            let mut probe = g.clone();
+            probe
+                .apply(&care_action("drug", c["correctDrugIds"].clone()))
+                .unwrap();
+        }
         g.apply(&care_action("interview", json!([]))).unwrap();
         g.apply(&care_action("physical", json!([]))).unwrap();
         let mut seen = std::collections::HashSet::new();
@@ -1972,14 +2143,20 @@ fn expansion_reports_and_medication_paths() {
                 assert!(seen.insert(id.clone()));
                 let mut trial = g.clone();
                 trial.apply(&care_action("drug", json!([id]))).unwrap();
+                if !ids(c, "correctDeviceIds").is_empty() {
+                    assert_ne!(trial.patients[0].outcome, "improved");
+                    trial
+                        .apply(&care_action("device", c["correctDeviceIds"].clone()))
+                        .unwrap();
+                }
                 assert_eq!(trial.patients[0].settled_score, score, "{i} {id}");
-                assert_eq!(trial.coins, (35 + score) / 5 + 5);
+                assert_eq!(trial.coins, ((25 + score) * 100 + 45) / 90 / 5 + 5);
             }
         }
         assert!(seen.len() >= 2);
     }
-    assert_eq!(count, 7042);
-    assert!(covered >= 20);
+    assert_eq!(count, 7890);
+    assert_eq!(covered, 30);
 }
 
 #[test]
@@ -2012,7 +2189,7 @@ fn expansion_workup_charges_and_route_guards() {
             opts["device"].as_array().unwrap().is_empty(),
             ids(c, "correctDeviceIds").is_empty()
         );
-        if c["medicationReview"].is_string() {
+        if regimens::requires_review(c) {
             let alternatives = ids(c, "effectiveDrugIds")
                 .into_iter()
                 .chain(ids(c, "secondaryDrugIds"))
@@ -2032,4 +2209,269 @@ fn expansion_workup_charges_and_route_guards() {
                 .contains("有效用药"));
         }
     }
+}
+
+#[test]
+fn imported_policy_uses_structured_flags_and_specialized_exam_group() {
+    let explicit = json!({"requiresMedicationReview":false, "medicationReview":"旧备注", "medicationSelectionMode":"multiple", "medicationNote":"新备注"});
+    assert!(!regimens::requires_review(&explicit));
+    assert!(!regimens::single_selection(&explicit));
+    assert_eq!(regimens::medication_note(&explicit), Some("新备注"));
+    let legacy = json!({"medicationReview":"旧备注"});
+    assert!(regimens::requires_review(&legacy));
+    assert!(regimens::single_selection(&legacy));
+    assert_eq!(regimens::medication_note(&legacy), Some("旧备注"));
+    assert_eq!(
+        checks()
+            .iter()
+            .filter(|c| c["category"] == "psychiatry_scale")
+            .count(),
+        8
+    );
+    assert!(checks()
+        .iter()
+        .any(|c| c["id"] == "panss" && c["category"] == "psychiatry_scale"));
+}
+
+#[test]
+fn candidate_routes_validate_catalog_and_dual_orders_in_either_order() {
+    use std::collections::{HashMap, HashSet};
+    let known_checks: HashMap<_, _> = checks()
+        .iter()
+        .map(|row| (row["id"].as_str().unwrap(), row))
+        .collect();
+    let known_drugs: HashSet<_> = drugs()
+        .iter()
+        .map(|row| row["id"].as_str().unwrap())
+        .collect();
+    let known_devices: HashSet<_> = devices()
+        .iter()
+        .map(|row| row["id"].as_str().unwrap())
+        .collect();
+    for c in cases() {
+        let id = &c["id"];
+        assert!(
+            c["requiresMedicationReview"].is_null() || c["requiresMedicationReview"].is_boolean(),
+            "{id}"
+        );
+        assert!(
+            c["medicationSelectionMode"].is_null()
+                || matches!(
+                    c["medicationSelectionMode"].as_str(),
+                    Some("single" | "multiple")
+                ),
+            "{id}"
+        );
+        let authored = c["exams"].as_array().unwrap();
+        let extra = workup_results(c).as_object().unwrap();
+        for row in authored {
+            let key = row["id"].as_str().unwrap();
+            assert!(
+                !extra.contains_key(key) && known_checks.contains_key(key),
+                "{id}:{key}"
+            );
+            assert_eq!(row["timeCost"], known_checks[key]["timeCost"], "{id}:{key}");
+            assert!(
+                !row["result"].as_str().unwrap().trim().is_empty(),
+                "{id}:{key}"
+            );
+        }
+        for (key, value) in extra {
+            assert!(
+                known_checks.contains_key(key.as_str())
+                    && value.as_str().is_some_and(|text| !text.trim().is_empty()),
+                "{id}:{key}"
+            );
+        }
+        for key in ["correctDrugIds", "effectiveDrugIds", "secondaryDrugIds"] {
+            for drug in ids(c, key) {
+                assert!(
+                    known_drugs.contains(drug.as_str())
+                        && !matches!(drug.as_str(), "clozapine" | "lecanemab"),
+                    "{id}:{drug}"
+                );
+            }
+        }
+        for dev in ids(c, "correctDeviceIds") {
+            assert!(known_devices.contains(dev.as_str()), "{id}:{dev}");
+        }
+    }
+    for case_id in [
+        "exp_psy_acute_serotonin_clonus",
+        "exp_psy_acute_withdrawal_workshop",
+        "exp_psy_acute_catatonic_stillness",
+    ] {
+        let i = cases().iter().position(|c| c["id"] == case_id).unwrap();
+        let c = &cases()[i];
+        for (a, b) in [("drug", "device"), ("device", "drug")] {
+            let mut g = care_game(i);
+            let order = |kind| {
+                care_action(
+                    kind,
+                    if kind == "drug" {
+                        c["correctDrugIds"].clone()
+                    } else {
+                        c["correctDeviceIds"].clone()
+                    },
+                )
+            };
+            g.apply(&care_action("diagnosis", json!([c["correctDiagnosisId"]])))
+                .unwrap();
+            let coins = g.coins;
+            g.apply(&order(a)).unwrap();
+            assert_eq!(g.coins, coins, "{case_id}:{a}");
+            assert_ne!(g.patients[0].outcome, "improved");
+            g.apply(&order(b)).unwrap();
+            assert_eq!(g.patients[0].settled_score, 45);
+            let coins = g.coins;
+            assert!(g.apply(&order(b)).is_err());
+            assert_eq!(g.coins, coins);
+            assert_eq!(g.stats.correct_treatments, 1);
+        }
+    }
+    let c = &cases()[211];
+    assert!(!is_recommended_exam(c, "ybocs"));
+    assert!(exam_result(c, "ybocs").contains("未安排标准化"));
+}
+
+#[test]
+fn imported_special_case_cannot_use_conditional_drug_before_its_evidence_gate() {
+    let i = cases()
+        .iter()
+        .position(|c| c["id"] == "ext_psychiatry_9694f079")
+        .unwrap();
+    let c = &cases()[i];
+    let mut g = care_game(i);
+    g.apply(&care_action("diagnosis", json!([c["correctDiagnosisId"]])))
+        .unwrap();
+    for id in ["quetiapine", "olanzapine"] {
+        assert!(!regimens::scored_plans(&g.patients[0])
+            .iter()
+            .any(|p| p.drugs == [id]));
+        assert!(g.options(&g.patients[0])["drug"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|o| o["id"] == id && o["common"] == false));
+    }
+    g.apply(&care_action("physical", json!([]))).unwrap();
+    for id in ["quetiapine", "olanzapine"] {
+        let mut clone = g.clone();
+        clone.apply(&care_action("drug", json!([id]))).unwrap();
+        assert_eq!(clone.patients[0].settled_score, 45);
+    }
+}
+
+#[test]
+fn monitoring_does_not_complete_care_only_cases() {
+    let mut checked = Vec::new();
+    for (index, case) in cases().iter().enumerate() {
+        let Some(care) = case["carePlan"].as_array() else {
+            continue;
+        };
+        if regimens::has_medication_route(case) || ids(case, "correctDeviceIds").is_empty() {
+            continue;
+        }
+        let mut g = care_game(index);
+        g.patients[0].critical = true;
+        g.patients[0].countdown = 60;
+        g.apply(&care_action(
+            "diagnosis",
+            json!([case["correctDiagnosisId"]]),
+        ))
+        .unwrap();
+        let device = care_action("device", case["correctDeviceIds"].clone());
+        g.apply(&device).unwrap();
+        assert_eq!(g.patients[0].outcome, "partial", "{}", case["id"]);
+        assert!(g.patients[0].stabilized);
+        assert_eq!(g.stats.correct_treatments, 0);
+        assert_eq!(g.patients[0].settled_score, 25);
+
+        let mut early = g.clone();
+        early.apply(&care_action("discharge", json!([]))).unwrap();
+        assert_eq!(early.patients[0].report["breakdown"][0]["score"], 25);
+
+        g.apply(&care_action("interview", json!([]))).unwrap();
+        let correct = care.iter().find(|row| row["correct"] == true).unwrap();
+        g.apply(&care_action("care", json!([correct["id"]])))
+            .unwrap();
+        assert_eq!(g.patients[0].treatment_tier, "referral");
+        assert_eq!(g.patients[0].settled_devices, ids(case, "correctDeviceIds"));
+        assert_eq!(g.patients[0].settled_score, 45);
+        assert_eq!(g.stats.correct_treatments, 1);
+        assert_eq!(g.stats.stabilized, 1);
+        checked.push(case["id"].as_str().unwrap());
+    }
+    assert_eq!(checked.len(), 7);
+    assert!(checked.contains(&"exp_psy_acute_delirium_hearing"));
+}
+
+#[test]
+fn unsupported_referral_and_observation_cost_points_coins_and_stress() {
+    let mut g = care_game(0);
+    g.coins = 24;
+    let before = serde_json::to_value(&g.doctor).unwrap()["stress"]
+        .as_i64()
+        .unwrap();
+    for (n, (kind, key, id)) in [
+        ("care", "care", "unplanned_referral"),
+        ("reassess", "reassessment", "unplanned_observation"),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let options = g.options(&g.patients[0]);
+        let values = if kind == "care" {
+            &options[key]
+        } else {
+            &options[key]["choices"]
+        };
+        assert_eq!(values[0]["id"], id);
+        assert!(g.apply(&care_action(kind, json!(["bogus"]))).is_err());
+        assert_eq!(g.coins, 24 - 12 * n as i32);
+        g.apply(&care_action(kind, json!([id]))).unwrap();
+        assert_eq!(g.stats.completeness_score, -25 * (n + 1) as i32);
+        let order = if kind == "care" {
+            "评估转介"
+        } else {
+            "留观"
+        };
+        assert!(g
+            .notices
+            .last()
+            .unwrap()
+            .contains(&format!("本病例无需{order}：")));
+        assert!(
+            g.view()["doctor"]["entries"]
+                .as_array()
+                .unwrap()
+                .last()
+                .unwrap()["reason"]
+                == format!("无需{order}")
+        );
+        assert_eq!(g.coins, 24 - 12 * (n + 1) as i32);
+        assert_eq!(
+            serde_json::to_value(&g.doctor).unwrap()["stress"]
+                .as_i64()
+                .unwrap(),
+            before + 10 * (n + 1) as i64
+        );
+        assert!(g.patients[0].referral.is_empty());
+        assert!(g.patients[0].reassessment_result.is_null());
+        assert_ne!(g.patients[0].outcome, "improved");
+    }
+    assert!(g
+        .apply(&care_action("care", json!(["unplanned_referral"])))
+        .is_ok());
+    assert_eq!(g.coins, 0);
+    assert_eq!(g.stats.completeness_score, -75);
+    assert!(care_game(92)
+        .apply(&care_action("care", json!(["unplanned_referral"])))
+        .is_err());
+    assert!(care_game(1)
+        .apply(&care_action("reassess", json!(["unplanned_observation"])))
+        .is_err());
+    assert!(care_game(107)
+        .apply(&care_action("reassess", json!(["unplanned_observation"])))
+        .is_err());
 }

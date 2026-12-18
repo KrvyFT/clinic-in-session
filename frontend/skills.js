@@ -1,9 +1,6 @@
 // 同一患者同一段文字始终按相同顺序遮挡。提高专注或使用洞察只会恢复原来的字。
 function chartText(p, value) {
-    const text = String(value || '');
-    // 专注只影响病历正文，资料来源标识始终可读。
-    const marker = '【虚构补充】';
-    if (text.startsWith(marker)) return marker + chartText(p, text.slice(marker.length));
+    const text = stripCaseNotes(value);
     const percent = snapshot.effects.mask;
     if (!percent || p.insight === 10 || text === '未提供' || gameState.screen === 'shift_review') return text;
     const chars = Array.from(text);

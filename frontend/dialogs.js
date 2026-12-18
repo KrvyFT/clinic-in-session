@@ -93,9 +93,11 @@ function matchesExam(fields, query) {
 
 function getExamGroups(patient, showHint) {
     const assessmentTitle = '精神状态评估';
+    const scaleTitle = '精神科常用量表与专项检查';
     const checks = patient.options.exam.map(chk => {
         const fields = [chk.displayName, chk.pinyinInitials || '', chk.id];
         if (chk.category === 'mental_state') fields.push(assessmentTitle);
+        if (chk.category === 'psychiatry_scale') fields.push(scaleTitle);
         return {
             chk, isRec: chk.hint, frequency: chk.frequency ?? 0, minutes: chk.minutes,
             fields: fields.map(normalizeExamText),
@@ -105,9 +107,11 @@ function getExamGroups(patient, showHint) {
     });
     checks.sort((a, b) => (showHint && Number(b.isRec) - Number(a.isRec)) || b.frequency - a.frequency);
     const assessment = checks.filter(e => e.chk.category === 'mental_state');
-    const general = checks.filter(e => e.chk.category !== 'mental_state');
+    const scale = checks.filter(e => e.chk.category === 'psychiatry_scale');
+    const general = checks.filter(e => e.chk.category !== 'mental_state' && e.chk.category !== 'psychiatry_scale');
     return [
         ...(assessment.length ? [{ title: assessmentTitle, items: assessment }] : []),
+        ...(scale.length ? [{ title: scaleTitle, items: scale }] : []),
         { title: getDeptName(gameState.department) + '常见检查', items: general.filter(e => e.frequency >= 2) },
         { title: '其他一般检查', items: general.filter(e => e.frequency < 2) }
     ];
@@ -130,7 +134,7 @@ function openExamModal(patientId) {
             placeholder="搜索检查名称、英文缩写或拼音首字母" autocomplete="off">
         <div class="modal-body" id="examList">${hint}${intuitionNote(p.options.exam)}
             <p class="exam-policy-note">精力耗时 ×${(snapshot.effects.timeTenths/10).toFixed(1)} · 熟练减时 ${snapshot.skills.proficiency*3}% · 已计入下方时长。检查并行进行，全部回报后患者返诊。</p>
-            <p class="exam-policy-note">门诊完成任一项推荐检查即可拿到检查分。每位患者额外排查前两项免扣，第三项起每项扣 2 分，最多扣 10 分。</p>
+            <p class="exam-policy-note">完成任一项推荐检查即可拿到检查分。量表不占额外排查额度；其余额外排查前两项免扣，第三项起每项扣 2 分，最多扣 10 分。</p>
             ${groups.map(group => `<section class="exam-group">
                 <h3>${escapeHtml(group.title)}</h3>
                 <div class="exam-grid">${group.items.map(entry => {
@@ -194,7 +198,7 @@ function openDiagnosisModal(patientId) {
     const showHint = isClinicalHintActive('diagnosis');
     const isTempTutorialHint = !gameState.settings.hintsEnabled && showHint;
     const opts = p.options.diagnosis.map(opt => ({
-        ...opt, label: opt.displayName, correct: opt.hint,
+        ...opt, label: diagnosisDisplayText(opt.displayName), correct: opt.hint,
         primaryDept: p.caseData.diagnosisOptions.find(d => d.id === opt.id)?.primaryDept
     }));
     const correctOpt = opts.find(o => o.correct);
@@ -249,6 +253,11 @@ function updateConsultButtonState(p) {
     if (!p.diagnosisId) {
         btnConsult.disabled = true;
         btnConsult.title = '请先给出诊断';
+        return;
+    }
+    if (p.options.wardPlan) {
+        btnConsult.disabled = !p.options.treatment.canOrderConsult;
+        btnConsult.title = btnConsult.disabled ? '当前不可申请会诊' : '申请会诊';
         return;
     }
     const diag = p.caseData.diagnosisOptions.find(o => o.id === p.diagnosisId);
@@ -369,8 +378,8 @@ function openConsultModal(patientId) {
     if (!p || p.inSurgery) return;
     if (!p.diagnosisId) return;
     const diag = p.caseData.diagnosisOptions.find(o => o.id === p.diagnosisId);
-    if (!diag || diag.primaryDept === gameState.department) return;
-    const showHint = isClinicalHintActive('consult');
+    if (!diag || (p.options.wardPlan ? !p.options.treatment.canOrderConsult : diag.primaryDept === gameState.department)) return;
+    const showHint = !p.options.wardPlan && isClinicalHintActive('consult');
     const correctDept = diag.primaryDept;
     let targetDepts = DEPARTMENTS.filter(d => d.id !== gameState.department);
     if (showHint) {
@@ -450,6 +459,9 @@ function openDrugModal(patientId) {
         return;
     }
     const choices = p.options.drug;
+    const policy = p.options.treatment;
+    if (!policy?.canOrderDrug) return;
+    const single = policy.selectionMode === 'single';
     const catalog = new Map(DRUGS.map(d => [d.id, d]));
     const selected = new Set(choices.filter(c => p.drugsUsed.includes(c.id)).map(c => c.id));
     const showHint = p.diagnosisCorrect === true && isClinicalHintActive('drug');
@@ -469,8 +481,8 @@ function openDrugModal(patientId) {
     showModalHTML(`
         <div class="modal-header"><h2>用药 · ${escapeHtml(p.name)}</h2>
             <button class="modal-close" id="modalClose" aria-label="关闭">×</button></div>
-        <p class="drug-diagnosis">当前诊断：<strong>${escapeHtml(diagnosis.label)}</strong></p>
-        <p class="drug-muted">${p.caseData.medicationReview ? '模拟专科复核 · 单选，不代表现实处方。' + escapeHtml(p.caseData.medicationReview) : '能开立不等于有评分规则。提示里可能有可互相替代的方案，不必全选。'}</p>
+        <p class="drug-diagnosis">当前诊断：<strong>${escapeHtml(diagnosisDisplayText(diagnosis.label))}</strong></p>
+        <p class="drug-muted"> ${single ? '单选方案' : '可选择多项，需符合当前方案'}。能开立不等于适用。${policy.note ? escapeHtml(policy.note) : ''}</p>
         <input type="search" class="pharmacy-search" id="drugSearch" aria-label="搜索药品"
             placeholder="搜索药名、商品名、拼音或首字母" autocomplete="off">
         <div class="modal-body" id="drugList">${intuitionNote(choices)}
@@ -529,7 +541,7 @@ function openDrugModal(patientId) {
     for (const {button, id} of rows) {
         button.addEventListener('click', () => {
             const select = !selected.has(id);
-            if (select && p.caseData.medicationReview) {
+            if (select && single) {
                 selected.clear();
                 for (const row of rows) {
                     row.button.classList.remove('selected');
@@ -739,30 +751,63 @@ function openDoctorModal() {
 
 function openWardPlanModal(patient) {
     const plan = patient.options.wardPlan;
-    if (!plan?.choices || patient.ward_plan_result) return;
-    const group = (key, title) => `<fieldset><legend>${title}</legend>
-        ${plan.choices.filter(choice => choice.group === key).map(choice => `
-        <p><label class="exam-option">
-            <input type="checkbox" value="${escapeHtml(choice.id)}">
-            ${escapeHtml(choice.label)}
-        </label></p>`).join('')}
-    </fieldset>`;
+    if (!plan || plan.until || patient.inSurgery) return;
+    const completed = plan.complete;
+    const ready = !completed && Boolean(plan.choices?.length);
+    const selected = new Set(plan.choices?.filter(choice => (patient.ward_plan_result?.choices || []).includes(choice.id)
+        || (patient.ward_plan_result?.labels || []).includes(choice.label)).map(choice => choice.id));
+    const group = (key, title, hint) => {
+        const choices = plan.choices.filter(choice => choice.group === key);
+        return `<section class="drug-group ward-plan-group" aria-labelledby="wardGroup-${key}">
+            <h3 id="wardGroup-${key}">${title} <span>${choices.length} 项</span></h3>
+            <p class="drug-muted">${hint}</p>
+            <div class="drug-grid">
+                ${choices.map(choice => `<button type="button" class="short-list-option treatment-choice-card${selected.has(choice.id) ? ' selected' : ''}"
+                    data-ward-choice="${escapeHtml(choice.id)}" role="checkbox" aria-checked="${selected.has(choice.id)}">
+                    ${renderSelectionCheckMarkup()}<span class="choice-label-text">${escapeHtml(stripCaseNotes(choice.label))}</span><small class="ward-choice-time">${choice.durationMin} 分钟</small>
+                </button>`).join('')}
+            </div>
+        </section>`;
+    };
     showModalHTML(`
-        <div class="modal-header"><h2>留观处置 · ${escapeHtml(patient.name)}</h2>
+        <div class="modal-header"><h2 id="wardPlanTitle">留观处置 · ${escapeHtml(patient.name)}</h2>
             <button class="modal-close" id="modalClose" aria-label="关闭">×</button></div>
-        <div class="modal-body" id="wardPlanForm"><p>${escapeHtml(plan.situation)}</p>
-            ${group('drug', '用药（避免重复镇静）')}
-            ${group('care', '处置与去向')}
-            <p class="doctor-note">提交后记录本次决定，不会自动转床。</p>
+        <div class="modal-body" id="wardPlanForm">
+            ${completed ? renderWardPlanResult(patient) : `
+                <div class="ward-plan-brief">
+                    <h3>${plan.situation ? '当前留观情况' : '处置条件'}</h3>
+                    ${plan.situation ? `<p>${escapeHtml(plan.situation)}</p>` : observationPendingText(plan, ready)}
+                </div>
+                ${patient.ward_plan_result ? '<p class="drug-muted">上一轮处置未完成。可修改已选项后重新提交，分数以最后一次为准。</p>' : ''}
+                ${ready ? group('drug', '用药', '可多选，避免重复镇静。') + group('care', '处置与去向', '可多选，按病情选择需要的处置。') : ''}
+                ${ready && !plan.missing.length ? '<p class="doctor-note">医嘱并行执行，以最长耗时为准。执行期间占床，其他患者可照常接诊。</p>' : ''}
+            `}
         </div>
-        <div class="modal-actions"><button class="btn-secondary" id="wardPlanCancel">取消</button>
-            <button class="btn-primary" id="wardPlanConfirm">提交留观处置</button></div>`);
-    document.getElementById('modalClose')?.addEventListener('click', closeModal);
+        <div class="modal-actions"><button class="btn-secondary" id="wardPlanCancel">${ready ? '取消' : '关闭'}</button>
+            ${ready ? '<button class="btn-primary confirm-count-btn" id="wardPlanConfirm">提交留观处置</button>' : ''}</div>`,
+        {panelClass:'ward-plan-panel'});
+    document.querySelector('.ward-plan-panel').setAttribute('aria-labelledby', 'wardPlanTitle');
+    document.getElementById('modalClose').addEventListener('click', closeModal);
     document.getElementById('wardPlanCancel').addEventListener('click', closeModal);
-    document.getElementById('wardPlanConfirm').addEventListener('click', () => {
-        const choices = [...document.querySelectorAll('#wardPlanForm input:checked')].map(input => input.value);
+    for (const button of document.querySelectorAll('#wardPlanForm [data-ward-choice]')) {
+        const id = button.dataset.wardChoice;
+        button.addEventListener('click', () => {
+            const checked = !selected.has(id);
+            if (checked) selected.add(id);
+            else selected.delete(id);
+            button.classList.toggle('selected', checked);
+            button.setAttribute('aria-checked', String(checked));
+            triggerOptionSelectMotion(button, checked);
+            document.getElementById('wardPlanConfirm').disabled = selected.size === 0;
+            updateConfirmCountButton('wardPlanConfirm', '提交留观处置', selected.size, true);
+        });
+    }
+    const confirm = document.getElementById('wardPlanConfirm');
+    if (confirm) confirm.disabled = selected.size === 0;
+    updateConfirmCountButton('wardPlanConfirm', '提交留观处置', selected.size);
+    document.getElementById('wardPlanConfirm')?.addEventListener('click', () => {
         closeModal();
-        clinical(patient, 'ward_plan', choices);
+        clinical(patient, 'ward_plan', [...selected]);
     });
 }
 
@@ -771,7 +816,95 @@ function renderWardPlanResult(patient) {
     if (!result) return '';
     return `<div class="info-block" data-ward-plan-result>
         <h4>留观处置记录</h4>
-        <p>${escapeHtml((result.labels || []).join('、') || '未选择医嘱')}</p>
+        <p>${escapeHtml((result.labels || []).map(stripCaseNotes).join('、') || '未选择医嘱')}</p>
+        <p>${patient.options.wardPlan?.complete ? '病情已稳定。' : '处置尚未完成，可调整方案。'}</p>
         <p>用药 ${result.medication} / 10 · 处置 ${result.care} / 10</p>
     </div>`;
+}
+
+function observationPendingText(plan, hasChoices) {
+    return `<p>待完成：${escapeHtml(plan.missing.join('、'))}</p>${hasChoices
+        ? '<p>可以选择并提交。条件未齐不计分，完成后可重试。</p>' : ''}`;
+}
+
+function openCareReferralModal(patientId) {
+    const patient = gameState.patients.find(p => p.uid === patientId);
+    const choices = patient?.options.care;
+    if (!choices?.length || patient.status !== 'active' || patient.inSurgery || (patient.outcome === 'improved' && !patient.options.careFallback)) return;
+    showModalHTML(`
+        <div class="modal-header"><h2 id="careTitle">评估转介 · ${escapeHtml(patient.name)}</h2>
+            <button class="modal-close" id="modalClose" aria-label="关闭">×</button></div>
+        <div class="modal-body">
+            <form id="careForm" aria-label="选择一项转介方案">
+                ${choices.map(option => `<label class="care-choice">
+                    <input type="radio" required name="choice" value="${escapeHtml(option.id)}">
+                    <span>${escapeHtml(stripCaseNotes(option.label))}${option.hint ? '（推荐）' : ''}</span>
+                </label>`).join('')}
+            </form>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-secondary" id="careCancel">取消</button>
+            <button class="btn-primary" id="careConfirm" type="submit" form="careForm" disabled>提交转介${patient.options.careFallback ? '' : `（${patient.options.careMinutes}分钟）`}</button>
+        </div>`, {panelClass:'care-referral-panel'});
+    document.querySelector('.care-referral-panel').setAttribute('aria-labelledby', 'careTitle');
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('careCancel').addEventListener('click', closeModal);
+    const form = document.getElementById('careForm');
+    const confirm = document.getElementById('careConfirm');
+    form.addEventListener('change', () => { confirm.disabled = !new FormData(form).get('choice'); });
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        const id = new FormData(form).get('choice');
+        if (!id) return;
+        closeModal();
+        clinical(patient, 'care', [id]);
+    });
+}
+
+function openReassessmentModal(patientId) {
+    const patient = gameState.patients.find(p => p.uid === patientId);
+    const review = patient?.options.reassessment;
+    if (!review || patient.inSurgery) return;
+    const completed = Boolean(patient.reassessment_result);
+    const ready = !completed && Boolean(review.choices?.length);
+    const handoff = patient.carried
+        ? '上班留观交接，本班内完成复评。'
+        : '病情稳定并收治后，可在正常交班时留至下一班复评。';
+    showModalHTML(`
+        <div class="modal-header"><h2 id="reassessTitle">留观复评 · ${escapeHtml(patient.name)}</h2>
+            <button class="modal-close" id="modalClose" aria-label="关闭">×</button></div>
+        <div class="modal-body">
+            ${completed ? renderReassessmentResult(patient) : `
+                ${review.fallback ? '' : `<p>可选，交班另计 10 分。</p>
+                ${review.situation ? `<p>${escapeHtml(chartText(patient, review.situation))}</p>`
+                    : observationPendingText(review, ready)}
+                <p>${handoff}</p>`}
+                ${ready ? `<form id="reassessForm" aria-label="选择一项复评方案">
+                    ${review.choices.map(option => `<label class="care-choice">
+                        <input type="radio" name="choice" required value="${escapeHtml(option.id)}">
+                        <span>${escapeHtml(option.label)}</span>
+                    </label>`).join('')}
+                </form>` : ''}
+            `}
+        </div>
+        <div class="modal-actions">
+            <button class="btn-secondary" id="reassessCancel">${ready ? '取消' : '关闭'}</button>
+            ${ready ? '<button class="btn-primary" id="reassessConfirm" type="submit" form="reassessForm" disabled>提交复评</button>' : ''}
+        </div>`, {panelClass:'reassessment-panel'});
+    document.querySelector('.reassessment-panel').setAttribute('aria-labelledby', 'reassessTitle');
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('reassessCancel').addEventListener('click', closeModal);
+    if (!ready) return;
+    const form = document.getElementById('reassessForm');
+    const confirm = document.getElementById('reassessConfirm');
+    form.addEventListener('change', () => {
+        confirm.disabled = !new FormData(form).get('choice');
+    });
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        const id = new FormData(form).get('choice');
+        if (!id) return;
+        closeModal();
+        clinical(patient, 'reassess', [id]);
+    });
 }

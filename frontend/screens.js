@@ -318,29 +318,16 @@ function getPatientWorkflowGuidance(p) {
         ? (p.diagnosisCorrect === true)
         : Boolean(p.diagnosisId);
 
-    const correctDrugIds = caseData.correctDrugIds || [];
-    const correctDeviceIds = caseData.correctDeviceIds || [];
-    const deferred = typeof isDeferredCareCase === 'function' && isDeferredCareCase(caseData);
-    const surgeryPlan = p.options.surgery
-        ? surgeryPresentation(p)
-        : { hasSurgicalIndication: false };
-    const treatmentResolved = p.outcome === 'improved';
-    const treatDone = caseData.expansionCategory ? treatmentResolved : hintsOn
-        ? (treatmentResolved || (correctDrugIds.length === 0 && correctDeviceIds.length === 0 && !deferred))
-        : (treatmentResolved || Boolean(p.drugsConfirmed && p.devicesConfirmed));
-
+    const treatment = p.options.treatment || {};
+    const surgeryPlan = p.options.surgery ? surgeryPresentation(p) : { hasSurgicalIndication: false };
+    const treatDone = p.options.wardPlan ? p.options.wardPlan.complete : p.outcome === 'improved';
     let treatBtnId = 'btnDrug';
-    if (hintsOn) {
-        if (correctDrugIds.length > 0 && !p.drugsConfirmed) treatBtnId = 'btnDrug';
-        else if (correctDeviceIds.length > 0 && !p.devicesConfirmed) treatBtnId = 'btnDevice';
-        else if (correctDrugIds.length === 0 && correctDeviceIds.length > 0) treatBtnId = 'btnDevice';
-    } else if (p.drugsConfirmed && !p.devicesConfirmed) {
-        treatBtnId = 'btnDevice';
-    }
-
-    if (caseData.expansionCategory && !treatmentResolved) {
-        treatBtnId = !p.interviewed ? 'btnInterview' : correctDrugIds.length && p.options.drug.length ? 'btnDrug' : 'btnCareJump';
-    }
+    if (p.options.wardPlan && p.stabilized) treatBtnId = 'btnWardPlan';
+    else if (p.treatmentTier === 'monitoring') treatBtnId = 'btnCareJump';
+    else if (treatment.canOrderDevice && (!treatment.hasDrugRoute || p.drugsConfirmed)) treatBtnId = 'btnDevice';
+    else if (treatment.hasDrugRoute && !treatment.canOrderDrug && treatment.missing.includes('查体') && !p.hasSeenPhysicalExam) treatBtnId = 'btnPhysicalExam';
+    else if (treatment.hasDrugRoute && !treatment.canOrderDrug && treatment.missing.includes('知情人访谈') && !p.interviewed) treatBtnId = 'btnInterview';
+    else if (!treatment.canOrderDrug && p.options.care?.length && !p.options.careFallback) treatBtnId = 'btnCareJump';
     const steps = [
         { key: 'physical', label: '查体', actionId: 'btnPhysicalExam', done: Boolean(p.hasSeenPhysicalExam) },
         {
@@ -442,8 +429,8 @@ function buildPatientClinicalHintBanner(p) {
     const needDev = (caseData.correctDeviceIds || []).length > 0;
     if (p.outcome === 'improved') {
         tags.push('治疗已完成');
-    } else if (p.options.care?.length) {
-        tags.push(p.caseData.medicationReview ? '用药复核或评估转介' : '评估转介');
+    } else if (p.options.care?.length && !p.options.careFallback) {
+        tags.push(p.options.treatment?.hasDrugRoute ? '用药或评估转介' : '评估转介');
     } else if (deferred) {
         tags.push('建议暂不开药并评估');
     } else if (needDrug && needDev) {
@@ -601,7 +588,7 @@ function buildTutorialScoringHtml() {
             </div>
             <div class="tutorial-score-card">
                 <h4>诊断完整性 & 风险扣分</h4>
-                <div class="tutorial-score-row"><span>完整性权重（100分）</span><span class="tutorial-score-val">治45 · 诊25 · 检20 · 查10</span></div>
+                <div class="tutorial-score-row"><span>完整性权重（换算百分制）</span><span class="tutorial-score-val">治45 · 诊25 · 检20</span></div>
                 <div class="tutorial-score-row"><span>恶化返院 / 不稳定出院</span><span class="tutorial-score-val"><span class="score-neg">-50</span> / <span class="score-neg">-30</span></span></div>
                 <div class="tutorial-score-row"><span>危重死亡（基础扣分）</span><span class="tutorial-score-val"><span class="score-neg">-200</span></span></div>
                 <div class="tutorial-score-row"><span>失败红线</span><span class="tutorial-score-val">闯关单班死 ≥ 2</span></div>
@@ -1615,10 +1602,14 @@ function renderShiftReviewScreen(container) {
         const drugsList = finalDrugs.filter(id => id !== 'no_drug').map(id => nameOf(DRUGS, id)).join('、') || (finalDrugs.includes('no_drug') ? '无需用药' : '无');
         const devicesList = finalDevices.map(id => nameOf(DEVICES, id)).join('、') || '无';
         const recExamIds = new Set((c.exams || []).map(e => e.id));
-        const extraExamCount = (p.examsDone || []).filter(e => !recExamIds.has(e.id)).length;
+        const examPolicy = new Map((p.options.exam || []).map(e => [e.id, e]));
+        const extraExamCount = new Set((p.examsDone || []).filter(e => examPolicy.get(e.id)?.countsAsWorkup).map(e => e.id)).size;
         const examsList = (p.examsDone || []).length
             ? (p.examsDone || []).map(e => {
-                const tag = recExamIds.has(e.id) ? '推荐 · 计入检查分' : '额外排查 · 仅供鉴别不单独计分';
+                const policy = examPolicy.get(e.id);
+                const tag = recExamIds.has(e.id) ? '推荐 · 计入检查分'
+                    : policy?.standardizedScale ? '量表 · 不占额外排查额度'
+                    : policy?.countsAsWorkup ? '额外排查 · 不单独计分' : '非推荐 · 不计分';
                 return `${e.displayName}（${e.result}）[${tag}]`;
             }).join('；') + (extraExamCount > 2 ? `（注：额外排查 ${extraExamCount} 项，超出 2 项免扣额度已扣分）` : '')
             : '无';
@@ -1634,7 +1625,7 @@ function renderShiftReviewScreen(container) {
                         <span class="completeness-row-title">${escapeHtml(item.label)}</span>
                         <span class="completeness-row-score">${item.score} / ${item.max}</span>
                     </div>
-                    <div class="completeness-row-detail">${escapeHtml(item.detail)}</div>
+                    <div class="completeness-row-detail">${escapeHtml(stripCaseNotes(item.detail))}</div>
                 </div>`).join('');
             const penalties = (rep.penalties || []).length
                 ? `<div class="completeness-penalties"><h4>额外扣分项</h4>${rep.penalties.map(pen =>
@@ -1683,6 +1674,7 @@ function renderShiftReviewScreen(container) {
             <section class="review-section">
                 <h4>加减分明细</h4>
                 ${scoreHtml}
+                ${renderMedicationReviewNote(p)}
             </section>
             <section class="review-section">
                 <h4>经济情况（小计 <span class="${pNet > 0 ? 'review-pos' : pNet < 0 ? 'review-neg' : ''}">${coinIcon()} ${signedPoints(pNet)}</span>）</h4>
@@ -1722,6 +1714,21 @@ function renderShiftReviewScreen(container) {
     });
 }
 
+// The desktop workbench is not visible on the compact overview.
+function placeExamQueue() {
+    const queue = document.getElementById('examiningPatients');
+    const workbench = document.getElementById('patientWorkbench');
+    const beds = document.querySelector('.main-hud > .right-slots');
+    if (!queue || !workbench || !beds) return;
+    if (isCompactViewport()) {
+        if (queue.previousElementSibling !== beds) beds.after(queue);
+    } else if (queue.parentElement !== workbench) {
+        workbench.append(queue);
+    }
+}
+
+window.matchMedia('(max-width: 1023px)').addEventListener('change', placeExamQueue);
+
 function renderGameHUD() {
     const container = document.getElementById('screenContainer');
     if (!container) return;
@@ -1733,6 +1740,7 @@ function renderGameHUD() {
     const previousChart = document.getElementById('patientHistoryBody');
     const historyType = previousChart?.dataset.chartType;
     const historyScrollTop = previousChart?.scrollTop || 0;
+    const examQueueScrollTop = document.getElementById('examiningPatientList')?.scrollTop || 0;
     const shiftLabel = gameState.shiftType === 'day' ? '白班' : '夜班';
     const deptName = getDeptName(gameState.department);
     const p = getSelectedPatient();
@@ -1750,7 +1758,8 @@ function renderGameHUD() {
     if (p) {
         const isOutpatientOrER = !!(p.slotKey && p.slotKey.startsWith('op-'));
         const inSurgery = Boolean(p.inSurgery && p.surgeryState);
-        const lockAttr = inSurgery ? 'disabled' : '';
+        const inWardTreatment = Boolean(p.options.wardPlan?.until);
+        const lockAttr = inSurgery || inWardTreatment ? 'disabled' : '';
         workflowGuidance = getPatientWorkflowGuidance(p);
         const pendingClassFor = (btnId) => {
             if (!workflowGuidance || workflowGuidance.inSurgery) return '';
@@ -1769,7 +1778,7 @@ function renderGameHUD() {
             : { allowed: false, reason: 'needs_admission' };
         const surgerySoftDisabled = !inSurgery && surgeryEligibility.reason === 'needs_admission';
         const surgeryBtnClass = `btn-secondary${surgerySoftDisabled ? ' btn-soft-disabled' : ''}${pendingClassFor('btnSurgery')}`;
-        const surgeryBtnAttr = inSurgery
+        const surgeryBtnAttr = inSurgery || inWardTreatment
             ? 'disabled'
             : (surgerySoftDisabled ? 'data-soft-disabled="true"' : '');
         const surgeryBtnTitle = inSurgery
@@ -1818,48 +1827,53 @@ function renderGameHUD() {
     ${clinicalHintHtml}
     <div class="narrative-quote">${escapeHtml(p.caseData.patientStatement || p.caseData.chiefComplaint)}</div>
     ${insightBlock(p)}
-    ${renderInterview(p, lockAttr)}
-    ${p.caseData.medicationReview && p.outcome !== 'improved' ? '<div class="info-block"><h4>专科方案复核</h4><p>' + (p.options.drug.length ? '可在用药中单选方案，或走评估转介。' : '完成查体、知情人访谈并确认诊断后开放用药。仍可选择评估转介。') + '</p></div>' : ''}
-    ${p.hasSeenPhysicalExam?'<div class="info-block"><h4>查体</h4><p>'+escapeHtml(chartText(p,p.caseData.physicalExam))+'</p></div>':`<button class="btn-ghost btn-physical-exam${pendingClassFor('btnPhysicalExam')}" id="btnPhysicalExam" style="font-size:12px;" ${lockAttr}>${pointerTagFor('btnPhysicalExam')}查体（10分钟）</button>`}
+    ${renderChartActions(p, lockAttr)}
+    ${p.options.treatment?.hasDrugRoute && p.outcome !== 'improved' && p.options.treatment.missing.length
+        ? '<div class="info-block"><h4>用药前待完成</h4><p>' + escapeHtml(p.options.treatment.missing.join('、')) + '</p></div>' : ''}
+
     ${p.options.exam.some(e => Number.isFinite(e.dueAt)) ? '<div class="info-block"><h4>待回报检查</h4>' + p.options.exam.filter(e => Number.isFinite(e.dueAt)).sort((a,b) => a.dueAt - b.dueAt).map(e => '<p>· ' + escapeHtml(e.displayName) + ' · 预计 ' + formatTime(e.dueAt) + '</p>').join('') + '</div>' : ''}
     ${p.examsDone.length>0?'<div class="info-block" id="patientExamResults"><h4>检查结果</h4>' + p.examsDone.map(e=>'<p>· '+escapeHtml(e.displayName)+'：'+escapeHtml(e.result)+(e.observation?'（'+escapeHtml(String(e.observation.value)+' '+(e.observation.unit || ''))+'）':'')+'</p>').join('') + '</div>':''}
-    ${p.diagnosisId?'<div class="info-block"><h4>诊断</h4><p>' + escapeHtml(p.caseData.diagnosisOptions.find(d=>d.id===p.diagnosisId)?.label||p.diagnosisId) + (p.diagnosisCorrect===true?'（已确认）':'（有误）') + '</p></div>':''}
+    ${p.diagnosisId?'<div class="info-block"><h4>诊断</h4><p>' + escapeHtml(diagnosisDisplayText(p.caseData.diagnosisOptions.find(d=>d.id===p.diagnosisId)?.label||p.diagnosisId)) + (p.diagnosisCorrect===true?'（已确认）':'（有误）') + '</p></div>':''}
     ${(() => {
         const pending = typeof formatPendingOrderNote === 'function' ? formatPendingOrderNote(p) : '';
         const fb = typeof formatTreatmentFeedback === 'function' ? formatTreatmentFeedback(p) : '';
         return (pending ? '<div class="info-block" style="border-left:3px solid var(--warn,#d97706);padding-left:8px;"><h4>待结算医嘱</h4><p>' + escapeHtml(pending) + '</p></div>' : '')
             + (fb ? '<div class="info-block"><h4>治疗反馈</h4><p>' + escapeHtml(fb) + '</p></div>' : '');
     })()}
-    ${renderCareActions(p, lockAttr)}
-    ${p.options.wardPlan && !p.ward_plan_result && p.options.wardPlan.missing.length
+    ${inWardTreatment ? '<div class="info-block"><h4>留观处置中</h4><p>保留床位 · 剩余约 ' + Math.max(0, p.options.wardPlan.until - snapshot.now) + ' 分钟</p></div>' : ''}
+    ${!inWardTreatment && p.options.wardPlan && !p.ward_plan_result && p.options.wardPlan.missing.length
         ? '<div class="info-block"><h4>留观处置</h4><p>待完成：' + escapeHtml(p.options.wardPlan.missing.join('、')) + '</p></div>' : ''}
     ${renderWardPlanResult(p)}
     ${surgeryHistoryHtml}
     <div class="complexity-display">复杂度 ${p.complexity}</div>
     ${criticalCountdownHtml}
   </div>
-  <div class="patient-workbench">
+  <div class="patient-workbench" id="patientWorkbench">
+  <div class="workbench-controls">
   ${workflowProgressHtml}
   <div class="action-buttons ${isFreshOpen ? 'actions-entering' : ''}" id="patientActionButtons">
     <button class="btn-secondary${pendingClassFor('btnExam')}" id="btnExam" ${lockAttr}>${pointerTagFor('btnExam')}${t('hud.exam')}</button>
     <button class="btn-secondary${pendingClassFor('btnDiag')}" id="btnDiag" ${p.carried ? 'disabled title="已交接首诊诊断"' : lockAttr}>${pointerTagFor('btnDiag')}${t('hud.diag')}</button>
-    <button class="btn-secondary${pendingClassFor('btnDrug')}" id="btnDrug" ${p.outcome === "improved" || (p.caseData.expansionCategory && !p.options.drug.length) ? "disabled" : lockAttr}>${pointerTagFor('btnDrug')}${t('hud.drug')}</button>
-    <button class="btn-secondary${pendingClassFor('btnDevice')}" id="btnDevice" ${p.outcome === "improved" || !p.options.device.length ? "disabled" : lockAttr}>${pointerTagFor('btnDevice')}${t('hud.device')}</button>
+    <button class="btn-secondary${pendingClassFor('btnDrug')}" id="btnDrug" ${!p.options.treatment?.canOrderDrug ? "disabled" : lockAttr}>${pointerTagFor('btnDrug')}${t('hud.drug')}</button>
+    <button class="btn-secondary${pendingClassFor('btnDevice')}" id="btnDevice" ${!p.options.treatment?.canOrderDevice ? "disabled" : lockAttr}>${pointerTagFor('btnDevice')}${t('hud.device')}</button>
     <button class="btn-secondary${pendingClassFor('btnConsult')}" id="btnConsult" disabled>${pointerTagFor('btnConsult')}${t('hud.consult')}</button>
     <button class="${surgeryBtnClass}" id="btnSurgery" ${surgeryBtnAttr} title="${surgeryBtnTitle}">${pointerTagFor('btnSurgery')}${t('hud.surgery')}</button>
-    ${p.options.wardPlan?.choices ? `<button class="btn-secondary" id="btnWardPlan" ${lockAttr}>留观处置</button>` : ''}
     <button class="btn-ghost" id="btnFullChart">${t('hud.fullChart')}</button>
     <button class="btn-ghost${pendingClassFor('btnTransfer')}" id="btnTransfer" ${lockAttr}>${pointerTagFor('btnTransfer')}收治入院/转床</button>
-    ${(p.options.care?.length && p.outcome !== 'improved') || (p.options.reassessment && !p.reassessment_result)
-        ? `<button class="btn-secondary" id="btnCareJump" aria-controls="careDetails" ${lockAttr}>${p.options.reassessment && p.outcome === 'improved' ? '留观复评' : '评估转介'} ›</button>` : ''}
+    <button class="btn-secondary" id="btnCareJump" aria-haspopup="dialog"
+        ${p.outcome === 'improved' && !p.options.careFallback ? 'disabled title="本次处置已完成"' : lockAttr}>评估转介 ›</button>
+    ${p.options.wardPlan
+        ? `<button class="btn-secondary" id="btnWardPlan" aria-haspopup="dialog" ${lockAttr}>留观处置${p.options.wardPlan.complete ? '（已完成）' : ' ›'}</button>`
+        : `<button class="btn-secondary" id="btnReassessment" aria-haspopup="dialog" ${lockAttr}>留观复评${p.reassessment_result ? '（已完成）' : ' ›'}</button>`}
     ${exitActionBtn}
+  </div>
   </div>
   </div>`;
     } else {
-        narrativeHtml = `<div class="narrative-scroll" id="narrativeScroll">
+        narrativeHtml = `<div class="narrative-scroll narrative-idle" id="narrativeScroll">
   <div class="await-patient">${pixel('cross')}<div class="narrative-title">请选择患者</div></div>
   <div class="info-block"><p>点击诊室或病床格子查看患者详情并处理。</p></div>
-</div>`;
+</div><div class="patient-workbench" id="patientWorkbench"></div>`;
     }
     const opIndices = gameState.shiftType === 'night' ? [1, 2, 3, 4] : [1, 2, 3, 4, 5, 6, 7, 8, 9];
     const notifHtml = '<div class="notification-stack" id="notifStack" aria-live="polite"></div>';
@@ -1906,16 +1920,16 @@ function renderGameHUD() {
     <div class="drawer-backdrop ${backdropStateClass}" id="drawerBackdrop" aria-hidden="true"></div>
     <div class="left-narrative ${drawerStateClass}" id="leftNarrative" role="${compact ? 'dialog' : 'region'}" aria-label="患者诊疗详情">${narrativeHtml}</div>
     <div class="right-slots">
-      ${examining.length ? `<div class="slot-section" id="examiningPatients">
-        <h3>检查中 <small>${examining.length} 人</small></h3>
-        <ul class="examining-patient-list">${examining.map(patient => {
-            const due = Math.max(...patient.pending_exams.map(exam => exam.due_at));
-            return `<li data-examining-patient="${escapeHtml(patient.uid)}"><span>${escapeHtml(patient.name)}</span><span>预计 ${formatTime(due)} 完成</span></li>`;
-        }).join('')}</ul>
-      </div>` : ''}
       <div class="slot-section"><h3>${pixel('cross')}${gameState.shiftType === 'night' ? t('hud.er') : t('hud.outpatient')}<small>${occupied('op-')} / ${opIndices.length}</small></h3><div class="slot-grid ${gameState.shiftType === 'night' ? 'night-op-grid' : ''}">${opIndices.map(i=>renderSlotCell('op-'+String(i).padStart(2,'0'), getPatientBySlot('op-'+String(i).padStart(2,'0')), i)).join('')}</div></div>
       <div class="slot-section"><h3>${pixel('bed')}${t('hud.ward')}<small>${occupied('wd-')} / 6</small></h3><div class="slot-grid">${[1,2,3,4,5,6].map(i=>renderSlotCell('wd-'+String(i).padStart(2,'0'), getPatientBySlot('wd-'+String(i).padStart(2,'0')), i)).join('')}</div></div>
     </div>
+    <section class="exam-queue" id="examiningPatients" aria-labelledby="examQueueHeading">
+      <h3 id="examQueueHeading">检查中 <small>${examining.length} 人</small></h3>
+      <ul class="examining-patient-list" id="examiningPatientList" tabindex="0" aria-labelledby="examQueueHeading">${examining.map(patient => {
+          const due = Math.max(...patient.pending_exams.map(exam => exam.due_at));
+          return `<li data-examining-patient="${escapeHtml(patient.uid)}"><span>${escapeHtml(patient.name)}</span><span>预计 ${formatTime(due)} 完成</span></li>`;
+      }).join('') || '<li class="exam-queue-empty">暂无检查中的患者</li>'}</ul>
+    </section>
     <aside class="patient-history" id="patientHistory" data-patient-id="${p ? escapeHtml(p.uid) : ''}" aria-labelledby="patientHistoryHeading" tabindex="-1">
       <div class="patient-history-header">
         <h2 id="patientHistoryHeading">历史病历</h2>
@@ -1949,6 +1963,10 @@ function renderGameHUD() {
     </div>
   </div>
 </div>`;
+
+    placeExamQueue();
+    const examQueueList = document.getElementById('examiningPatientList');
+    if (examQueueList) examQueueList.scrollTop = examQueueScrollTop;
 
     document.querySelectorAll('.slot-cell').forEach(el => {
         el.addEventListener('click', () => {
@@ -2007,18 +2025,8 @@ function renderGameHUD() {
             btnSurgery.addEventListener('click', () => openSurgeryModal(p.uid));
         }
         document.getElementById('btnInterview')?.addEventListener('click', () => clinical(p, 'interview'));
-        document.getElementById('btnCareJump')?.addEventListener('click', () => {
-            const panel = document.getElementById('careDetails');
-            panel.focus({preventScroll:true});
-            panel.scrollIntoView({block:'center'});
-        });
-        for (const kind of ['care', 'reassess']) {
-            document.getElementById(kind + 'Form')?.addEventListener('submit', event => {
-                event.preventDefault();
-                const id = new FormData(event.currentTarget).get('choice');
-                if (id) clinical(p, kind, [id]);
-            });
-        }
+        document.getElementById('btnCareJump')?.addEventListener('click', () => openCareReferralModal(p.uid));
+        document.getElementById('btnReassessment')?.addEventListener('click', () => openReassessmentModal(p.uid));
         document.getElementById('btnInsight')?.addEventListener('click', () => clinical(p,'insight'));
         document.getElementById('btnFullChart').addEventListener('click', () => openFullChart(p.uid));
         const btnFinishDiag = document.getElementById('btnFinishDiagnosis');
@@ -2500,41 +2508,30 @@ function renderHUD() {
     if (gameState.screen === 'game') renderGameHUD();
 }
 
-function renderInterview(p, lockAttr) {
+function chartAction(id, label, minutes, lockAttr) {
+    return `<button type="button" class="btn-ghost chart-action" id="${id}" ${lockAttr}>
+        <span class="chart-action-label">${escapeHtml(label)}</span>
+        <span class="chart-action-time">${escapeHtml(minutes)} 分钟</span>
+    </button>`;
+}
+
+function renderChartActions(p, lockAttr) {
     const interview = p.caseData.interview;
-    if (!interview) return '';
-    if (!p.interviewed) return `<button class="btn-ghost" id="btnInterview" ${lockAttr}>知情人访谈（${p.options.interviewMinutes}分钟）</button>`;
-    const text = chartText(p, `${interview.speaker}：${interview.text}`);
-    return `<div class="info-block"><h4>知情人访谈（虚构补充）</h4><p>${escapeHtml(text)}</p></div>`;
+    const actions = [
+        interview && !p.interviewed ? chartAction('btnInterview', '知情人访谈', p.options.interviewMinutes, lockAttr) : '',
+        !p.hasSeenPhysicalExam ? chartAction('btnPhysicalExam', '查体', 10, lockAttr) : ''
+    ].filter(Boolean);
+    const interviewResult = interview && p.interviewed
+        ? `<div class="info-block"><h4>知情人访谈</h4><p>${escapeHtml(chartText(p, `${interview.speaker}：${interview.text}`))}</p></div>` : '';
+    const physicalResult = p.hasSeenPhysicalExam
+        ? `<div class="info-block"><h4>查体</h4><p>${escapeHtml(chartText(p, p.caseData.physicalExam))}</p></div>` : '';
+    return `${actions.length ? `<div class="chart-actions" role="group" aria-label="病历操作">${actions.join('')}</div>` : ''}
+        ${interviewResult}${physicalResult}`;
 }
 
 function renderReassessmentResult(p) {
     const result = p.reassessment_result;
     if (!result) return '';
-    return `<div class="info-block" data-reassessment-result><h4>留观复评（虚构情境）</h4>
+    return `<div class="info-block" data-reassessment-result><h4>留观复评</h4>
         <p>${escapeHtml(result.label)} · 交班加分 ${result.points} / 10，独立于首诊用药评分。</p></div>`;
-}
-
-function renderCareActions(p, lockAttr) {
-    const {care, reassessment} = p.options;
-    if (p.reassessment_result) return renderReassessmentResult(p);
-    const referral = care?.length && p.outcome !== 'improved';
-    if (!referral && !reassessment) return '';
-    const title = referral ? '评估转介' : '留观复评（可选，交班另计 10 分）';
-    const handoff = reassessment && !referral ? (p.carried ? '上班留观交接，本班内完成复评。' : '病情稳定并收治后，可在正常交班时留至下一班复评。') : '';
-    const ready = referral ? p.interviewed && p.diagnosisCorrect : !reassessment.missing.length;
-    const prompt = referral ? '请先完成知情人访谈并确认诊断。' : '待完成：' + reassessment.missing.join('、');
-    const kind = referral ? 'care' : 'reassess';
-    const choices = referral ? care : reassessment.choices;
-    return `<div class="info-block" id="careDetails" tabindex="-1"><h4>${title}</h4><p>虚构情境 · ${escapeHtml(ready
-        ? referral ? '选择一项转介方案。' : chartText(p, reassessment.situation)
-        : prompt)}</p>${handoff ? `<p>${handoff}</p>` : ''}
-        ${ready ? `<form id="${kind}Form">
-            ${choices.map(option => `<label class="care-choice">
-                <input type="radio" required name="choice" value="${escapeHtml(option.id)}" ${lockAttr}>
-                ${escapeHtml(option.label)}${option.hint && gameState.settings.hintsEnabled ? '（推荐）' : ''}
-            </label>`).join('')}
-            <button class="btn-secondary" type="submit" ${lockAttr}>${referral ? '提交转介（' + p.options.careMinutes + '分钟）' : '提交复评'}</button>
-        </form>` : ''}
-    </div>`;
 }

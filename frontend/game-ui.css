@@ -218,17 +218,17 @@ body.screen-game-active {
 .main-hud .narrative-quote { background:#e2f2ef; color:#124448; padding:10px; border-color:#288776; border-radius:2px; font-size:15px; }
 .main-hud .narrative-meta .narrative-pill { font-size:12px; border-radius:4px; }
 .main-hud #narrativeScroll,.main-hud .patient-workbench,.main-hud .patient-history { border-radius:7px; }
-.main-hud #narrativeScroll:only-child { display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
-.main-hud #narrativeScroll:only-child .info-block { background:none; border:0; }
+.main-hud #narrativeScroll.narrative-idle { display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+.main-hud #narrativeScroll.narrative-idle .info-block { background:none; border:0; }
 .await-patient .pixel-icon { color:var(--active); width:48px; height:48px; margin-bottom:15px; }
-.game-shell .main-hud .action-buttons button,.game-shell #btnPhysicalExam {
+.game-shell .main-hud .action-buttons button {
     border-radius:5px; border-width:1px; font-size:14px; padding-inline:6px; box-shadow:0 3px #b4c2d7;
 }
 .game-shell .main-hud .action-buttons button:not(:disabled):hover { filter:brightness(.95); }
 .game-shell .main-hud .action-buttons .btn-exit-full { color:#17203a; background:var(--gold); border:1px solid #c08942; box-shadow:0 3px #b57946; }
 .game-shell .action-pending-primary,.game-shell .pending-pointer-tag { animation:none; }
 .game-shell .pending-pointer-tag { border-radius:3px; }
-.game-shell .main-hud .action-buttons .action-pending-primary:not(.btn-exit-full),.game-shell #btnPhysicalExam.action-pending-primary {
+.game-shell .main-hud .action-buttons .action-pending-primary:not(.btn-exit-full) {
     background:#c1f3e7; box-shadow:0 3px #188a7a;
 }
 .game-shell .workflow-progress-strip { border-radius:5px; }
@@ -504,14 +504,169 @@ body[data-scene] .menu-screen :is(.difficulty-btn,.dept-cell,.shift-route button
 .settings-hint { display: block; font-size: 11px; color: var(--muted, #64748b); margin-top: 2px; max-width: 240px; line-height: 1.35; }
 
 /* 接诊栏保留一个可见入口，避免长病历把评估选项推到首屏之外。 */
-.game-shell .main-hud .action-buttons #btnCareJump {
-    grid-column:1 / -1; background:#e2f2ef; border-color:#288776; color:#124448;
+.game-shell .main-hud .action-buttons :is(#btnCareJump, #btnReassessment, #btnWardPlan) {
+    grid-column:1 / -1;
 }
-.game-shell #careDetails:focus { outline:2px solid #288776; outline-offset:3px; }
-.game-shell #careDetails form { display:grid; gap:8px; margin-top:10px; }
-.game-shell .care-choice {
+.game-shell .main-hud .action-buttons :is(#btnCareJump, #btnReassessment, #btnWardPlan):enabled {
+    background:#e2f2ef; border-color:#288776; color:#124448;
+}
+.care-referral-panel #careForm, .reassessment-panel #reassessForm { display:grid; gap:8px; margin-top:10px; }
+:is(.care-referral-panel, .reassessment-panel) .care-choice {
     display:flex; align-items:flex-start; gap:8px; padding:8px; white-space:normal;
     border:1px solid #b4c2d7; border-radius:5px; background:#fff; cursor:pointer;
 }
-.game-shell .care-choice input { flex:none; margin:4px 0 0; accent-color:#08796b; }
-.game-shell .care-choice:has(input:checked) { border-color:#288776; background:#e2f2ef; }
+:is(.care-referral-panel, .reassessment-panel) .care-choice input { flex:none; margin:4px 0 0; accent-color:#08796b; }
+:is(.care-referral-panel, .reassessment-panel) .care-choice:has(input:checked) { border-color:#288776; background:#e2f2ef; }
+
+/* The same seven rows stay in place when an action becomes unavailable. */
+.game-shell .main-hud #patientActionButtons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: clamp(44px, 6dvh, 58px);
+}
+.game-shell .main-hud #patientActionButtons > button {
+    min-height: 0;
+    height: 100%;
+}
+@media (max-width: 1023px) {
+    .game-shell .main-hud #patientActionButtons { grid-auto-rows: 36px; }
+}
+
+.ward-plan-panel { max-width: 720px; }
+.ward-plan-panel .modal-body { padding-top: 12px; scrollbar-gutter: stable; }
+.ward-plan-brief {
+    padding: 11px 13px;
+    margin-bottom: 14px;
+    color: var(--ink);
+    background: #e8f4f1;
+    border: 1px solid #b4d9d1;
+    border-left: 4px solid var(--active);
+    border-radius: 6px;
+    line-height: 1.5;
+}
+.ward-plan-brief h3 { margin: 0 0 4px; font-size: 14px; color: var(--active-text); }
+.ward-plan-brief p { margin: 0; }
+.ward-plan-brief p + p { margin-top: 5px; }
+.ward-plan-group .drug-muted { margin: 0 0 8px; }
+.ward-plan-panel .ward-plan-group + .ward-plan-group { margin-top: 14px; }
+.ward-plan-panel .drug-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ward-plan-panel .short-list-option { width: 100%; min-width: 0; height: 100%; text-align: left; }
+.ward-plan-panel .choice-label-text { min-width: 0; overflow-wrap: anywhere; }
+.ward-plan-panel .doctor-note { margin: 12px 0 0; }
+@media (max-width: 550px) {
+    .ward-plan-panel .drug-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.ward-plan-panel .ward-choice-time {
+    margin-inline-start: auto;
+    flex: none;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+/* The bedside actions share one compact row, with reports below it. */
+.game-shell .chart-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-block: 3px 2px;
+}
+.game-shell .chart-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-width: 0;
+    gap: 4px;
+    padding: 7px clamp(5px, .7vw, 10px);
+    font-size: 13px;
+    min-height: 44px;
+    text-align: left;
+    background: #ecf6f1;
+    border: 1px solid #b4d5cd;
+    border-radius: 5px;
+}
+.game-shell .chart-action-label { min-width: 0; }
+.game-shell .chart-action-time {
+    flex: none;
+    white-space: nowrap;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.game-shell .chart-action:hover:not(:disabled) {
+    color: var(--active-text);
+    background: #daf1e7;
+    border-color: var(--active);
+}
+.game-shell .chart-action:not(:disabled):focus-visible {
+    outline: 2px solid var(--active);
+    outline-offset: 2px;
+}
+
+/* Match the duty desk's paper, dark rims and teal controls. */
+.completeness-panel { max-width: 700px; }
+.completeness-panel .modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 14px;
+}
+.completeness-panel .modal-body > * { flex-shrink: 0; }
+.completeness-panel .completeness-summary {
+    margin: 0;
+    gap: 16px;
+    border: 1px solid var(--line-strong);
+    border-left: 4px solid var(--active);
+    box-shadow: 0 3px var(--line);
+    border-radius: 5px;
+    background: var(--paper);
+}
+.completeness-panel :is(.completeness-grade-warn,.completeness-grade-danger) {
+    border-left-color: var(--warn);
+}
+.completeness-panel .completeness-grade-danger { border-left-color: var(--danger); }
+.completeness-panel .completeness-score-num { font-size: clamp(29px,5vw,40px); }
+.completeness-panel .completeness-grade-badge {
+    border-radius: 4px;
+    padding: 2px 8px;
+}
+.completeness-panel .diagnosis-comparison { gap: 8px; }
+.completeness-panel .diagnosis-comparison .review-kv {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--paper);
+    padding: 9px 11px;
+}
+.completeness-panel .diagnosis-comparison :is(.diagnosis-ok,.diagnosis-reference) {
+    background: #e7f4f0;
+    border-color: #8cbdb1;
+}
+.completeness-panel .diagnosis-comparison .diagnosis-missed {
+    background: #fff4e8;
+    border-color: #d9af80;
+}
+.completeness-panel .diagnosis-comparison strong { color: var(--midnight); }
+.completeness-panel .review-chart-wrap {
+    padding: 0 11px;
+    border: 1px solid #9abbb7;
+    border-radius: 5px;
+    background: #edf7f4;
+}
+.completeness-panel .review-chart-wrap summary { padding: 9px 0; color: var(--active-text); }
+.completeness-panel .review-chart-wrap[open] > summary { border-bottom: 1px solid #b6cfc9; }
+.completeness-panel .score-receipt {
+    margin: 0;
+    padding: 9px 11px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--paper);
+}
+.completeness-panel .score-receipt h3 {
+    margin: 0 0 4px;
+    font-size: 13px;
+    color: var(--midnight);
+}
+.completeness-panel .score-receipt div + div { border-top: 1px solid #dce4e8; }
+.completeness-panel .completeness-row { border-radius: 5px; }
+.completeness-panel .completeness-penalties { margin-top: 0; border-radius: 5px; }

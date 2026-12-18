@@ -55,16 +55,27 @@ pub(crate) fn is_recommended_exam(c: &V, id: &str) -> bool {
         .is_some_and(|items| items.iter().any(|e| e["id"] == id))
 }
 
+pub(crate) fn is_standardized_scale(id: &str) -> bool {
+    matches!(
+        id,
+        "phq9" | "gad7" | "panss" | "ymrs" | "ybocs" | "mmse_moca"
+    )
+}
+
+pub(crate) fn counts_as_workup(c: &V, id: &str) -> bool {
+    !is_standardized_scale(id) && !is_recommended_exam(c, id) && workup_results(c)[id].is_string()
+}
+
 pub(crate) fn checks() -> &'static Vec<V> {
     static DATA: LazyLock<Vec<V>> = LazyLock::new(|| {
         let source = exams_data();
         let mut list: Vec<V> = vec![];
         for g in source["groups"].as_array().unwrap() {
             for mut item in g["options"].as_array().unwrap().clone() {
-                item["category"] = if g["title"] == "精神状态评估" {
-                    "mental_state"
-                } else {
-                    "general"
+                item["category"] = match g["title"].as_str() {
+                    Some("精神状态评估") => "mental_state",
+                    Some("精神科常用量表与专项检查") => "psychiatry_scale",
+                    _ => "general",
                 }
                 .into();
                 list.push(item);

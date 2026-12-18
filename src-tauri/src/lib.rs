@@ -100,6 +100,12 @@ struct Patient {
     settled_score: i32,
     #[serde(default, skip_serializing_if = "V::is_null")]
     ward_plan_result: V,
+    #[serde(default)]
+    ward_plan_due_at: i32,
+    #[serde(default)]
+    ward_plan_orders: Vec<String>,
+    #[serde(default)]
+    ward_order_penalty: i32,
     outcome: String,
     #[serde(default)]
     treatment_tier: String,
@@ -441,7 +447,12 @@ impl Game {
             "retry" if matches!(self.phase.as_str(), "handoff" | "fail") => self.begin(),
             _ if self.phase != "game" => return Err("请先开始值班".into()),
             "upgrade" => self.upgrade(a["skill"].as_str().ok_or("请选择技能")?)?,
-            "finish" => self.finish(true),
+            "finish" => {
+                if self.patients.iter().any(|p| p.ward_plan_due_at > 0) {
+                    return Err("还有留观处置正在执行，完成后才能离岗".into());
+                }
+                self.finish(true);
+            }
             "standby" => {
                 if self.overtime {
                     return Err("抢救加班期间不可待命".into());
@@ -459,6 +470,9 @@ impl Game {
                 }
                 if p.status != "active" || p.surgery_until > 0 {
                     return Err("患者不在床位或正在手术".into());
+                }
+                if p.ward_plan_due_at > 0 {
+                    return Err("留观处置正在执行，床位保留；完成后可继续接诊".into());
                 }
                 if kind == "insight" {
                     return self.use_insight(i);
