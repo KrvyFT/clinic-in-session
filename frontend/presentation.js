@@ -231,7 +231,7 @@ function renderDischargeReceipt(r, report) {
         ${report ? row('本次诊断完整性', points(report.ratingDelta)) : ''}
         ${r.adjustment ? row('评分上下限与刷新修正', points(r.adjustment)) : ''}
         ${row('<strong>当班净变化</strong>', `<strong>${points(r.ratingBefore)} → ${points(r.ratingAfter)}（${points(r.ratingNet)}）</strong>`)}
-        ${row(report ? '完整性基础分净变化' : '不稳定出院基础分', points(r.baseDelta))}
+        ${row(report ? '完整性基础分净变化' : (r.baseDelta < 0 ? '不稳定出院基础分' : '出院基础分'), points(r.baseDelta))}
         ${row('<strong>累计总分变化</strong>', `<strong>${r.scoreBefore} → ${r.scoreAfter}（${points(r.scoreNet)}）</strong>`)}
 
         <p>${r.monitoring ? `离院后 ${r.windowMinutes} 分钟内若恶化返院，另计返院基础分 -50，本次未扣。返院会重新计算在院负荷。` : '本次无恶化返院扣分。'}</p>
@@ -290,7 +290,7 @@ function renderVisitSupplement(p) {
         sections.push(`<section><h4>${title}</h4><p>${escapeHtml(text)}</p></section>`);
     }
     if (p.hasSeenPhysicalExam) {
-        addNote('本次查体', p.caseData.physicalExam || '已完成查体');
+        addNote('本次查体', chartText(p,p.caseData.physicalExam) || '已完成查体');
     }
     if (p.examsDone.length) {
         const rows = p.examsDone.map(exam => {
@@ -374,6 +374,7 @@ function renderPatientChart(p, body, type = p.slotKey?.startsWith('wd-') ? 'admi
             value = `${p.sex === 'female' ? '女' : '男'}，年龄 ${p.age} 岁；病史由本人或家属陈述。`;
         }
         if (!value) return;
+        if (!['__visitTime','__deptLabel','demographics','recordSignedBy'].includes(key)) value=chartText(p,value);
         html += `<section class="chart-section"><h3>${label}</h3><p>${escapeHtml(value)}</p></section>`;
     });
     html += `${renderVisitSupplement(p)}

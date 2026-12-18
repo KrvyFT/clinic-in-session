@@ -67,7 +67,8 @@ impl Game {
                 if !self.collection.contains(&p.case) {
                     self.collection.push(p.case);
                 }
-                5
+                self.advance_for(5, doctor::Activity::Diagnosis { correct });
+                return Ok(());
             }
             "consult" => {
                 let dept = single()?;
@@ -129,6 +130,8 @@ impl Game {
                     .ok_or("术式不可用")?;
                 let duration = number(&s["durationMin"]).max(15);
                 p.surgery_id = id.into();
+                // 当前全部术式均无指征，预约不可撤销。此处扣款可避免失败或重开班次跳过处罚。
+                self.doctor.surgery(&mut self.coins, self.now, p);
                 // 医生只在术前准备阶段耗时，手术本身与其他患者的诊疗并行。
                 p.surgery_until = self.now + 10 + duration;
                 self.advance(10, false);
@@ -202,7 +205,7 @@ impl Game {
                 .ok_or("未知检查项目")?;
             pending.push(PendingExam {
                 id,
-                due_at: self.now + self.minutes(number(&check["timeCost"])).max(5),
+                due_at: self.now + self.exam_minutes(number(&check["timeCost"])),
             });
         }
         if !pending.is_empty() {
@@ -245,7 +248,11 @@ impl Game {
             };
             p.exams.push(json!({"id":exam.id,"result":exam_result(c,&exam.id),
                 "timeCost":check["timeCost"],"displayName":check["displayName"],"completedAt":exam.due_at}));
-            names.push(check["displayName"].as_str().unwrap_or_default());
+            let name = check["displayName"].as_str().unwrap_or_default();
+            names.push(name);
+            if is_recommended_exam(c, &exam.id) && !p.prior_exams.contains(&exam.id) {
+                self.doctor.exam(&mut self.coins, exam.due_at, p, name);
+            }
             let initial = number(&c["complexityProgression"][0]);
             let recommended_done = p
                 .exams
@@ -295,6 +302,7 @@ impl Game {
         {
             return;
         }
+        let extra_devices = p.devices.iter().filter(|d| !devices.contains(d)).count() as i32;
         let complete = plans
             .iter()
             .filter(|plan| plan.drugs.iter().all(|id| p.drugs.contains(id)))
@@ -310,11 +318,14 @@ impl Game {
                 if !p.stabilized {
                     self.stats.stabilized += 1;
                 }
-                p.stabilized = true;
                 p.countdown = 0;
             } else if c["canBecomeCritical"] == true {
                 p.prevented = true;
-                p.stabilized = true;
+            }
+            p.stabilized = true;
+            p.unstable = false;
+            if unstable_face(p) {
+                p.face = "F1".into();
             }
             p.outcome = "improved".into();
             p.treatment_tier = plan.tier.into();
@@ -331,6 +342,19 @@ impl Game {
             self.stats.extras += p.extras;
             // 沿用原版的复杂度上限，治疗成功只降低一级严重程度。
             p.severity = (p.severity - 1).max(0);
+            let extra_drugs = p
+                .drugs
+                .iter()
+                .filter(|d| !plan.drugs.contains(d) && d.as_str() != "no_drug")
+                .count() as i32;
+            let score = number(&assessment(p, false)["totalScore"]);
+            self.doctor.success(
+                &mut self.coins,
+                self.now,
+                p,
+                score,
+                extra_drugs + extra_devices,
+            );
             if wrong_dx {
                 "治疗后好转（诊断未确认/有误，奖励折减）".into()
             } else if plan.penalty > 0 {
@@ -363,6 +387,14 @@ impl Game {
                     };
                     p.countdown = cd.min((cd - 20).max(5));
                 }
+                // 单纯选错仪器不能算错药，缺少联合方案的一部分也不能按错药处罚。
+                let wrong_drugs = plans
+                    .iter()
+                    .map(|plan| p.drugs.iter().filter(|d| !plan.drugs.contains(d)).count())
+                    .min()
+                    .unwrap_or(p.drugs.len());
+                self.doctor
+                    .worsening(&mut self.coins, self.now, p, wrong_drugs, extra_devices);
                 "治疗后病情加重".into()
             }
         };
@@ -510,6 +542,11 @@ fn workup_penalty(count: usize) -> i32 {
 
 // 门诊按原推荐清单结算；病房保留原出院规则，但同样结算过度排查。
 fn completeness(p: &Patient) -> V {
+    assessment(p, true)
+}
+
+// 好转时尚未做离院决定，只有门诊结算才能判定是否遗漏收治。
+fn assessment(p: &Patient, leaving: bool) -> V {
     let c = p.data();
     let physical = if p.physical { 10 } else { 0 };
     let exams = c["exams"].as_array().unwrap();
@@ -547,25 +584,29 @@ fn completeness(p: &Patient) -> V {
     if extra_penalty > 0 {
         penalties.push(json!({"reason":format!("额外排查 {extra_count} 项，超过 {FREE_WORKUP_EXAMS} 项免扣额度"),"points":extra_penalty}));
     }
-    if p.critical && !p.stabilized {
-        penalties.push(json!({"reason":"危重患者未稳定即结束诊断","points":30}));
-    } else if p.critical {
-        penalties.push(json!({"reason":"危重患者稳定后未收治入院","points":15}));
-    } else if p.needs_admission {
-        if p.outcome != "improved" || !p.stabilized {
-            penalties.push(json!({"reason":"需住院患者未收治入院","points":25}));
-        } else {
-            penalties.push(json!({"reason":"建议收治入院却直接离院","points":15}));
+    if leaving {
+        if p.outcome != "improved" {
+            if p.critical && !p.stabilized {
+                penalties.push(json!({"reason":"危重患者未稳定即结束诊断","points":30}));
+            } else if p.critical {
+                penalties.push(json!({"reason":"危重患者稳定后未收治入院","points":15}));
+            } else if p.needs_admission {
+                if !p.stabilized {
+                    penalties.push(json!({"reason":"需住院患者未收治入院","points":25}));
+                } else {
+                    penalties.push(json!({"reason":"建议收治入院却直接离院","points":15}));
+                }
+            }
         }
-    }
-    if !p.consulted
-        && c["diagnosisOptions"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .any(|d| d["correct"] == true && d["primaryDept"] != c["department"])
-    {
-        penalties.push(json!({"reason":"跨科病例未完成会诊","points":15}));
+        if !p.consulted
+            && c["diagnosisOptions"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|d| d["correct"] == true && d["primaryDept"] != c["department"])
+        {
+            penalties.push(json!({"reason":"跨科病例未完成会诊","points":15}));
+        }
     }
     let base = tx + dx + exam_score + physical;
     let penalty: i32 = penalties.iter().map(|p| number(&p["points"])).sum();
@@ -609,8 +650,7 @@ impl Game {
         let easy = self.easy();
         let p = &mut self.patients[i];
         let op = p.slot.starts_with("op-");
-        let unstable =
-            unstable_face(p) || (op && ((p.critical && !p.stabilized) || p.outcome != "improved"));
+        let unstable = p.outcome != "improved" && (unstable_face(p) || op);
         let previous_score = number(&p.report["scoreDelta"]);
         let previous_rating = number(&p.report["ratingDelta"]);
         let previous_ward_exam_penalty = number(&p.report["wardExamPenalty"]);
@@ -689,7 +729,7 @@ fn create_monitor(p: &Patient, now: i32, easy: bool, op: bool) -> V {
     let resolved = p.outcome == "improved";
     let critical = p.critical && !p.stabilized;
     let worsened = p.outcome == "worsened" || p.wrong_surgeries > 0;
-    let unmet = p.needs_admission && op && !p.stabilized;
+    let unmet = p.needs_admission && op && !resolved && !p.stabilized;
     let potential = p.data()["canBecomeCritical"] == true && !p.prevented;
     let mut risk: f64 = 0.;
     if critical {
@@ -715,7 +755,7 @@ fn create_monitor(p: &Patient, now: i32, easy: bool, op: bool) -> V {
     if (unstable_face(p) || p.severity >= 3) && !resolved && !p.stabilized {
         risk += 1.;
     }
-    let safe = resolved && p.correct == Some(true) && !critical && !unmet && !worsened;
+    let safe = resolved && !critical && !unmet && !worsened;
     let rate = if safe {
         0.
     } else {
@@ -1110,5 +1150,42 @@ mod tests {
         act(&mut g, "discharge", &[]);
         assert_eq!(g.stats.unstable_discharges, 1);
         assert_eq!(g.stats.finished, 0);
+    }
+
+    #[test]
+    fn improved_patient_discharges_without_penalty_in_ward_and_outpatient() {
+        // 1. 病房中原本 F4 且 needs_admission 的患者好转后出院：不扣不稳定出院分、不触发恶化监测。
+        let mut g = game();
+        g.patients[0].slot = "wd-01".into();
+        g.patients[0].face = "F4".into();
+        g.patients[0].needs_admission = true;
+        act(&mut g, "diagnosis", &["anxiety"]);
+        act(&mut g, "drug", &["sertraline"]);
+        act(&mut g, "device", &["bp_monitor"]);
+        assert_eq!(g.patients[0].outcome, "improved");
+        assert!(g.patients[0].stabilized);
+        assert_eq!(g.patients[0].face, "F1");
+        act(&mut g, "discharge", &[]);
+        assert_eq!(g.stats.unstable_discharges, 0);
+        assert_eq!(g.patients[0].report["receipt"]["baseDelta"], 0);
+        assert_eq!(g.patients[0].monitor["shouldDeteriorate"], false);
+
+        // 2. 门诊中 needs_admission 且 critical 的患者好转后直接离院：不扣未收治入院/危重离院惩罚。
+        let mut g = game();
+        g.patients[0].slot = "op-01".into();
+        g.patients[0].face = "F6".into();
+        g.patients[0].needs_admission = true;
+        g.patients[0].critical = true;
+        act(&mut g, "physical", &[]);
+        act(&mut g, "exam", &["ecg"]);
+        g.advance(30, true);
+        act(&mut g, "diagnosis", &["anxiety"]);
+        act(&mut g, "drug", &["sertraline"]);
+        act(&mut g, "device", &["bp_monitor"]);
+        g.patients[0].slot = "op-01".into();
+        act(&mut g, "discharge", &[]);
+        assert_eq!(g.patients[0].report["penaltyTotal"], 0);
+        assert_eq!(g.patients[0].report["totalScore"], 100);
+        assert_eq!(g.patients[0].monitor["shouldDeteriorate"], false);
     }
 }

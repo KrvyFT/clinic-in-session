@@ -253,3 +253,96 @@ body[data-scene] .menu-screen :is(.difficulty-btn,.dept-cell,.shift-route button
     body[data-scene] .handoff-screen { gap:9px; padding-block:12px; }
     .handoff-screen :is(.handoff-summary,.handoff-tips,.handoff-card) { padding-block:6px; }
 }
+
+/* 医生与金币固定在评分条左侧，避免与顶栏患者通知重叠。 */
+.pixel-coin { width:1.1em; height:1.1em; vertical-align:-.16em; flex:none; }
+.doctor-badge { width:44px; height:44px; flex:none; }
+.game-shell .doctor-button {
+    display:flex; align-items:center; gap:10px; flex:none; min-height:58px;
+    padding:4px 16px 4px 9px; line-height:1.35; text-align:left; white-space:nowrap;
+    color:var(--midnight); font-size:15px; font-weight:800;
+    background:var(--paper); border:2px solid #476481; border-radius:6px; box-shadow:0 3px #819cb0;
+}
+.game-shell .doctor-button:hover { background:#fff0bc; border-color:var(--mint); }
+.game-shell .doctor-button:active { transform:translateY(2px); box-shadow:0 1px #819cb0; }
+.doctor-button strong,.doctor-wallet strong,.doctor-ledger strong {
+    display:flex; align-items:center; gap:6px; color:#8b4a0a; font:bold 17px monospace; margin-top:3px;
+}
+.doctor-panel .modal-body { padding:14px 3px 4px; }
+.doctor-wallet {
+    display:flex; align-items:center; gap:14px; padding:12px 16px;
+    background:#24415e; color:#d7f4f2; border-radius:6px; font-weight:700; font-size:14px;
+}
+.doctor-wallet .doctor-badge { width:60px; height:60px; background:#bcebe3; border-radius:5px; }
+.doctor-wallet strong { color:var(--gold); font-size:24px; }
+.doctor-stats { display:grid; grid-template-columns:1fr 1fr; gap:16px 24px; margin:20px 0 12px; }
+.doctor-stat { font-size:15px; font-weight:700; }
+.doctor-stat b { float:right; font:700 16px monospace; }
+.doctor-stat small { color:var(--muted); font-size:12px; }
+.doctor-stat div { position:relative; background:#dee7ec; height:12px; margin-top:6px; border-radius:2px; overflow:hidden; }
+.doctor-stat div::after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#fff9 calc(10% - 2px) 10%); }
+.doctor-stat i { display:block; height:100%; background:#149486; }
+.doctor-stat.stress i { background:#d8664e; }
+.doctor-stat.focus i { background:#507dc5; }
+.doctor-stat.morale i { background:#eaa328; }
+.doctor-note,.doctor-rules { color:var(--muted); font-size:13px; line-height:1.7; }
+.doctor-ledger { margin:15px 0 10px; border:1px solid #bbced5; border-radius:5px; overflow:hidden; }
+.doctor-ledger h3 { display:flex; align-items:center; justify-content:space-between; padding:9px 12px; background:#e9f6f3; font-size:15px; }
+.doctor-ledger strong { margin:0; }
+.doctor-ledger p { padding:12px; }
+.doctor-ledger ol { list-style:none; margin:0; padding:0; max-height:180px; overflow-y:auto; }
+.doctor-entry { display:grid; grid-template-columns:48px 1fr 2.4fr auto; gap:10px; padding:10px 12px; border-top:1px solid #d9e4eb; font-size:14px; }
+.doctor-entry time { font:14px/1.5 monospace; color:var(--muted); }
+.doctor-entry b { font:700 16px monospace; color:var(--mint); }
+.doctor-entry .expense { color:#b43846; }
+.doctor-rules summary { color:var(--active-text); cursor:pointer; font-weight:700; }
+.doctor-rules p { margin-top:6px; }
+@media(max-width:1023px) {
+    .game-shell .doctor-button { min-height:44px; font-size:12px; gap:6px; padding:3px 9px; }
+    .doctor-button .doctor-badge { width:32px; height:32px; }
+    .doctor-button strong { font-size:14px; margin-top:1px; }
+}
+
+.doctor-wallet #btnSkills,.skill-action button {
+    margin-left:auto; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    min-height:38px; padding:7px 14px; background:#ffdf87; color:#253951;
+    border:1px solid #d6a050; border-radius:5px; box-shadow:0 3px #af7138; font:inherit; font-weight:800;
+}
+.doctor-wallet #btnSkills:hover,.skill-action button:enabled:hover { background:#fff0b3; }
+.doctor-effects { display:flex; gap:12px; margin:6px 0 10px; font-size:13px; font-weight:700; color:#126760; }
+.doctor-effects span { background:#e7f5f2; border-radius:4px; padding:5px 8px; }
+.doctor-panel .doctor-rules { margin-top:6px; }
+.hud-stress { width:76px; font-size:13px; padding-left:10px; border-left:1px solid #bdcdd6; }
+.hud-stress > span { display:block; margin-top:6px; height:10px; background:#e4e9ec; border:1px solid #9eb0c4; border-radius:2px; }
+.hud-stress i { display:block; height:100%; background:#e77d45; }
+.hud-stress.danger { color:#b92840; }
+.hud-stress.danger i { background:#d43e4f; }
+.skills-panel .modal-body { padding:4px 3px 16px; }
+.skills-panel .modal-actions { justify-content:space-between; align-items:center; color:var(--muted); }
+.skill-balance { display:flex; align-items:center; gap:5px; margin-left:auto; margin-right:16px; font:bold 19px monospace; color:#844900; }
+.skill-card { --skill:#167f70; margin-top:14px; padding:14px 16px; border:1px solid #c1cfdc; border-left:5px solid var(--skill); border-radius:6px; background:#fbfdfd; }
+.skill-card.intuition { --skill:#b8730c; }
+.skill-card.proficiency { --skill:#476cbe; }
+.skill-title,.skill-action { display:flex; align-items:center; gap:8px; }
+.skill-title .pixel-icon { color:var(--skill); font-size:20px; }
+.skill-title h3 { font-size:17px; }
+.skill-title small { color:var(--muted); }
+.skill-title b { margin-left:auto; color:var(--skill); font:bold 15px monospace; }
+.skill-track { display:flex; gap:4px; margin:10px 0; }
+.skill-track i { flex:1; height:9px; border-radius:1px; background:#dce7eb; }
+.skill-track .earned { background:var(--skill); }
+.skill-card p,.skill-action span { font-size:13px; color:var(--muted); }
+.skill-action { font-size:14px; margin-top:10px; line-height:1.65; }
+.skill-action span,.skill-action strong { display:block; }
+.skill-action button { flex:none; min-width:123px; }
+.skill-action button:disabled { background:#edf1f5; color:#5a687c; box-shadow:none; border-color:#c6d1df; opacity:1; }
+.record-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+.record-heading h4 { margin:0; }
+.game-shell #btnInsight { display:inline-flex; gap:4px; align-items:center; padding:5px 9px; border:1px solid #408f82; border-radius:4px; background:#d5f4e9; color:#075e55; font-size:13px; font-weight:bold; }
+.game-shell #btnInsight:enabled:hover { background:#b2ebdc; }
+.insight-notes { margin-top:10px; border-left:3px solid #24957f; padding:8px 10px; background:#e9f8f1; }
+.insight-notes strong { color:#086658; font-size:14px; }
+.insight-notes small { color:#48617b; }
+.intuition-note { color:#865211; font-size:13px; font-weight:700; margin:6px 0 8px; }
+.modal-panel button.intuition-glow { border-color:#cb8213; outline:2px solid #ffc354; outline-offset:-2px; box-shadow:0 0 6px #edab368c; }
+.modal-panel button.intuition-glow:not(.selected) { background:#fff9df; }

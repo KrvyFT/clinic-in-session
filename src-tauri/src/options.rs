@@ -113,18 +113,54 @@ impl Game {
                 }),
             );
             e["minutes"] = self
-                .minutes(e["timeCost"].as_i64().unwrap() as i32)
-                .max(5)
+                .exam_minutes(e["timeCost"].as_i64().unwrap() as i32)
                 .into();
             if let Some(pending) = p.pending_exams.iter().find(|pending| e["id"] == pending.id) {
                 e["dueAt"] = pending.due_at.into();
             }
         }
         exam.sort_by_key(|v| v["hint"] != true);
+        let level = self.skills.intuition;
+        if level > 0 {
+            let eligible = exam.iter_mut().filter(|e| {
+                e["dueAt"].is_null() && !p.exams.iter().any(|done| done["id"] == e["id"])
+            });
+            let recommended: Vec<_> = authored
+                .iter()
+                .filter_map(|row| row["id"].as_str().map(str::to_owned))
+                .collect();
+            skills::highlight(eligible, &recommended, level, seed, |id| {
+                is_recommended_exam(c, id)
+            });
+            if p.correct == Some(true) {
+                if let Some(plan) = regimens::primary_plans(p).first() {
+                    // 联合用药只取一种，替代方案和明确有害项都不放入干扰池。
+                    let excluded: std::collections::HashSet<_> = regimens::scored_plans(p)
+                        .into_iter()
+                        .flat_map(|plan| plan.drugs)
+                        .chain(ids(c, "decoyDrugIds"))
+                        .collect();
+                    skills::highlight(&mut drug, plan, level, seed / 100, |id| {
+                        excluded.contains(id)
+                    });
+                }
+            }
+        }
         json!({ "diagnosis":diagnosis,"drug":drug,"device":device,"surgery":surgery,"exam":exam })
     }
     pub fn view(&self) -> V {
         let mut state = serde_json::to_value(self).unwrap();
+        state["effects"] = self.doctor.effects();
+        state["intuitionChance"] = json!(skills::INTUITION_CHANCE);
+        state["skillCosts"] = json!({"insight":skills::COSTS, "proficiency":skills::COSTS,
+            "intuition":&skills::COSTS[..usize::from(skills::INTUITION_MAX)]});
+        state["failureReason"] = if self.phase != "fail" {
+            V::Null
+        } else if self.doctor.exhausted() {
+            "stress".into()
+        } else {
+            "deaths".into()
+        };
         state["cases"] = json!(cases());
         state["departments"] = json!(departments());
         state["drugs"] = json!(drugs());

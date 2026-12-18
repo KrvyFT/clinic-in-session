@@ -6,6 +6,7 @@
     "test": "cargo test --manifest-path src-tauri/Cargo.toml --locked --no-default-features",
     "test:ui": "cargo build --manifest-path src-tauri/Cargo.toml --example test_bridge --locked --no-default-features && node tests/desktop.cjs",
     "build": "cargo build --manifest-path src-tauri/Cargo.toml --locked --release && node scripts/collect-release.mjs native",
+    "build:windows:cross": "tauri build --ci --no-bundle --runner cargo-xwin --target x86_64-pc-windows-msvc && node scripts/collect-release.mjs windows",
     "release:linux": "tauri build --ci --bundles deb,appimage && node scripts/collect-release.mjs linux",
     "release:windows": "tauri build --ci --bundles nsis && node scripts/collect-release.mjs windows",
     "release:windows:cross": "tauri build --ci --bundles nsis --runner cargo-xwin --target x86_64-pc-windows-msvc && node scripts/collect-release.mjs windows",

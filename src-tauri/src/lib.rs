@@ -6,9 +6,11 @@ use rand::{seq::SliceRandom, Rng};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value as V};
 mod clinical;
+mod doctor;
 mod options;
 mod regimens;
 mod shift;
+mod skills;
 #[derive(Clone, Debug, Serialize, Deserialize, Default)]
 struct Stats {
     correct_diagnoses: i32,
@@ -57,6 +59,15 @@ struct Patient {
     wait: i32,
     physical: bool,
     exams: Vec<V>,
+    // 复诊会另建病历，仅继承去重信息，不把上次医嘱带入新一轮评分。
+    #[serde(default)]
+    prior_exams: Vec<String>,
+    #[serde(default)]
+    prior_success: bool,
+    #[serde(default)]
+    insight: u8,
+    #[serde(default)]
+    clues: Vec<String>,
     #[serde(default)]
     pending_exams: Vec<PendingExam>,
     #[serde(default)]
@@ -112,6 +123,12 @@ pub struct Game {
     early: bool,
     patients: Vec<Patient>,
     stats: Stats,
+    #[serde(default)]
+    coins: i32,
+    #[serde(default)]
+    doctor: doctor::Doctor,
+    #[serde(default)]
+    skills: skills::Skills,
     rating: i32,
     score: i32,
     stars: i32,
@@ -144,6 +161,9 @@ impl Default for Game {
             early: Default::default(),
             patients: Default::default(),
             stats: Default::default(),
+            coins: 0,
+            doctor: Default::default(),
+            skills: Default::default(),
             rating: 100,
             score: Default::default(),
             stars: Default::default(),
@@ -196,7 +216,10 @@ impl Game {
     }
     pub fn load(s: &str) -> Result<Self, String> {
         let mut g: Self = serde_json::from_str(s).map_err(|e| e.to_string())?;
-        if !g.allowed()
+        if g.coins < 0
+            || !g.skills.valid()
+            || g.patients.iter().any(|p| p.insight > g.skills.insight)
+            || !g.allowed()
             || !matches!(g.phase.as_str(), "menu" | "game" | "handoff" | "fail")
             || g.patients.iter().any(|p| p.case >= cases().len())
             || g.collection.iter().any(|&id| id >= cases().len())
@@ -223,6 +246,7 @@ impl Game {
                 available = false;
             }
         }
+        g.check_stress();
         Ok(g)
     }
     fn begin(&mut self) {
@@ -272,6 +296,7 @@ impl Game {
             }
             "retry" if matches!(self.phase.as_str(), "handoff" | "fail") => self.begin(),
             _ if self.phase != "game" => return Err("请先开始值班".into()),
+            "upgrade" => self.upgrade(a["skill"].as_str().ok_or("请选择技能")?)?,
             "finish" => self.finish(true),
             "standby" => {
                 if self.overtime {
@@ -290,6 +315,9 @@ impl Game {
                 }
                 if p.status != "active" || p.surgery_until > 0 {
                     return Err("患者不在床位或正在手术".into());
+                }
+                if kind == "insight" {
+                    return self.use_insight(i);
                 }
                 if kind == "exam" && self.exam_overtime && !p.exam_followthrough {
                     return Err("延时接诊期间仅处理检查返诊患者的新增检查".into());

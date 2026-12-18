@@ -183,6 +183,8 @@ function dispatch(action, openTutorial = false) {
         renderScreen();
         if (gameState.screen === 'game') {
             publishNotices(notices, action, previous);
+            if (action.kind === 'upgrade') openSkillsModal(action.skill);
+            if (action.kind === 'insight') document.querySelector('.patient-record')?.scrollIntoView({block:'nearest'});
             if (view.stats.wrong_diagnoses > previous.stats.wrong_diagnoses ||
                 view.stats.wrong_treatments > previous.stats.wrong_treatments) audioEngine.triggerErrorMusic();
             if (openTutorial) openTutorialOverlay();

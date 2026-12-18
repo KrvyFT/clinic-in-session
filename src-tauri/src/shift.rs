@@ -36,6 +36,7 @@ impl Game {
             (480, 1020)
         };
         self.stats = Stats::default();
+        self.doctor = doctor::Doctor::default();
         self.rating = 100;
         self.score = 0;
         self.stars = 0;
@@ -198,8 +199,9 @@ impl Game {
         }
     }
 
-    fn process_events(&mut self) {
+    fn process_events(&mut self, rest_from: Option<i32>) {
         enum Event {
+            Rest,
             Arrival,
             Surgery(usize),
             Exams(usize),
@@ -208,6 +210,15 @@ impl Game {
         let end = self.now;
         // 一次操作可能跨过多个事件。按各自时点落床，之后只扣患者实际入场后的时间。
         let mut events = vec![];
+        // 按检查实际回报时的士气发奖，整段待命与拆分待命应等价。
+        if let Some(start) = rest_from {
+            for at in (start.saturating_add(5)..=end).step_by(5) {
+                events.push((at, Event::Rest));
+            }
+            if end - start < 5 {
+                events.push((end, Event::Rest));
+            }
+        }
         if self.next_arrival > 0 && self.next_arrival <= end {
             events.push((self.next_arrival, Event::Arrival));
             self.next_arrival = 0;
@@ -232,6 +243,7 @@ impl Game {
         for (at, event) in events {
             self.now = at;
             match event {
+                Event::Rest => self.doctor.elapse(5, doctor::Activity::Standby),
                 Event::Arrival => {
                     if !self.overtime && (!self.exam_overtime || at < self.end) {
                         self.arrival();
@@ -266,7 +278,15 @@ impl Game {
             || p.severity >= 3
             || matches!(p.face.as_str(), "F3" | "F4" | "F5" | "F6" | "F7");
         let critical = allow_critical && (p.critical || p.severity >= 5);
+        let mut prior_exams = p.prior_exams.clone();
+        for id in p.exams.iter().filter_map(|e| e["id"].as_str()) {
+            if is_recommended_exam(p.data(), id) && !prior_exams.iter().any(|done| done == id) {
+                prior_exams.push(id.to_owned());
+            }
+        }
         let visit = Patient {
+            prior_exams,
+            prior_success: p.prior_success || p.outcome == "improved",
             case: p.case,
             name: format!("{}（复诊）", p.name),
             age: p.age,
@@ -458,6 +478,25 @@ impl Game {
     }
 
     pub(crate) fn advance(&mut self, minutes: i32, standby: bool) {
+        let activity = if standby {
+            doctor::Activity::Standby
+        } else {
+            doctor::Activity::Work
+        };
+        self.advance_for(minutes, activity);
+    }
+
+    pub(super) fn check_stress(&mut self) -> bool {
+        if self.phase == "game" && self.doctor.exhausted() {
+            self.phase = "fail".into();
+            self.refresh_score();
+            return true;
+        }
+        false
+    }
+
+    pub(super) fn advance_for(&mut self, minutes: i32, activity: doctor::Activity) {
+        let standby = matches!(activity, doctor::Activity::Standby);
         if self.phase != "game" || (standby && self.overtime) {
             return;
         }
@@ -492,7 +531,13 @@ impl Game {
         if self.now >= self.end && !standby && !self.overtime_settled && self.rescuing() {
             self.overtime = true;
         }
-        self.process_events();
+        if !standby {
+            self.doctor.elapse(self.now - old, activity);
+        }
+        if self.check_stress() {
+            return;
+        }
+        self.process_events(standby.then_some(old));
         self.tick_patients(self.now - old);
         self.refresh_rating();
         if self.phase != "game" || self.now < self.end {

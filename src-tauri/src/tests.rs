@@ -386,8 +386,12 @@ fn all_case_alternatives_are_valid_and_scored_by_tier() {
                     .unwrap();
             }
             assert_eq!(g.patients[0].outcome, "improved", "{}", c["id"]);
+            let physical = if g.patients[0].physical { 10 } else { 0 };
+            let expected_coins = (25 + physical + expected_tx) / 5 + 5;
+            assert_eq!(g.coins, expected_coins, "{}", c["id"]);
             g.patients[0].slot = "op-01".into();
             g.apply(&json!({"kind":"discharge","i":0})).unwrap();
+            assert_eq!(g.coins, expected_coins);
             assert_eq!(
                 g.patients[0].report["breakdown"][0]["score"], expected_tx,
                 "{}",
@@ -580,6 +584,7 @@ fn partial_regimen_reports_incomplete_without_worsening() {
     )
     .unwrap();
     assert_eq!(g.patients[0].outcome, "partial");
+    assert_eq!(g.view()["doctor"]["entries"], json!([]));
     assert_eq!(g.stats.wrong_treatments, 0);
     assert_eq!(g.patients[0].complexity, before_complexity);
 }
@@ -599,4 +604,492 @@ fn load_recovers_examining_patient_without_pending_exams() {
     let restored = Game::load(&serde_json::to_string(&g).unwrap()).unwrap();
     assert_eq!(restored.patients[0].status, "waiting");
     assert!(restored.patients[0].exam_returning);
+}
+
+mod doctor {
+    use super::*;
+
+    fn shift() -> Game {
+        let mut g = Game {
+            phase: "game".into(),
+            now: 480,
+            end: 1020,
+            next_arrival: 2000,
+            ..Game::default()
+        };
+        g.spawn(0);
+        // 旧版收支测试隔离士气倍率，倍率和累计小数由独立测试覆盖。
+        g.doctor = serde_json::from_value(json!({"morale":45})).unwrap();
+        g
+    }
+    fn act(g: &mut Game, kind: &str, choices: &[&str]) {
+        g.apply(&json!({"kind":kind,"i":0,"choices":choices}))
+            .unwrap();
+    }
+    fn coins(g: &Game) -> i64 {
+        serde_json::to_value(g).unwrap()["coins"]
+            .as_i64()
+            .expect("余额")
+    }
+    #[test]
+    fn recommended_results_once_and_old_save() {
+        let mut g = shift();
+        let mut old = serde_json::to_value(&g).unwrap();
+        old.as_object_mut().unwrap().remove("coins");
+        old.as_object_mut().unwrap().remove("doctor");
+        g = Game::load(&old.to_string()).unwrap();
+        act(&mut g, "exam", &["ecg", "tsh", "crp"]);
+        assert_eq!(coins(&g), 0);
+        g.advance(60, true);
+        assert_eq!(coins(&g), 4);
+        let mut g = Game::load(&serde_json::to_string(&g).unwrap()).unwrap();
+        act(&mut g, "exam", &["ecg"]);
+        g.advance(60, true);
+        assert_eq!(coins(&g), 4);
+        g.finish(true);
+        g.apply(&json!({"kind":"retry"})).unwrap();
+        assert_eq!(coins(&g), 4);
+        assert_eq!(g.view()["doctor"]["entries"], json!([]));
+        g.apply(&json!({"kind":"start","mode":"campaign","department":"psychiatry","difficulty":"easy","level":1})).unwrap();
+        assert_eq!(coins(&g), 4);
+        g.apply(&json!({"kind":"reset"})).unwrap();
+        assert_eq!(coins(&g), 0);
+    }
+
+    #[test]
+    fn complete_plans_pay_equal_drug_bonus_and_scaled_score() {
+        for (drugs, total) in [
+            (vec!["sertraline", "lorazepam"], 27),
+            (vec!["escitalopram"], 27),
+            (vec!["buspirone"], 25),
+        ] {
+            let mut g = shift();
+            act(&mut g, "physical", &[]);
+            act(&mut g, "exam", &["ecg"]);
+            g.advance(30, true);
+            act(&mut g, "diagnosis", &["anxiety"]);
+            act(&mut g, "drug", &drugs);
+            assert_eq!(coins(&g), 2);
+            act(&mut g, "device", &["bp_monitor"]);
+            assert_eq!(coins(&g), total);
+            assert_eq!(g.view()["doctor"]["entries"][2]["delta"], 5);
+            let mut g = Game::load(&serde_json::to_string(&g).unwrap()).unwrap();
+            assert!(g
+                .apply(&json!({"kind":"drug","i":0,"choices":drugs}))
+                .is_err());
+            act(&mut g, "discharge", &[]);
+            assert_eq!(coins(&g), total);
+        }
+    }
+
+    #[test]
+    fn deterioration_extra_orders_surgery_and_floor() {
+        let mut g = shift();
+        act(&mut g, "exam", &["ecg", "tsh", "glu", "cbc", "cmp"]);
+        g.advance(60, true);
+        act(&mut g, "diagnosis", &["anxiety"]);
+        act(&mut g, "drug", &["methimazole"]);
+        act(&mut g, "device", &["bp_monitor"]);
+        assert_eq!(g.patients[0].outcome, "worsened");
+        assert_eq!(coins(&g), 2);
+        act(&mut g, "drug", &["methimazole"]);
+        act(&mut g, "device", &["bp_monitor"]);
+        assert_eq!(coins(&g), 0);
+        assert_eq!(
+            g.view()["doctor"]["entries"]
+                .as_array()
+                .unwrap()
+                .last()
+                .unwrap()["delta"],
+            -2
+        );
+        act(&mut g, "admit", &[]);
+        let extra = g.view()["options"][0]["device"][1]["id"]
+            .as_str()
+            .unwrap()
+            .to_owned();
+        act(&mut g, "drug", &["sertraline", "lorazepam", "buspirone"]);
+        act(&mut g, "device", &["bp_monitor", &extra]);
+        // 25 + 20 + (45 - 3) = 87，奖励 17 + 5，额外药品和仪器各扣 3。
+        assert_eq!(coins(&g), 16);
+        act(&mut g, "surgery", &["burr_hole_drainage"]);
+        g.finish(true);
+        assert_eq!(coins(&g), 13);
+        assert_eq!(g.view()["doctor"]["net"], 13);
+    }
+
+    #[test]
+    fn followup_only_new_recommended_exams_pay() {
+        let mut g = shift();
+        for i in 0..=1 {
+            for (kind, choices) in [
+                (
+                    "exam",
+                    if i == 0 {
+                        vec!["ecg"]
+                    } else {
+                        vec!["ecg", "tsh"]
+                    },
+                ),
+                ("diagnosis", vec!["anxiety"]),
+                ("drug", vec!["buspirone"]),
+                ("device", vec!["bp_monitor"]),
+            ] {
+                g.apply(&json!({"kind":kind,"i":i,"choices":choices}))
+                    .unwrap();
+                if kind == "exam" {
+                    g.advance(30, true);
+                }
+            }
+            assert_eq!(g.patients[i].outcome, "improved");
+            if i == 0 {
+                assert_eq!(coins(&g), 23);
+                act(&mut g, "discharge", &[]);
+                g.patients[0].monitor = json!({"active":false});
+                g.patients[0].followup = g.now + 5;
+                g.advance(5, true);
+                g = Game::load(&serde_json::to_string(&g).unwrap()).unwrap();
+            }
+        }
+        assert_eq!(coins(&g), 25);
+    }
+
+    #[test]
+    fn incorrect_device_alone_and_multiple_wrong_drugs() {
+        let mut g = shift();
+        g.coins = 30;
+        act(&mut g, "diagnosis", &["anxiety"]);
+        let extra = g.view()["options"][0]["device"][1]["id"]
+            .as_str()
+            .unwrap()
+            .to_owned();
+        act(&mut g, "drug", &["buspirone"]);
+        act(&mut g, "device", &[&extra]);
+        assert_eq!(coins(&g), 27);
+        act(&mut g, "drug", &["nitroglycerin", "methimazole"]);
+        act(&mut g, "device", &["bp_monitor"]);
+        // 一次恶化扣 8，第二种方案外用药另扣 3。
+        assert_eq!(coins(&g), 16);
+    }
+
+    #[test]
+    fn booked_surgery_cannot_escape_charge_by_starting_over() {
+        let mut g = shift();
+        g.coins = 6;
+        act(&mut g, "admit", &[]);
+        act(&mut g, "surgery", &["burr_hole_drainage"]);
+        assert!(g.patients[0].surgery_until > g.now);
+        let mut g = Game::load(&serde_json::to_string(&g).unwrap()).unwrap();
+        g.apply(&json!({"kind":"start","mode":"campaign","department":"psychiatry","difficulty":"normal","level":1})).unwrap();
+        assert_eq!(coins(&g), 3);
+    }
+
+    #[test]
+    fn diagnosis_cost_once_per_submission() {
+        let mut g = shift();
+        let mut state = serde_json::to_value(&g.doctor).unwrap();
+        assert!(g
+            .apply(&json!({"kind":"diagnosis","i":0,"choices":[]}))
+            .is_err());
+        assert_eq!(serde_json::to_value(&g.doctor).unwrap(), state);
+        for id in ["anxiety", "hyperthyroid", "anxiety", "anxiety"] {
+            let now = g.now;
+            act(&mut g, "diagnosis", &[id]);
+            assert_eq!(g.now, now + 5);
+            let next = serde_json::to_value(&g.doctor).unwrap();
+            for key in ["energy", "focus", "morale"] {
+                let cost = state[key].as_i64().unwrap() - next[key].as_i64().unwrap();
+                assert!((1..=5).contains(&cost), "{key} cost {cost}");
+            }
+            let stress = next["stress"].as_i64().unwrap() - state["stress"].as_i64().unwrap();
+            if id == "anxiety" {
+                assert_eq!(stress, 0);
+            } else {
+                assert!((5..=10).contains(&stress));
+            }
+            state = next;
+        }
+        assert_eq!(g.coins, 0);
+    }
+
+    #[test]
+    fn diagnosis_clamps_state_at_limits() {
+        let mut g = shift();
+        g.doctor = serde_json::from_value(json!({
+            "stress":99, "energy":1, "focus":0, "morale":1
+        }))
+        .unwrap();
+        act(&mut g, "diagnosis", &["hyperthyroid"]);
+        let state = serde_json::to_value(&g.doctor).unwrap();
+        assert_eq!(state["stress"], 100);
+        for key in ["energy", "focus", "morale"] {
+            assert_eq!(state[key], 0);
+        }
+    }
+
+    #[test]
+    fn workload_rest_and_save() {
+        let mut g = shift();
+        let start = g.view()["doctor"].clone();
+        act(&mut g, "physical", &[]);
+        let work = g.view()["doctor"].clone();
+        assert!(work["stress"].as_i64().unwrap() > start["stress"].as_i64().unwrap());
+        assert!(work["energy"].as_i64().unwrap() < start["energy"].as_i64().unwrap());
+        assert!(work["focus"].as_i64().unwrap() < start["focus"].as_i64().unwrap());
+        g.advance(15, true);
+        assert!(g.view()["doctor"]["energy"].as_i64().unwrap() > work["energy"].as_i64().unwrap());
+        act(&mut g, "diagnosis", &["anxiety"]);
+        let morale = g.view()["doctor"]["morale"].as_i64().unwrap();
+        act(&mut g, "drug", &["buspirone"]);
+        act(&mut g, "device", &["bp_monitor"]);
+        let saved = g.view()["doctor"].clone();
+        assert_eq!(saved["morale"].as_i64().unwrap(), morale + 4);
+        let g = Game::load(&serde_json::to_string(&g).unwrap()).unwrap();
+        assert_eq!(g.view()["doctor"], saved);
+    }
+}
+
+mod skills {
+    use super::*;
+    fn game() -> Game {
+        let mut g = Game {
+            phase: "game".into(),
+            now: 480,
+            end: 1020,
+            next_arrival: 2000,
+            coins: 600,
+            ..Game::default()
+        };
+        g.spawn(0);
+        g
+    }
+    fn set(g: &mut Game, key: &str, value: i32) {
+        let mut d = serde_json::to_value(&g.doctor).unwrap();
+        d[key] = value.into();
+        g.doctor = serde_json::from_value(d).unwrap();
+    }
+    fn upgrade(g: &mut Game, skill: &str) {
+        g.apply(&json!({"kind":"upgrade","skill":skill})).unwrap();
+    }
+    #[test]
+    fn standby_rewards_use_morale_at_result_time() {
+        let mut full = game();
+        full.apply(&json!({"kind":"exam","i":0,"choices":["ecg","glu","cbc"]}))
+            .unwrap();
+        let mut split = full.clone();
+        full.advance(30, true);
+        split.advance(15, true);
+        split.advance(15, true);
+        assert_eq!(full.coins, 606);
+        assert_eq!(full.coins, split.coins);
+        assert_eq!(
+            serde_json::to_value(full.doctor).unwrap(),
+            serde_json::to_value(split.doctor).unwrap()
+        );
+    }
+
+    #[test]
+    fn rest_and_stress_failure_before_handoff() {
+        let mut g = game();
+        for key in ["stress", "energy", "focus", "morale"] {
+            set(&mut g, key, 50);
+        }
+        g.apply(&json!({"kind":"standby","minutes":15})).unwrap();
+        let d = g.view()["doctor"].clone();
+        assert_eq!(
+            [&d["stress"], &d["energy"], &d["focus"], &d["morale"]].map(|v| v.as_i64().unwrap()),
+            [44, 56, 56, 53]
+        );
+        g.now = g.end - 5;
+        set(&mut g, "stress", 99);
+        g.apply(&json!({"kind":"diagnosis","i":0,"choices":["hyperthyroid"]}))
+            .unwrap();
+        assert_eq!(g.phase, "fail");
+        assert_eq!(g.unlocked, 1);
+        assert_eq!(g.view()["failureReason"], "stress");
+        assert!(g.apply(&json!({"kind":"standby","minutes":30})).is_err());
+        g.apply(&json!({"kind":"retry"})).unwrap();
+        assert_eq!(g.view()["doctor"]["stress"], 10);
+    }
+    #[test]
+    fn timing_preview_and_pending_are_consistent() {
+        let mut g = game();
+        let minutes = |g: &Game| {
+            g.options(&g.patients[0])["exam"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|e| e["timeCost"] == 20)
+                .unwrap()["minutes"]
+                .as_i64()
+                .unwrap()
+        };
+        for (energy, expected) in [
+            (0, 24),
+            (20, 22),
+            (40, 20),
+            (60, 18),
+            (79, 18),
+            (80, 16),
+            (100, 16),
+        ] {
+            set(&mut g, "energy", energy);
+            assert_eq!(minutes(&g), expected);
+        }
+        let id = checks().iter().find(|e| e["timeCost"] == 20).unwrap()["id"].clone();
+        g.apply(&json!({"kind":"exam","i":0,"choices":[id]}))
+            .unwrap();
+        upgrade(&mut g, "proficiency");
+        assert_eq!(minutes(&g), 16);
+        assert_eq!(g.patients[0].pending_exams[0].due_at, 496);
+        g.difficulty = "easy".into();
+        assert_eq!(minutes(&g), 12);
+        g.coins = 1000;
+        for _ in 1..10 {
+            upgrade(&mut g, "proficiency");
+        }
+        assert_eq!(minutes(&g), 9);
+    }
+    #[test]
+    fn morale_scales_income_only() {
+        for (morale, expected) in [(0, 8), (20, 9), (40, 10), (79, 10), (80, 12), (100, 12)] {
+            let mut g = game();
+            set(&mut g, "morale", morale);
+            for _ in 0..5 {
+                g.doctor.exam(&mut g.coins, 480, &g.patients[0], "检查");
+            }
+            assert_eq!(g.coins, 600 + expected);
+            g.doctor.surgery(&mut g.coins, 480, &g.patients[0]);
+            assert_eq!(g.coins, 597 + expected);
+        }
+    }
+    #[test]
+    fn skills_persist_and_reject_invalid_spending() {
+        let mut g = game();
+        assert!(g.apply(&json!({"kind":"insight","i":0})).is_err());
+        assert!(g.apply(&json!({"kind":"upgrade","skill":"fake"})).is_err());
+        g.coins = 2000;
+        for skill in ["insight", "intuition", "proficiency"] {
+            for _ in 0..if skill == "intuition" { 5 } else { 10 } {
+                upgrade(&mut g, skill);
+            }
+            assert!(g.apply(&json!({"kind":"upgrade","skill":skill})).is_err());
+        }
+        assert_eq!(g.coins, 500);
+        g.apply(&json!({"kind":"insight","i":0})).unwrap();
+        assert!(g.apply(&json!({"kind":"insight","i":0})).is_err());
+        let mut g = Game::load(&serde_json::to_string(&g).unwrap()).unwrap();
+        assert_eq!(g.view()["patients"][0]["insight"], 10);
+        assert_eq!(g.view()["doctor"]["net"], -1500);
+        g.start_shift();
+        assert_eq!(g.view()["skills"]["proficiency"], 10);
+        assert_eq!(g.view()["patients"][0]["insight"], 0);
+        g.apply(&json!({"kind":"reset"})).unwrap();
+        g.start_shift();
+        assert!(g
+            .apply(&json!({"kind":"upgrade","skill":"insight"}))
+            .is_err());
+        assert_eq!(g.coins, 0);
+    }
+    fn marked(opts: &V, kind: &str) -> Vec<String> {
+        opts[kind]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|o| o["intuition"] == true)
+            .map(|o| o["id"].as_str().unwrap().to_owned())
+            .collect()
+    }
+
+    #[test]
+    fn intuition_narrows_without_revealing_a_combination() {
+        let mut g = game();
+        g.patients[0].name = "王明".into();
+        g.apply(&json!({"kind":"diagnosis","i":0,"choices":["anxiety"]}))
+            .unwrap();
+        let mut previous = g.options(&g.patients[0]);
+        assert!(marked(&previous, "exam").is_empty());
+        for level in 1..=5 {
+            upgrade(&mut g, "intuition");
+            let opts = g.options(&g.patients[0]);
+            for kind in ["drug", "exam"] {
+                let ids = marked(&opts, kind);
+                assert_eq!(ids.len(), 7 - level);
+                if level > 1 {
+                    assert!(ids.iter().all(|id| marked(&previous, kind).contains(id)));
+                }
+                assert!(opts[kind]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .all(|o| o["hint"] == false));
+            }
+            assert_eq!(
+                marked(&opts, "drug")
+                    .iter()
+                    .filter(|id| matches!(id.as_str(), "sertraline" | "lorazepam"))
+                    .count(),
+                1
+            );
+            for kind in ["diagnosis", "device", "surgery"] {
+                assert!(marked(&opts, kind).is_empty());
+            }
+            assert!(!g.used_hints);
+            previous = opts;
+        }
+        let mut restored = Game::load(&serde_json::to_string(&g).unwrap()).unwrap();
+        let opts = restored.options(&restored.patients[0]);
+        assert_eq!(marked(&opts, "drug"), marked(&previous, "drug"));
+        let exam = marked(&opts, "exam")
+            .into_iter()
+            .find(|id| is_recommended_exam(g.patients[0].data(), id))
+            .unwrap();
+        restored
+            .apply(&json!({"kind":"exam","i":0,"choices":[exam]}))
+            .unwrap();
+        restored.advance(60, true);
+        assert!(marked(&restored.options(&restored.patients[0]), "exam").is_empty());
+    }
+
+    #[test]
+    fn max_intuition_never_marks_multiple_valid_answers_or_only_the_answer() {
+        let mut g = game();
+        g.skills.intuition = 5;
+        let mut hits = [0; 2];
+        for (case, c) in cases().iter().enumerate() {
+            let p = Patient {
+                case,
+                physical: true,
+                correct: Some(true),
+                diagnosis: c["correctDiagnosisId"].as_str().unwrap().into(),
+                status: "active".into(),
+                name: "田文".into(),
+                ..Patient::default()
+            };
+            let opts = g.options(&p);
+            let plans = regimens::scored_plans(&p);
+            for (i, kind) in ["exam", "drug"].iter().enumerate() {
+                let selected = marked(&opts, kind);
+                if selected.is_empty() {
+                    continue;
+                }
+                hits[i] += 1;
+                assert_eq!(selected.len(), 2);
+                let useful = selected
+                    .iter()
+                    .filter(|id| {
+                        if i == 0 {
+                            is_recommended_exam(c, id)
+                        } else {
+                            plans.iter().any(|plan| plan.drugs.contains(id))
+                        }
+                    })
+                    .count();
+                assert_eq!(useful, 1, "{} {kind}", c["id"]);
+            }
+        }
+        for count in hits {
+            assert!(count > 0 && count < cases().len());
+        }
+    }
 }

@@ -126,8 +126,8 @@ function openExamModal(patientId) {
             <button class="modal-close" id="modalClose" aria-label="关闭">×</button></div>
         <input type="search" class="pharmacy-search" id="examSearch" aria-label="搜索检查"
             placeholder="搜索检查名称、英文缩写或拼音首字母" autocomplete="off">
-        <div class="modal-body" id="examList">${hint}
-            <p class="exam-policy-note">开具后患者离开诊室，检查并行进行。继续接诊或待命；所有结果回报后，患者回来续诊。</p>
+        <div class="modal-body" id="examList">${hint}${intuitionNote(p.options.exam)}
+            <p class="exam-policy-note">精力耗时 ×${(snapshot.effects.timeTenths/10).toFixed(1)} · 熟练减时 ${snapshot.skills.proficiency*3}% · 已计入下方时长。检查并行进行，全部回报后患者返诊。</p>
             <p class="exam-policy-note">门诊完成任一项推荐检查即可拿到检查分。每位患者额外排查前两项免扣，第三项起每项扣 2 分，最多扣 10 分。</p>
             ${groups.map(group => `<section class="exam-group">
                 <h3>${escapeHtml(group.title)}</h3>
@@ -135,7 +135,7 @@ function openExamModal(patientId) {
                     const { chk, isDone, minutes, dueAt } = entry;
                     const isPending = Number.isFinite(dueAt);
                     const marked = showHint && entry.isRec && !isDone && !isPending;
-                    return `<button class="short-list-option ${marked ? 'hint-highlight' : ''}"
+                    return `<button class="short-list-option ${marked ? 'hint-highlight' : ''}${chk.intuition?' intuition-glow':''}"
                         data-exam-id="${escapeHtml(chk.id)}" aria-pressed="false" ${isDone || isPending ? 'disabled' : ''}>
                         <span>${escapeHtml(chk.displayName)}</span>
                         <span class="option-right-tags">${marked ? '<span class="hint-badge">提示</span>' : ''}
@@ -458,7 +458,7 @@ function openDrugModal(patientId) {
     function renderChoice(c) {
         const checked = selected.has(c.id);
         const highlighted = showHint && c.hint;
-        return `<button type="button" class="short-list-option treatment-choice-card${checked?' selected':''}${highlighted?' hint-highlight':''}"
+        return `<button type="button" class="short-list-option treatment-choice-card${checked?' selected':''}${highlighted?' hint-highlight':''}${c.intuition?' intuition-glow':''}"
             data-drug-choice="${escapeHtml(c.id)}" role="checkbox" aria-checked="${checked}">
             ${renderSelectionCheckMarkup()}<span class="choice-label-text">${escapeHtml(c.displayName)}</span>
             ${highlighted ? '<span class="hint-badge">提示</span>' : ''}
@@ -471,7 +471,7 @@ function openDrugModal(patientId) {
         <p class="drug-muted">能开立不等于有评分规则。提示里可能有可互相替代的方案，不必全选。</p>
         <input type="search" class="pharmacy-search" id="drugSearch" aria-label="搜索药品"
             placeholder="搜索药名、商品名、拼音或首字母" autocomplete="off">
-        <div class="modal-body" id="drugList">
+        <div class="modal-body" id="drugList">${intuitionNote(choices)}
         ${groups.map(([id,title,items]) => `<section class="drug-group" id="${id}">
             <h3>${title} <span>${items.length}</span></h3>
             ${items.length ? `<div class="drug-grid">${items.map(renderChoice).join('')}</div>`
@@ -683,4 +683,46 @@ function handleTransfer(patientId) {
         return;
     }
     clinical(p, 'admit');
+}
+
+function openDoctorModal() {
+    const {doctor, coins} = snapshot;
+    const stats = [['stress','压力'],['energy','精力'],['focus','专注'],['morale','士气']];
+    const rows = doctor.entries.slice().reverse().map(entry => `
+        <li class="doctor-entry">
+            <time>${formatTime(entry.at)}</time>
+            <span>${escapeHtml(entry.patient)}</span>
+            <span>${escapeHtml(entry.reason)}${entry.requested !== entry.delta ? `（应扣 ${-entry.requested}，余额不足）` : ''}</span>
+            <b class="${entry.requested < 0 ? 'expense' : ''}">${signedPoints(entry.delta)}</b>
+        </li>`).join('');
+    showModalHTML(`
+        <div class="modal-header"><h2>医生状态</h2><button class="modal-close" id="modalClose" aria-label="关闭">×</button></div>
+        <div class="modal-body">
+            <div class="doctor-wallet">
+                ${doctorBadge()}
+                <div>全局金币<strong>${coinIcon()} ${coins}</strong></div>
+                <button id="btnSkills">${pixel('star')} 技能升级 ›</button>
+            </div>
+            <div class="doctor-stats">${stats.map(([key,label]) => `
+                <div class="doctor-stat ${key}"><span>${label}</span><b>${doctor[key]} <small>/ 100</small></b>
+                    <div><i style="width:${doctor[key]}%"></i></div>
+                </div>`).join('')}
+            </div>
+            <div class="doctor-effects"><span>精力耗时 ×${(snapshot.effects.timeTenths/10).toFixed(1)}</span><span>金币 ×${(snapshot.effects.incomeTenths/10).toFixed(1)}</span><span>病历遮挡 ${snapshot.effects.mask}%</span></div>
+            <p class="doctor-note">压力达到 100 时本班失败。待命可缓解压力，恢复精力、专注和士气。</p>
+            <details class="doctor-rules"><summary>状态变化</summary>
+                <p>每次诊断消耗精力、专注和士气各 1–5 点，误诊增加 5–10 点压力。每待命 15 分钟，压力减少 6，精力和专注各恢复 6，士气恢复 3。</p>
+                <p>专注低于 60 时病历开始模糊。精力和熟练只影响新开的检查。每班开始时状态重置。</p>
+            </details>
+            <section class="doctor-ledger">
+                <h3>本班收支 <strong>${coinIcon()} ${signedPoints(doctor.net)}</strong></h3>
+                ${rows ? `<ol>${rows}</ol>` : '<p class="doctor-note">本班暂无收支</p>'}
+            </section>
+            <details class="doctor-rules"><summary>金币结算规则</summary>
+                <p>首次好转时按当时的诊疗评分，每满 5 分获得 1 金币，最少 1、最多 20。有效用药另奖 5 金币，一线和次选方案同奖。推荐检查出结果后每项奖励 2 金币。同一患者每项奖励只发一次。</p>
+                <p>错药导致病情恶化扣 8 金币，同次处方从第二种错药起每种另扣 3 金币。多余药物、仪器和预约的无指征手术每项扣 3 金币。余额最低为 0，跨班次保留，可用于技能升级。士气只影响正收益，不足一枚的部分在本班内累计。</p>
+            </details>
+        </div>`, {panelClass:'doctor-panel'});
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('btnSkills').addEventListener('click', () => openSkillsModal());
 }

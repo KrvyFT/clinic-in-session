@@ -261,6 +261,9 @@ const audioEngine = {
             };
         });
 
+        if (this.context.state === 'suspended' && !this.pausedByVisibility) {
+            this.context.resume().catch(() => {});
+        }
         return this.context;
     },
 
@@ -788,11 +791,16 @@ const audioEngine = {
 
 if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
     const unlockMusicOnGesture = () => {
-        if (gameState.settings && gameState.settings.music && !audioEngine.musicPlaying) {
+        if (!gameState.settings || !gameState.settings.music) return;
+        if (audioEngine.context && audioEngine.context.state === 'suspended' && !audioEngine.pausedByVisibility) {
+            audioEngine.context.resume().catch(() => {});
+        }
+        if (!audioEngine.musicPlaying) {
             audioEngine.startMusic();
         }
     };
     document.addEventListener('pointerdown', unlockMusicOnGesture, { passive: true });
+    document.addEventListener('keydown', unlockMusicOnGesture, { passive: true });
     document.addEventListener('click', (event) => {
         const button = event.target && typeof event.target.closest === 'function'
             ? event.target.closest('button')

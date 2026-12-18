@@ -1461,6 +1461,7 @@ function renderScreen() {
     </div>
     <div class="handoff-summary">
       <h3>班次结算</h3>
+      <p class="coin-summary">${coinIcon()} 本班金币 <strong>${signedPoints(snapshot.doctor.net)}</strong> · 全局余额 <strong>${snapshot.coins}</strong></p>
       <p>总分：<strong>${score}</strong>（${getDifficultyName(gameState.difficulty)} × ${getDifficultyMultiplier(gameState.difficulty)}${gameState.usedHintsThisShift?' × 0.55 提示局':''}）</p>
       <div class="settle-stars">${starStr}</div>
       <p>班次难度评级：${gameState.shiftRating > 0 ? '+' : ''}${gameState.shiftRating}</p>
@@ -1490,8 +1491,9 @@ function renderScreen() {
   <div class="menu-screen">
     <h2>闯关失败</h2>
     <div class="game-over-panel">
-      <h2 style="color:var(--danger);">本班危重死亡 ≥ 2</h2>
+      <h2 style="color:var(--danger);">${snapshot.failureReason==='stress'?'压力达到 100，无法继续值班':'本班危重死亡 ≥ 2'}</h2>
       <p>本班评分：${gameState.score}</p>
+      <p class="coin-summary">${coinIcon()} 本班金币 <strong>${signedPoints(snapshot.doctor.net)}</strong> · 全局余额 <strong>${snapshot.coins}</strong></p>
       <p>可重新尝试本关</p>
     </div>
     <button class="btn-primary" id="btnRetry">重试本关</button>
@@ -1618,8 +1620,8 @@ function renderGameHUD() {
     ${surgeryBannerHtml}
     ${clinicalHintHtml}
     <div class="narrative-quote">${escapeHtml(p.caseData.patientStatement || p.caseData.chiefComplaint)}</div>
-    <div class="info-block"><h4>病历</h4><p>${escapeHtml(p.caseData.medicalRecord)}</p></div>
-    ${p.hasSeenPhysicalExam?'<div class="info-block"><h4>查体</h4><p>'+escapeHtml(p.caseData.physicalExam)+'</p></div>':`<button class="btn-ghost btn-physical-exam${pendingClassFor('btnPhysicalExam')}" id="btnPhysicalExam" style="font-size:12px;" ${lockAttr}>${pointerTagFor('btnPhysicalExam')}查体（10分钟）</button>`}
+    ${insightBlock(p)}
+    ${p.hasSeenPhysicalExam?'<div class="info-block"><h4>查体</h4><p>'+escapeHtml(chartText(p,p.caseData.physicalExam))+'</p></div>':`<button class="btn-ghost btn-physical-exam${pendingClassFor('btnPhysicalExam')}" id="btnPhysicalExam" style="font-size:12px;" ${lockAttr}>${pointerTagFor('btnPhysicalExam')}查体（10分钟）</button>`}
     ${p.options.exam.some(e => Number.isFinite(e.dueAt)) ? '<div class="info-block"><h4>待回报检查</h4>' + p.options.exam.filter(e => Number.isFinite(e.dueAt)).sort((a,b) => a.dueAt - b.dueAt).map(e => '<p>· ' + escapeHtml(e.displayName) + ' · 预计 ' + formatTime(e.dueAt) + '</p>').join('') + '</div>' : ''}
     ${p.examsDone.length>0?'<div class="info-block"><h4>检查结果</h4>' + p.examsDone.map(e=>'<p>· '+escapeHtml(e.displayName)+'：'+escapeHtml(e.result)+(e.observation?'（'+escapeHtml(String(e.observation.value)+' '+(e.observation.unit || ''))+'）':'')+'</p>').join('') + '</div>':''}
     ${p.diagnosisId?'<div class="info-block"><h4>诊断</h4><p>' + escapeHtml(p.caseData.diagnosisOptions.find(d=>d.id===p.diagnosisId)?.label||p.diagnosisId) + (p.diagnosisCorrect===true?'（已确认）':'（有误）') + '</p></div>':''}
@@ -1708,6 +1710,7 @@ function renderGameHUD() {
     </aside>
   </div>
   <div class="hud-bottom-dock ${dockHiddenInitial ? 'dock-hidden' : ''}" id="hudBottomDock" ${dockHiddenInitial ? 'aria-hidden="true"' : ''}>
+    ${doctorButton()}
     <div class="bottom-rating-bar">
       <div class="rating-track-wrap">
         <div class="rating-track"><div class="rating-pointer" id="ratingPointer"></div></div>
@@ -1787,6 +1790,7 @@ function renderGameHUD() {
         if (btnSurgery) {
             btnSurgery.addEventListener('click', () => openSurgeryModal(p.uid));
         }
+        document.getElementById('btnInsight')?.addEventListener('click', () => clinical(p,'insight'));
         document.getElementById('btnFullChart').addEventListener('click', () => openFullChart(p.uid));
         const btnFinishDiag = document.getElementById('btnFinishDiagnosis');
         if (btnFinishDiag) {
@@ -1818,6 +1822,7 @@ function renderGameHUD() {
     }
 
     document.getElementById('btnHudSettings').addEventListener('click', openSettingsModal);
+    document.getElementById('btnDoctor').addEventListener('click', openDoctorModal);
     const btnHudMusic = document.getElementById('btnHudMusic');
     if (btnHudMusic) {
         btnHudMusic.addEventListener('click', () => {
@@ -2032,7 +2037,7 @@ function openSettingsModal() {
     </div>`;
     html += `<div class="settings-danger-zone">
         <h3>重置存档</h3>
-        <p>清除全部进度、图鉴与设置，此操作不可恢复。</p>
+        <p>清除全部进度、金币、技能、图鉴与设置，此操作不可恢复。</p>
         <button class="btn-danger" id="btnResetSave">重置存档</button>
     </div>`;
     html +=
@@ -2111,7 +2116,7 @@ function openSettingsModal() {
         launchTutorialFromSettings();
     });
     document.getElementById('btnResetSave').addEventListener('click', () => {
-        showModal('重置试玩版存档', '进度、图鉴和设置将全部清除，且无法恢复。', [
+        showModal('重置试玩版存档', '进度、金币、技能、图鉴和设置将全部清除，且无法恢复。', [
             {label:'取消', cls:'btn-secondary', action:closeModal},
             {label:'确认重置', cls:'btn-danger', action: () => dispatch({kind:'reset'})}
         ]);

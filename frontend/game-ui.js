@@ -114,3 +114,33 @@ document.addEventListener('keydown', event => {
     item.focus();
     if (screen==='select_difficulty' || screen==='briefing') item.click();
 });
+
+function coinIcon() {
+    return `<svg class="pixel-coin" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+        <path fill="#9e581c" d="M5 0h6v1h2v2h2v2h1v6h-1v2h-2v2h-2v1H5v-1H3v-2H1v-2H0V5h1V3h2V1h2z"/>
+        <path fill="#ffbf38" d="M5 1h6v1h2v2h1v2h1v4h-1v2h-2v2H4v-2H2v-2H1V6h1V4h1V2h2z"/>
+        <path fill="#fff5ad" d="M5 2h6v1H5v2H3v4H2V5h1V3h2zM7 5h2v6H7z"/>
+        <path fill="#d8841b" d="M9 5h1v7H7v-1h2zM5 13h6v1H5z"/>
+    </svg>`;
+}
+
+function doctorBadge() {
+    return `<svg class="doctor-badge" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="#203352" d="M7 1h10v1h2v2h1v3h1v6h-2v2h-2v2h3v2h2v4H2v-4h2v-2h3v-2H5v-2H3V7h1V4h1V2h2z"/>
+        <path fill="#476181" d="M7 3h9v1H8v1H6v3H5V5h1V4h1z"/>
+        <path fill="#ffcd9d" d="M7 8h3V6h2v1h4v1h1v2h2v3h-2v2h-2v1H9v-1H7v-2H5v-3h2z"/>
+        <path fill="#203352" d="M8 9h2v3H8zM14 9h2v3h-2zM11 13h2v1h-2z"/>
+        <path fill="#f08568" d="M7 12h2v1H7zM15 12h2v1h-2z"/>
+        <path fill="#fffefa" d="M6 18h12v1h2v3H4v-3h2z"/>
+        <path fill="#14a29b" d="M9 17h6v2h-1v3h-4v-3H9z"/>
+        <path fill="#365a78" d="M6 17h1v3h2v1H6zM17 17h1v3h-1zM16 20h3v2h-3z"/>
+    </svg>`;
+}
+
+function doctorButton() {
+    const stress=snapshot.doctor.stress;
+    return `<button id="btnDoctor" class="doctor-button" type="button" aria-haspopup="dialog" aria-label="医生状态，余额 ${snapshot.coins} 金币，压力 ${stress}">
+        ${doctorBadge()}<span>医生状态<strong>${coinIcon()}<span id="hudCoins">${snapshot.coins}</span></strong></span>
+        <span class="hud-stress ${stress>=80?'danger':''}">压力 ${stress}<span><i style="width:${stress}%"></i></span></span>
+    </button>`;
+}
